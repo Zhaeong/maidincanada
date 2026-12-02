@@ -13,8 +13,14 @@ if not exist "%~dp0out" mkdir "%~dp0out"
 ::   -Werror=declaration-after-statement mixed declarations/code are a
 ::                                       warning even in C89 mode, so make
 ::                                       that specific warning fatal too
+:: --shell-file uses our own minimal page (no Emscripten logo/controls,
+:: just a thin border around the canvas) instead of the default shell.
+:: -g1 keeps whitespace in the generated JS and -sMINIFY_HTML=0 keeps the
+:: HTML unminified, so out\index.js and out\index.html stay readable.
 call emcc "%~dp0src\main.c" -O2 -o "%~dp0out\index.html" ^
     -sUSE_SDL=2 ^
+    --shell-file "%~dp0shell.html" ^
+    -g1 -sMINIFY_HTML=0 ^
     -std=c89 -pedantic-errors -Werror=declaration-after-statement
 
 if ERRORLEVEL 1 (

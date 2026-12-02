@@ -31,7 +31,12 @@ Afterwards the build.bat script should handle all that:
 build.bat
 
 Which does:
-emcc src\main.c -O2 -o out\index.html -sUSE_SDL=2
+emcc src\main.c -O2 -o out\index.html -sUSE_SDL=2 --shell-file shell.html -g1 -sMINIFY_HTML=0
+```
+
+(`--shell-file` uses the minimal page in `shell.html` instead of the default
+Emscripten-branded one; `-g1` and `-sMINIFY_HTML=0` keep the generated
+JS/HTML readable rather than minified.)
 
 ```
 
