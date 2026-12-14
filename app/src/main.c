@@ -14,15 +14,38 @@
 #include <SDL.h>
 #endif
 
-#define CANVAS_SIZE 512
+#define CANVAS_SIZE_X 512
+#define CANVAS_SIZE_Y 512
 #define SQUARE_SIZE 128
 
 static SDL_Renderer *renderer;
 
+int fade_alpha = 255;
+
+SDL_Rect canvas_full = {
+        0,
+        0,
+        CANVAS_SIZE_X,
+        CANVAS_SIZE_Y
+    };
+
+void fade_in(SDL_Renderer *renderer) {
+
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+
+    // fade val
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, fade_alpha);
+    SDL_RenderFillRect(renderer, &canvas_full);
+
+    if ( fade_alpha > 0) {
+        fade_alpha -= 1;
+    }
+}
+
 static void draw(void) {
     SDL_Rect square = {
-        (CANVAS_SIZE - SQUARE_SIZE) / 2,
-        (CANVAS_SIZE - SQUARE_SIZE) / 2,
+        (CANVAS_SIZE_X - SQUARE_SIZE) / 2,
+        (CANVAS_SIZE_Y - SQUARE_SIZE) / 2,
         SQUARE_SIZE,
         SQUARE_SIZE
     };
@@ -33,6 +56,8 @@ static void draw(void) {
     SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
     SDL_RenderFillRect(renderer, &square);
 
+    fade_in(renderer);
+
     SDL_RenderPresent(renderer);
 }
 
@@ -41,12 +66,14 @@ int main(void) {
 
     SDL_Init(SDL_INIT_VIDEO);
 
-    SDL_CreateWindowAndRenderer(CANVAS_SIZE, CANVAS_SIZE, 0, &window, &renderer);
+    SDL_CreateWindowAndRenderer(CANVAS_SIZE_Y, CANVAS_SIZE_Y, 0, &window, &renderer);
 
 #ifdef __EMSCRIPTEN__
     /* Render via the browser's animation loop. Drawing only once in main()
      * leaves the canvas blank: without a main loop the WebGL drawing buffer
      * is cleared when the frame is composited.
+     * 0 == use the browser's requestAnimationFrame
+     * 1 == simulate an infinite loop so local stack variables aren't torn down prematurely
      */
     emscripten_set_main_loop(draw, 0, 1);
 #else
