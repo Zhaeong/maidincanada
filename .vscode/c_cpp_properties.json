@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "name": "Win32",
+      "compilerPath": "E:/visualstudio2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+      "intelliSenseMode": "windows-msvc-x64",
+      "includePath": [
+        "${workspaceFolder}/app/third_party/SDL2-2.32.10/include"
+      ],
+      "cStandard": "c89",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}
