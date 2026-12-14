@@ -29,6 +29,131 @@ var ENVIRONMENT_IS_NODE = globalThis.process?.versions?.node && globalThis.proce
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
+// include: C:\Users\Owen\AppData\Local\Temp\tmplsb6o4kw.js
+if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
+
+Module["expectedDataFileDownloads"]++;
+
+((() => {
+  // Do not attempt to redownload the virtual filesystem data when in a pthread or a Wasm Worker context.
+  var isPthread = typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD;
+  var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER;
+  if (isPthread || isWasmWorker) return;
+  var isNode = globalThis.process && globalThis.process.versions && globalThis.process.versions.node && globalThis.process.type != "renderer";
+  async function loadPackage(metadata) {
+    var PACKAGE_PATH = "";
+    if (typeof window === "object") {
+      PACKAGE_PATH = window["encodeURIComponent"](window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/")) + "/");
+    } else if (typeof process === "undefined" && typeof location !== "undefined") {
+      // web worker
+      PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
+    }
+    var PACKAGE_NAME = "D:/Github/maidincanada/app/out/index.data";
+    var REMOTE_PACKAGE_BASE = "index.data";
+    var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
+    var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
+    async function fetchRemotePackage(packageName, packageSize) {
+      if (isNode) {
+        var contents = require("fs").readFileSync(packageName);
+        return new Uint8Array(contents).buffer;
+      }
+      if (!Module["dataFileDownloads"]) Module["dataFileDownloads"] = {};
+      try {
+        var response = await fetch(packageName);
+      } catch (e) {
+        throw new Error(`Network Error: ${packageName}`, {
+          e
+        });
+      }
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${response.url}`);
+      }
+      const chunks = [];
+      const headers = response.headers;
+      const total = Number(headers.get("Content-Length") || packageSize);
+      let loaded = 0;
+      Module["setStatus"] && Module["setStatus"]("Downloading data...");
+      const reader = response.body.getReader();
+      while (1) {
+        var {done, value} = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.length;
+        Module["dataFileDownloads"][packageName] = {
+          loaded,
+          total
+        };
+        let totalLoaded = 0;
+        let totalSize = 0;
+        for (const download of Object.values(Module["dataFileDownloads"])) {
+          totalLoaded += download.loaded;
+          totalSize += download.total;
+        }
+        Module["setStatus"] && Module["setStatus"](`Downloading data... (${totalLoaded}/${totalSize})`);
+      }
+      const packageData = new Uint8Array(chunks.map(c => c.length).reduce((a, b) => a + b, 0));
+      let offset = 0;
+      for (const chunk of chunks) {
+        packageData.set(chunk, offset);
+        offset += chunk.length;
+      }
+      return packageData.buffer;
+    }
+    var fetchPromise;
+    var fetched = Module["getPreloadedPackage"] && Module["getPreloadedPackage"](REMOTE_PACKAGE_NAME, REMOTE_PACKAGE_SIZE);
+    if (!fetched) {
+      // Note that we don't use await here because we want to execute the
+      // the rest of this function immediately.
+      fetchPromise = fetchRemotePackage(REMOTE_PACKAGE_NAME, REMOTE_PACKAGE_SIZE);
+    }
+    async function runWithFS(Module) {
+      function assert(check, msg) {
+        if (!check) throw new Error(msg);
+      }
+      Module["FS_createPath"]("/", "assets", true, true);
+      Module["FS_createPath"]("/assets", "img", true, true);
+      async function processPackageData(arrayBuffer) {
+        assert(arrayBuffer, "Loading data file failed.");
+        assert(arrayBuffer.constructor.name === ArrayBuffer.name, "bad input to processPackageData " + arrayBuffer.constructor.name);
+        var byteArray = new Uint8Array(arrayBuffer);
+        // Reuse the bytearray from the XHR as the source for file reads.
+        for (var file of metadata["files"]) {
+          var name = file["filename"];
+          var data = byteArray.subarray(file["start"], file["end"]);
+          // canOwn this data in the filesystem, it is a slice into the heap that will never change
+          Module["FS_createDataFile"](name, null, data, true, true, true);
+        }
+        Module["removeRunDependency"]("datafile_D:/Github/maidincanada/app/out/index.data");
+      }
+      Module["addRunDependency"]("datafile_D:/Github/maidincanada/app/out/index.data");
+      if (!Module["preloadResults"]) Module["preloadResults"] = {};
+      Module["preloadResults"][PACKAGE_NAME] = {
+        fromCache: false
+      };
+      if (!fetched) {
+        fetched = await fetchPromise;
+      }
+      await processPackageData(fetched);
+    }
+    // Detect whether the module JS file has already been loaded.
+    if (Module["FS_createPath"]) {
+      runWithFS(Module);
+    } else {
+      if (!Module["preRun"]) Module["preRun"] = [];
+      Module["preRun"].push(runWithFS);
+    }
+  }
+  loadPackage({
+    "files": [ {
+      "filename": "/assets/img/trudeau_9x16_p04.bmp",
+      "start": 0,
+      "end": 391734
+    } ],
+    "remote_package_size": 391734
+  });
+}))();
+
+// end include: C:\Users\Owen\AppData\Local\Temp\tmplsb6o4kw.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -7452,6 +7577,14 @@ var dynCall = (sig, ptr, args = [], promising = false) => {
   }
 }
 
+var FS_createPath = (...args) => FS.createPath(...args);
+
+var FS_unlink = (...args) => FS.unlink(...args);
+
+var FS_createLazyFile = (...args) => FS.createLazyFile(...args);
+
+var FS_createDevice = (...args) => FS.createDevice(...args);
+
 FS.createPreloadedFile = FS_createPreloadedFile;
 
 FS.preloadFile = FS_preloadFile;
@@ -7510,12 +7643,28 @@ for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
 }
 
 // Begin runtime exports
+Module["addRunDependency"] = addRunDependency;
+
+Module["removeRunDependency"] = removeRunDependency;
+
+Module["FS_preloadFile"] = FS_preloadFile;
+
+Module["FS_unlink"] = FS_unlink;
+
+Module["FS_createPath"] = FS_createPath;
+
+Module["FS_createDevice"] = FS_createDevice;
+
+Module["FS_createDataFile"] = FS_createDataFile;
+
+Module["FS_createLazyFile"] = FS_createLazyFile;
+
 // End runtime exports
 // Begin JS library exports
 // End JS library exports
 // end include: postlibrary.js
 var ASM_CONSTS = {
-  67956: $0 => {
+  68388: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -7523,7 +7672,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  68171: () => {
+  68603: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -7531,7 +7680,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  68318: () => {
+  68750: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -7539,7 +7688,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  68552: $0 => {
+  68984: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -7563,11 +7712,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  69104: () => {
+  69536: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  69172: ($0, $1, $2, $3) => {
+  69604: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -7609,7 +7758,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  70865: ($0, $1, $2, $3) => {
+  71297: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -7641,7 +7790,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  72040: ($0, $1) => {
+  72472: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -7660,7 +7809,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  72645: ($0, $1) => {
+  73077: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -7674,7 +7823,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  73134: $0 => {
+  73566: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -7708,7 +7857,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  74140: ($0, $1, $2) => {
+  74572: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -7779,7 +7928,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  75606: ($0, $1, $2, $3, $4) => {
+  76038: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -7816,18 +7965,18 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  76594: $0 => {
+  77026: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  76677: () => {
+  77109: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  76746: () => window.innerWidth,
-  76776: () => window.innerHeight
+  77178: () => window.innerWidth,
+  77208: () => window.innerHeight
 };
 
 // Imports from the Wasm binary.

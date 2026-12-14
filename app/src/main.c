@@ -1,4 +1,4 @@
-/* simple rect -- SDL2, strict C89.
+/* bitmap display -- SDL2, strict C89.
  *
  * Two builds, one source:
  *   - WebAssembly (emcc): uses <SDL2/SDL.h> and the browser animation loop
@@ -14,13 +14,29 @@
 #include <SDL.h>
 #endif
 
+#include "utilities.h"
+
 #define CANVAS_SIZE_X 512
 #define CANVAS_SIZE_Y 512
 #define SQUARE_SIZE 128
 
-static SDL_Renderer *renderer;
+/* Where the bitmap comes from in each build.
+ *   Emscripten: build.bat's --preload-file packs assets\ into the
+ *     .data package, mounted at /assets in the virtual filesystem.
+ *   Native: resolved against out_win\ (the exe's own directory, via
+ *     SDL_GetBasePath), so assets\ sits one directory up from the exe.
+ */
+#ifdef __EMSCRIPTEN__
+#define IMAGE_PATH_TRUDEAU "assets/img/trudeau_9x16_p04.bmp"
+#else
+#define IMAGE_PATH_TRUDEAU "../assets/img/trudeau_9x16_p04.bmp"
+#endif
 
-int fade_alpha = 255;
+static SDL_Renderer *renderer;
+static SDL_Texture *image;    /* NULL until the BMP loads; draw() checks it */
+static SDL_Rect image_rect;   /* the bitmap at natural size, centered */
+
+Uint8 fade_alpha = 255;
 
 SDL_Rect canvas_full = {
         0,
@@ -29,13 +45,41 @@ SDL_Rect canvas_full = {
         CANVAS_SIZE_Y
     };
 
-void fade_in(SDL_Renderer *renderer) {
+/* Load the app's bitmap as a texture (utilities.c does the actual file
+ * loading) and center it at its natural size. Must run after the
+ * renderer exists (textures belong to a renderer). On any failure
+ * image stays NULL and draw() keeps drawing the square.
+ */
+static void setup_image(void) {
+    SDL_Texture *tex;
+    int w, h;
 
-    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+    tex = load_image(renderer, IMAGE_PATH_TRUDEAU);
+    if (tex == NULL) {
+        return;
+    }
 
-    // fade val
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, fade_alpha);
-    SDL_RenderFillRect(renderer, &canvas_full);
+    if (SDL_QueryTexture(tex, NULL, NULL, &w, &h) != 0) {
+        SDL_Log("SDL_QueryTexture failed: %s", SDL_GetError());
+        SDL_DestroyTexture(tex);
+        return;
+    }
+
+    image = tex;
+    image_rect.w = w;
+    image_rect.h = h;
+    image_rect.x = (CANVAS_SIZE_X - w) / 2;
+    image_rect.y = (CANVAS_SIZE_Y - h) / 2;
+}
+
+/* Parameter is deliberately not called 'renderer': that would hide the
+ * file-scope renderer and trip /W4's C4459. */
+void fade_in(SDL_Renderer *rend) {
+
+    SDL_SetRenderDrawBlendMode(rend, SDL_BLENDMODE_BLEND);
+
+    SDL_SetRenderDrawColor(rend, 0, 0, 0, fade_alpha);
+    SDL_RenderFillRect(rend, &canvas_full);
 
     if ( fade_alpha > 0) {
         fade_alpha -= 1;
@@ -43,6 +87,11 @@ void fade_in(SDL_Renderer *renderer) {
 }
 
 static void draw(void) {
+
+    /*
+    int64 elapsed = SDL_GetTicks64();
+    */
+
     SDL_Rect square = {
         (CANVAS_SIZE_X - SQUARE_SIZE) / 2,
         (CANVAS_SIZE_Y - SQUARE_SIZE) / 2,
@@ -53,8 +102,14 @@ static void draw(void) {
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
 
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-    SDL_RenderFillRect(renderer, &square);
+    if (image != NULL) {
+        /* NULL source rect: draw the whole bitmap into image_rect. */
+        SDL_RenderCopy(renderer, image, NULL, &image_rect);
+    } else {
+        /* Fallback while the bitmap is unavailable: the blue square. */
+        SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+        SDL_RenderFillRect(renderer, &square);
+    }
 
     fade_in(renderer);
 
@@ -67,6 +122,8 @@ int main(void) {
     SDL_Init(SDL_INIT_VIDEO);
 
     SDL_CreateWindowAndRenderer(CANVAS_SIZE_Y, CANVAS_SIZE_Y, 0, &window, &renderer);
+
+    setup_image();
 
 #ifdef __EMSCRIPTEN__
     /* Render via the browser's animation loop. Drawing only once in main()
@@ -94,6 +151,9 @@ int main(void) {
     }
 #endif
 
+    if (image != NULL) {
+        SDL_DestroyTexture(image);
+    }
     SDL_Quit();
     return 0;
 }

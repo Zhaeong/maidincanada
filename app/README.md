@@ -1,17 +1,27 @@
 # Basic Emscripten App
 
 A minimal C program compiled to WebAssembly with Emscripten. It uses SDL2
-(bundled with Emscripten via `-sUSE_SDL=2`) to draw a blue square centered
-on a 512×512 canvas.
+(bundled with Emscripten via `-sUSE_SDL=2`) to draw
+`assets/img/trudeau_9x16_p04.bmp` centered on a 512×512 canvas, fading in
+from black.
 
 See live at: https://zhaeong.github.io/maidincanada/
 
 ## Layout
 
-- `src/main.c` — the C source. Creates a 512×512 SDL window (mapped to the
-  page's `<canvas>`), clears it to white, and fills a centered blue square.
+- `src/main.c` — the C source. Loads `assets/img/trudeau_9x16_p04.bmp`,
+  centers it (272×480) on a 512×512 SDL window (mapped to the page's
+  `<canvas>`), fading in from black. Falls back to a blue square if the
+  bitmap is missing.
+- `src/utilities.[ch]` — reusable helpers. `load_image(renderer, path)`
+  loads a BMP as a texture, handling per-build path resolution (MEMFS
+  paths on Emscripten, exe-relative `SDL_GetBasePath` natively) and
+  nearest-neighbour sampling.
+- `assets/img/` — bitmaps drawn by the app. Packed into the build via
+  `--preload-file assets` and mounted at `/assets` in the Emscripten
+  virtual filesystem; loaded natively relative to `out_win\app.exe`.
 - `build.bat` — sets up the emsdk environment (from `../emsdk`) and compiles
-  to `out/index.html` + `.js` + `.wasm`.
+  to `out/index.html` + `.js` + `.wasm` + `.data`.
 
 ## Build
 
@@ -31,7 +41,7 @@ Afterwards the build.bat script should handle all that:
 build.bat
 
 Which does:
-emcc src\main.c -O2 -o out\index.html -sUSE_SDL=2 --shell-file shell.html -g1 -sMINIFY_HTML=0
+emcc src\main.c -O2 -o out\index.html -sUSE_SDL=2 --preload-file assets --shell-file shell.html -g1 -sMINIFY_HTML=0
 ```
 
 (`--shell-file` uses the minimal page in `shell.html` instead of the default
@@ -45,9 +55,13 @@ JS/HTML readable rather than minified.)
 The generated `.wasm` must be served over HTTP (not opened via `file://`):
 
 ```
-python -m http.server --directory out
+node serve.js
 ```
 
+(or `python -m http.server --directory out`, if a real Python is on PATH —
+on this machine the `python` alias is the Microsoft Store stub, so use
+`D:\miniconda\python.exe` explicitly).
+
 Then open http://localhost:8000 — the canvas on the shell page shows the
-blue square. (Rendering needs a browser, so `node out/index.js` is not
+bitmap fading in. (Rendering needs a browser, so `node out/index.js` is not
 applicable for this version.)
