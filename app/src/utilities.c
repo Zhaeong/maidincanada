@@ -9,6 +9,7 @@
 
 #include "utilities.h"
 
+
 SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
     SDL_Surface *surface;
     SDL_Texture *tex;

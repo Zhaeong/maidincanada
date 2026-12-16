@@ -20,6 +20,9 @@
 #define CANVAS_SIZE_Y 512
 #define SQUARE_SIZE 128
 
+/* frametime, 60FPS ~= 16ms per frame*/
+#define FRAME_TIME 16
+
 /* Where the bitmap comes from in each build.
  *   Emscripten: build.bat's --preload-file packs assets\ into the
  *     .data package, mounted at /assets in the virtual filesystem.
@@ -38,6 +41,9 @@ static SDL_Rect image_rect;   /* the bitmap at natural size, centered */
 
 Uint8 fade_alpha = 255;
 
+Uint64 frame_start;
+Uint64 frame_end;
+
 SDL_Rect canvas_full = {
         0,
         0,
@@ -45,6 +51,12 @@ SDL_Rect canvas_full = {
         CANVAS_SIZE_Y
     };
 
+SDL_Rect square = {
+        (CANVAS_SIZE_X - SQUARE_SIZE) / 2,
+        (CANVAS_SIZE_Y - SQUARE_SIZE) / 2,
+        SQUARE_SIZE,
+        SQUARE_SIZE
+    };
 /* Load the app's bitmap as a texture (utilities.c does the actual file
  * loading) and center it at its natural size. Must run after the
  * renderer exists (textures belong to a renderer). On any failure
@@ -82,22 +94,17 @@ void fade_in(SDL_Renderer *rend) {
     SDL_RenderFillRect(rend, &canvas_full);
 
     if ( fade_alpha > 0) {
-        fade_alpha -= 1;
+        fade_alpha -= 5;
+    } else {
+        fade_alpha = 0;
     }
 }
 
 static void draw(void) {
 
-    /*
-    int64 elapsed = SDL_GetTicks64();
-    */
-
-    SDL_Rect square = {
-        (CANVAS_SIZE_X - SQUARE_SIZE) / 2,
-        (CANVAS_SIZE_Y - SQUARE_SIZE) / 2,
-        SQUARE_SIZE,
-        SQUARE_SIZE
-    };
+    /* Gotta declare variable above logic for C89*/
+    Uint64 elapsed;
+    frame_start = SDL_GetTicks64();
 
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
@@ -114,6 +121,20 @@ static void draw(void) {
     fade_in(renderer);
 
     SDL_RenderPresent(renderer);
+
+    frame_end = SDL_GetTicks64();
+
+    elapsed = frame_end - frame_start;
+    
+    if ( elapsed < FRAME_TIME ) {
+        SDL_Delay(FRAME_TIME - (Uint32)elapsed);
+        /*
+        Note: 1000 / frametime == FPS
+        SDL_Log("elapsed: %llu)", 1000/(FRAME_TIME - elapsed));
+        */
+    }
+
+
 }
 
 int main(void) {
