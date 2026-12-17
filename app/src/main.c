@@ -16,8 +16,8 @@
 
 #include "utilities.h"
 
-#define CANVAS_SIZE_X 512
-#define CANVAS_SIZE_Y 512
+#define CANVAS_SIZE_X 640
+#define CANVAS_SIZE_Y 480
 #define SQUARE_SIZE 128
 
 /* frametime, 60FPS ~= 16ms per frame*/
@@ -31,11 +31,19 @@
  */
 #ifdef __EMSCRIPTEN__
 #define IMAGE_PATH_TRUDEAU "assets/img/trudeau_9x16_p04.bmp"
+#define IMAGE_PATH_FONT "assets/img/font.bmp"
 #else
 #define IMAGE_PATH_TRUDEAU "../assets/img/trudeau_9x16_p04.bmp"
+#define IMAGE_PATH_FONT "../assets/img/font.bmp"
 #endif
 
 static SDL_Renderer *renderer;
+
+/* Font*/
+static SDL_Texture *font_image;   
+static SDL_Rect font_rect; 
+
+/* Trudeau*/
 static SDL_Texture *image;    /* NULL until the BMP loads; draw() checks it */
 static SDL_Rect image_rect;   /* the bitmap at natural size, centered */
 
@@ -62,7 +70,8 @@ SDL_Rect square = {
  * renderer exists (textures belong to a renderer). On any failure
  * image stays NULL and draw() keeps drawing the square.
  */
-static void setup_image(void) {
+static void setup_images(void) {
+    
     SDL_Texture *tex;
     int w, h;
 
@@ -82,6 +91,27 @@ static void setup_image(void) {
     image_rect.h = h;
     image_rect.x = (CANVAS_SIZE_X - w) / 2;
     image_rect.y = (CANVAS_SIZE_Y - h) / 2;
+
+    tex = load_image(renderer, IMAGE_PATH_FONT);
+    if (tex == NULL) {
+        return;
+    }
+
+        if (SDL_QueryTexture(tex, NULL, NULL, &w, &h) != 0) {
+        SDL_Log("SDL_QueryTexture failed: %s", SDL_GetError());
+        SDL_DestroyTexture(tex);
+        return;
+    }
+
+    font_image = tex;
+    font_rect.w = w;
+    font_rect.h = h;
+    font_rect.x = 20;
+    font_rect.y = 20;
+
+
+
+
 }
 
 /* Parameter is deliberately not called 'renderer': that would hide the
@@ -118,6 +148,8 @@ static void draw(void) {
         SDL_RenderFillRect(renderer, &square);
     }
 
+    SDL_RenderCopy(renderer, font_image, NULL, &font_rect);
+
     fade_in(renderer);
 
     SDL_RenderPresent(renderer);
@@ -142,9 +174,9 @@ int main(void) {
 
     SDL_Init(SDL_INIT_VIDEO);
 
-    SDL_CreateWindowAndRenderer(CANVAS_SIZE_Y, CANVAS_SIZE_Y, 0, &window, &renderer);
+    SDL_CreateWindowAndRenderer(CANVAS_SIZE_X, CANVAS_SIZE_Y, 0, &window, &renderer);
 
-    setup_image();
+    setup_images();
 
 #ifdef __EMSCRIPTEN__
     /* Render via the browser's animation loop. Drawing only once in main()

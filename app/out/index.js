@@ -29,7 +29,7 @@ var ENVIRONMENT_IS_NODE = globalThis.process?.versions?.node && globalThis.proce
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Owen\AppData\Local\Temp\tmplsb6o4kw.js
+// include: C:\Users\Owen\AppData\Local\Temp\tmp8w_123bk.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -145,15 +145,19 @@ Module["expectedDataFileDownloads"]++;
   }
   loadPackage({
     "files": [ {
-      "filename": "/assets/img/trudeau_9x16_p04.bmp",
+      "filename": "/assets/img/font.bmp",
       "start": 0,
-      "end": 391734
+      "end": 278
+    }, {
+      "filename": "/assets/img/trudeau_9x16_p04.bmp",
+      "start": 278,
+      "end": 392012
     } ],
-    "remote_package_size": 391734
+    "remote_package_size": 392012
   });
 }))();
 
-// end include: C:\Users\Owen\AppData\Local\Temp\tmplsb6o4kw.js
+// end include: C:\Users\Owen\AppData\Local\Temp\tmp8w_123bk.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -7664,7 +7668,7 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 // End JS library exports
 // end include: postlibrary.js
 var ASM_CONSTS = {
-  68388: $0 => {
+  68404: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -7672,7 +7676,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  68603: () => {
+  68619: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -7680,7 +7684,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  68750: () => {
+  68766: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -7688,7 +7692,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  68984: $0 => {
+  69e3: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -7712,11 +7716,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  69536: () => {
+  69552: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  69604: ($0, $1, $2, $3) => {
+  69620: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -7758,7 +7762,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  71297: ($0, $1, $2, $3) => {
+  71313: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -7790,7 +7794,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  72472: ($0, $1) => {
+  72488: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -7809,7 +7813,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  73077: ($0, $1) => {
+  73093: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -7823,7 +7827,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  73566: $0 => {
+  73582: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -7857,7 +7861,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  74572: ($0, $1, $2) => {
+  74588: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -7928,7 +7932,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  76038: ($0, $1, $2, $3, $4) => {
+  76054: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -7965,18 +7969,18 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  77026: $0 => {
+  77042: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  77109: () => {
+  77125: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  77178: () => window.innerWidth,
-  77208: () => window.innerHeight
+  77194: () => window.innerWidth,
+  77224: () => window.innerHeight
 };
 
 // Imports from the Wasm binary.
