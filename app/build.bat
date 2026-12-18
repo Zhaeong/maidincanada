@@ -23,7 +23,7 @@ if not exist "%~dp0out" mkdir "%~dp0out"
 :: the file. With the target the tree is mounted at /assets.
 :: -g1 keeps whitespace in the generated JS and -sMINIFY_HTML=0 keeps the
 :: HTML unminified, so out\index.js and out\index.html stay readable.
-call emcc "%~dp0src\main.c" "%~dp0src\utilities.c" -O2 -o "%~dp0out\index.html" ^
+call emcc "%~dp0src\main.c" "%~dp0src\utilities.c" "%~dp0src\font_engine.c" -O2 -o "%~dp0out\index.html" ^
     -sUSE_SDL=2 ^
     --preload-file "%~dp0assets@/assets" ^
     --shell-file "%~dp0shell.html" ^
@@ -65,7 +65,8 @@ if not exist "%OUTWIN%" mkdir "%OUTWIN%"
 :: conformance-checked with clang first, using the same flags as the
 :: emcc stage above.  The executable itself is still built by cl below.
 "%CLANG%" -std=c89 -pedantic-errors -Werror=declaration-after-statement ^
-    -fsyntax-only -I"%SDL2%\include" "%~dp0src\main.c" "%~dp0src\utilities.c"
+    -fsyntax-only -I"%SDL2%\include" "%~dp0src\main.c" "%~dp0src\utilities.c" ^
+    "%~dp0src\font_engine.c"
 
 if ERRORLEVEL 1 (
   echo C89 conformance check failed for the native branch.
@@ -79,8 +80,8 @@ call "E:\visualstudio2026\VC\Auxiliary\Build\vcvarsall.bat" x64
 ::   /W4  high warning level
 :: /Fo names a DIRECTORY here (note the doubled backslash before the quote:
 :: otherwise the trailing \" would be parsed as an escaped quote) because
-:: there are now two sources -- each gets its own .obj (main, utilities).
-cl /Za /W4 "%~dp0src\main.c" "%~dp0src\utilities.c" ^
+:: there are now three sources -- each gets its own .obj.
+cl /Za /W4 "%~dp0src\main.c" "%~dp0src\utilities.c" "%~dp0src\font_engine.c" ^
     /I"%SDL2%\include" ^
     /Fe:"%OUTWIN%\app.exe" /Fo:"%OUTWIN%\\" ^
     /link /LIBPATH:"%SDL2%\lib\x64" SDL2.lib
@@ -92,6 +93,7 @@ if ERRORLEVEL 1 (
 
 if exist "%OUTWIN%\main.obj" del "%OUTWIN%\main.obj" >nul
 if exist "%OUTWIN%\utilities.obj" del "%OUTWIN%\utilities.obj" >nul
+if exist "%OUTWIN%\font_engine.obj" del "%OUTWIN%\font_engine.obj" >nul
 
 :: app.exe needs SDL2.dll beside it to run.
 copy /y "%SDL2%\lib\x64\SDL2.dll" "%OUTWIN%\" >nul

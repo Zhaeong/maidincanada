@@ -109,9 +109,6 @@ static void setup_images(void) {
     font_rect.x = 20;
     font_rect.y = 20;
 
-
-
-
 }
 
 /* Parameter is deliberately not called 'renderer': that would hide the
