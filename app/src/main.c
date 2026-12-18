@@ -104,8 +104,8 @@ static void setup_images(void) {
     }
 
     font_image = tex;
-    font_rect.w = w;
-    font_rect.h = h;
+    font_rect.w = 23;
+    font_rect.h = 28;
     font_rect.x = 20;
     font_rect.y = 20;
 
@@ -134,7 +134,13 @@ static void draw(void) {
 
     /* Gotta declare variable above logic for C89*/
     Uint64 elapsed;
+    static SDL_Rect letter_rect;
+
+
     frame_start = SDL_GetTicks64();
+    
+
+
 
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
@@ -148,7 +154,11 @@ static void draw(void) {
         SDL_RenderFillRect(renderer, &square);
     }
 
-    SDL_RenderCopy(renderer, font_image, NULL, &font_rect);
+    letter_rect.w = 23;
+    letter_rect.h = 28;
+    letter_rect.x = 1;
+    letter_rect.y = 1;
+    SDL_RenderCopy(renderer, font_image, &letter_rect, &font_rect);
 
     fade_in(renderer);
 

@@ -29,7 +29,7 @@ var ENVIRONMENT_IS_NODE = globalThis.process?.versions?.node && globalThis.proce
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Owen\AppData\Local\Temp\tmp8w_123bk.js
+// include: C:\Users\Owen\AppData\Local\Temp\tmpf6b1z6o1.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -147,17 +147,17 @@ Module["expectedDataFileDownloads"]++;
     "files": [ {
       "filename": "/assets/img/font.bmp",
       "start": 0,
-      "end": 278
+      "end": 1318
     }, {
       "filename": "/assets/img/trudeau_9x16_p04.bmp",
-      "start": 278,
-      "end": 392012
+      "start": 1318,
+      "end": 393052
     } ],
-    "remote_package_size": 392012
+    "remote_package_size": 393052
   });
 }))();
 
-// end include: C:\Users\Owen\AppData\Local\Temp\tmp8w_123bk.js
+// end include: C:\Users\Owen\AppData\Local\Temp\tmpf6b1z6o1.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
