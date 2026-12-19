@@ -41,7 +41,6 @@
 static SDL_Renderer *renderer;
 
 /* Font*/
-struct font_info font;
 static SDL_Texture *font_image;   
 static SDL_Rect font_rect; 
 
@@ -188,7 +187,7 @@ int main(void) {
 
     setup_images();
 
-    load_font(renderer, &font);
+    load_font(renderer);
     
 
 #ifdef __EMSCRIPTEN__

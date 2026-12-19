@@ -7,17 +7,29 @@
 
 #include "font_engine.h"
 
+struct font_info my_font = {
+    /* supported_chars */
+    { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' },
+    /* font_stride_x (example 8px width for all 26) */
+    {  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 },
+    /* font_stride_y (example 16px height for all 26) */
+    { 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16 }
+};
 
-void load_font(SDL_Renderer *rend, struct font_info *font) {
-    SDL_Surface *surface;
-    SDL_Texture *tex;
+SDL_Surface *surface;
+SDL_Texture *tex;
+
+void load_font(SDL_Renderer *rend) {
+
     char path[384];
 
     Uint32 *pixels;
     int pitch_px;
     Uint32 pixel;
 
-    Uint8 r, g, b, a;
+    Uint8 r = 0, g = 0, b = 0, a = 0;
+
+    Uint8 num_pad = 0;
 
     /* Nearest-neighbour sampling: this is pixel art, it must stay crisp
      * if it is ever scaled. SDL snapshots this hint when the texture is
@@ -53,13 +65,23 @@ void load_font(SDL_Renderer *rend, struct font_info *font) {
 
     pixels = (Uint32 *)surface->pixels;
     pitch_px   = surface->pitch / 4;          /* pixels per row, rows are padded */
-    pixel   = pixels[0 * pitch_px + 0];    /* 0xRRGGBBAA */
 
-    SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);
+    while (! (r == 255 && g == 255 && b == 255 && a == 255 ))
+    {    
+        /* y * pitch + x*/
+        pixel   = pixels[num_pad * pitch_px + num_pad];    /* 0xRRGGBBAA */
+        
+        SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);
 
-    if (r == BORDER_R && g == BORDER_G && b == BORDER_B && a == BORDER_A ) {
-        SDL_Log("pixel: %u", pixel);
+        if (r == BORDER_R && g == BORDER_G && b == BORDER_B && a == BORDER_A ) {
+            SDL_Log("pixel: %u", pixel);
+        }
+
+        num_pad += 1;
+        
     }
+
+    SDL_Log("pixel: %u", num_pad);
 
 
 }

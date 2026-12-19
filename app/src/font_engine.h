@@ -18,11 +18,15 @@
 #define BORDER_B 192
 #define BORDER_A 255
 
+
+#define NUM_CHARS 26
+
 struct font_info{
-    uint8_t font_stride_x;
-    uint8_t font_stride_y;
+    char    supported_chars[NUM_CHARS];
+    uint8_t font_stride_x[NUM_CHARS];
+    uint8_t font_stride_y[NUM_CHARS];
 };
 
-void load_font(SDL_Renderer *rend, struct font_info *font);
+void load_font(SDL_Renderer *rend);
 
 #endif /* FONTENGINE_H */
