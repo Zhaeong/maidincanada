@@ -29,6 +29,9 @@ void load_font(SDL_Renderer *rend) {
 
     Uint8 r = 0, g = 0, b = 0, a = 0;
 
+    int num_chars = 0;
+    int char_x = 0, char_y = 0;
+    int i;
     Uint8 num_pad = 0;
 
     /* Nearest-neighbour sampling: this is pixel art, it must stay crisp
@@ -60,28 +63,45 @@ void load_font(SDL_Renderer *rend) {
         SDL_Log("SDL_LoadBMP(\"%s\") failed: %s", IMAGE_PATH_FONT, SDL_GetError());
     }
 
+    num_chars = surface->w / FONT_STRIDE;
+
     /* BMPs can be 8-bit palettised or 24-bit; convert to a known layout first */
     surface = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA32, 0);
 
     pixels = (Uint32 *)surface->pixels;
     pitch_px   = surface->pitch / 4;          /* pixels per row, rows are padded */
 
-    while (! (r == 255 && g == 255 && b == 255 && a == 255 ))
-    {    
-        /* y * pitch + x*/
-        pixel   = pixels[num_pad * pitch_px + num_pad];    /* 0xRRGGBBAA */
-        
-        SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);
+    num_chars = surface->w / FONT_STRIDE;
+    for( i = 0; i < num_chars; i++) {
 
-        if (r == BORDER_R && g == BORDER_G && b == BORDER_B && a == BORDER_A ) {
-            SDL_Log("pixel: %u", pixel);
+        char_x = i * FONT_STRIDE;
+        char_y = 0;
+        /* Find the char's padding */
+        pixel = pixels[char_y * pitch_px + char_x]; 
+        SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);  
+        while (! (r == 255 && g == 255 && b == 255 && a == 255 )) { 
+            char_x += 1;   
+            char_y += 1;   
+            /* y * pitch + x */
+            pixel = pixels[char_y * pitch_px + char_x]; 
+            SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);  
+           
         }
 
-        num_pad += 1;
-        
+        num_pad = (Uint8) char_y; /* steps taken == border thickness */
+
+        SDL_Log("char %d ('%c'): num_pad = %u",
+                i, my_font.supported_chars[i], (unsigned) num_pad);
+
+        my_font.font_start_x[i] = (uint8_t) ((i * FONT_STRIDE) + num_pad);
+        my_font.font_end_x[i]   = (uint8_t) ((i * FONT_STRIDE) + FONT_STRIDE - num_pad);
+        my_font.font_start_y[i] = num_pad;
+        my_font.font_end_y[i]   = (uint8_t) (surface->h - num_pad);
     }
 
-    SDL_Log("pixel: %u", num_pad);
+
+
+    SDL_Log("pixel: %u", char_y);
 
 
 }
