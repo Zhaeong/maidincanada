@@ -15,6 +15,7 @@
 #endif
 
 #include "utilities.h"
+#include "font_engine.h"
 
 #define CANVAS_SIZE_X 640
 #define CANVAS_SIZE_Y 480
@@ -40,6 +41,7 @@
 static SDL_Renderer *renderer;
 
 /* Font*/
+struct font_info font;
 static SDL_Texture *font_image;   
 static SDL_Rect font_rect; 
 
@@ -150,12 +152,13 @@ static void draw(void) {
         SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
         SDL_RenderFillRect(renderer, &square);
     }
-
+/*
     letter_rect.w = 23;
     letter_rect.h = 28;
     letter_rect.x = 1;
     letter_rect.y = 1;
     SDL_RenderCopy(renderer, font_image, &letter_rect, &font_rect);
+    */
 
     fade_in(renderer);
 
@@ -184,6 +187,9 @@ int main(void) {
     SDL_CreateWindowAndRenderer(CANVAS_SIZE_X, CANVAS_SIZE_Y, 0, &window, &renderer);
 
     setup_images();
+
+    load_font(renderer, &font);
+    
 
 #ifdef __EMSCRIPTEN__
     /* Render via the browser's animation loop. Drawing only once in main()

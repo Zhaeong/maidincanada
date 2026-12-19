@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug app.exe (MSVC)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/app/out_win/app.exe",
+      "cwd": "${workspaceFolder}/app/out_win",
+      "preLaunchTask": "Build native (debug)",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
