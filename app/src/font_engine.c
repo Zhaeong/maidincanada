@@ -17,7 +17,7 @@ struct font_info my_font = {
 };
 
 SDL_Surface *surface;
-SDL_Texture *tex;
+SDL_Texture *font_texture;
 
 void load_font(SDL_Renderer *rend) {
 
@@ -90,18 +90,66 @@ void load_font(SDL_Renderer *rend) {
 
         num_pad = (Uint8) char_y; /* steps taken == border thickness */
 
-        SDL_Log("char %d ('%c'): num_pad = %u",
-                i, my_font.supported_chars[i], (unsigned) num_pad);
+        SDL_Log("char %d ('%c'): num_pad = %u", i, my_font.supported_chars[i], (unsigned) num_pad);
 
-        my_font.font_start_x[i] = (uint8_t) ((i * FONT_STRIDE) + num_pad);
-        my_font.font_end_x[i]   = (uint8_t) ((i * FONT_STRIDE) + FONT_STRIDE - num_pad);
-        my_font.font_start_y[i] = num_pad;
-        my_font.font_end_y[i]   = (uint8_t) (surface->h - num_pad);
+        my_font.char_x[i] = (uint8_t) ((i * FONT_STRIDE) + num_pad);
+        my_font.char_w[i]   =  (uint8_t) (FONT_STRIDE - (num_pad * 2));
+        my_font.char_y[i] = num_pad;
+        my_font.char_h[i]   = (uint8_t) (surface->h - (num_pad * 2));
     }
 
-
+    font_texture = SDL_CreateTextureFromSurface(rend, surface);
 
     SDL_Log("pixel: %u", char_y);
 
 
 }
+
+
+void render_text(SDL_Renderer *rend, Uint32 x, Uint32 y, const char *text) {
+    size_t string_idx;
+    size_t font_idx;
+
+    SDL_Rect rect_src = {
+        0,
+        0,
+        0,
+        0
+    };
+
+    SDL_Rect rect_dst = {
+        0,
+        0,
+        0,
+        0
+    };
+
+    if (!text) return;
+
+    for (string_idx = 0; text[string_idx] != '\0'; string_idx++) {
+        char current = text[string_idx];
+
+        for (font_idx = 0; my_font.supported_chars[font_idx] != current; font_idx++);
+
+        /*SDL_Log("char: %c, idx: %lu", current, font_idx);*/
+
+        rect_src.x = my_font.char_x[font_idx];
+        rect_src.y = my_font.char_y[font_idx];
+        rect_src.w = my_font.char_w[font_idx];
+        rect_src.h = my_font.char_h[font_idx];
+
+        rect_dst.x = x;
+        /* The padding * 2 is to bottom align all the characters*/
+        rect_dst.y = y + (my_font.char_y[font_idx] * 2);
+        rect_dst.w = my_font.char_w[font_idx];
+        rect_dst.h = my_font.char_h[font_idx];
+
+        SDL_RenderCopy(rend, font_texture, &rect_src, &rect_dst);
+
+        x += my_font.char_w[font_idx];
+
+    }
+
+}
+
+

@@ -23,12 +23,14 @@
 
 struct font_info{
     char    supported_chars[NUM_CHARS];
-    uint8_t font_start_x[NUM_CHARS];
-    uint8_t font_end_x[NUM_CHARS];
-    uint8_t font_start_y[NUM_CHARS];    
-    uint8_t font_end_y[NUM_CHARS];
+    uint8_t char_x[NUM_CHARS];
+    uint8_t char_w[NUM_CHARS];
+    uint8_t char_y[NUM_CHARS];    
+    uint8_t char_h[NUM_CHARS];
 };
 
 void load_font(SDL_Renderer *rend);
+
+void render_text(SDL_Renderer *rend, Uint32 x, Uint32 y, const char *text);
 
 #endif /* FONTENGINE_H */

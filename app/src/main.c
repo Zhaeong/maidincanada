@@ -136,9 +136,6 @@ static void draw(void) {
 
 
     frame_start = SDL_GetTicks64();
-    
-
-
 
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
@@ -151,16 +148,11 @@ static void draw(void) {
         SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
         SDL_RenderFillRect(renderer, &square);
     }
-/*
-    letter_rect.w = 23;
-    letter_rect.h = 28;
-    letter_rect.x = 1;
-    letter_rect.y = 1;
-    SDL_RenderCopy(renderer, font_image, &letter_rect, &font_rect);
-    */
 
+    render_text(renderer, 50, 50, "AB");
+
+    /* fade_in before render so all textures fade in*/
     fade_in(renderer);
-
     SDL_RenderPresent(renderer);
 
     frame_end = SDL_GetTicks64();
