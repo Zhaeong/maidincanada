@@ -29,7 +29,6 @@ void load_font(SDL_Renderer *rend) {
 
     Uint8 r = 0, g = 0, b = 0, a = 0;
 
-    int num_chars = 0;
     int char_x = 0, char_y = 0;
     int i;
     Uint8 num_pad = 0;
@@ -63,7 +62,6 @@ void load_font(SDL_Renderer *rend) {
         SDL_Log("SDL_LoadBMP(\"%s\") failed: %s", IMAGE_PATH_FONT, SDL_GetError());
     }
 
-    num_chars = surface->w / FONT_STRIDE;
 
     /* BMPs can be 8-bit palettised or 24-bit; convert to a known layout first */
     surface = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA32, 0);
@@ -71,8 +69,8 @@ void load_font(SDL_Renderer *rend) {
     pixels = (Uint32 *)surface->pixels;
     pitch_px   = surface->pitch / 4;          /* pixels per row, rows are padded */
 
-    num_chars = surface->w / FONT_STRIDE;
-    for( i = 0; i < num_chars; i++) {
+
+    for( i = 0; i < NUM_CHARS; i++) {
 
         char_x = i * FONT_STRIDE;
         char_y = 0;
@@ -90,18 +88,17 @@ void load_font(SDL_Renderer *rend) {
 
         num_pad = (Uint8) char_y; /* steps taken == border thickness */
 
-        SDL_Log("char %d ('%c'): num_pad = %u", i, my_font.supported_chars[i], (unsigned) num_pad);
+        
 
-        my_font.char_x[i] = (uint8_t) ((i * FONT_STRIDE) + num_pad);
-        my_font.char_w[i]   =  (uint8_t) (FONT_STRIDE - (num_pad * 2));
+        my_font.char_x[i] = (uint16_t) ((i * FONT_STRIDE) + num_pad);
+        my_font.char_w[i]   =  (uint16_t) (FONT_STRIDE - (num_pad * 2));
         my_font.char_y[i] = num_pad;
-        my_font.char_h[i]   = (uint8_t) (surface->h - (num_pad * 2));
+        my_font.char_h[i]   = (uint16_t) (surface->h - (num_pad * 2));
+
+        SDL_Log("char %d ('%c'): num_pad = %u, x = %u", i, my_font.supported_chars[i], (unsigned) num_pad, (unsigned) my_font.char_x[i]);
     }
 
     font_texture = SDL_CreateTextureFromSurface(rend, surface);
-
-    SDL_Log("pixel: %u", char_y);
-
 
 }
 

@@ -149,7 +149,7 @@ static void draw(void) {
         SDL_RenderFillRect(renderer, &square);
     }
 
-    render_text(renderer, 50, 50, "AB");
+    render_text(renderer, 50, 50, "MAIDINCANADA");
 
     /* fade_in before render so all textures fade in*/
     fade_in(renderer);
