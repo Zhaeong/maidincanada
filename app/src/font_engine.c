@@ -25,13 +25,13 @@ void load_font(SDL_Renderer *rend) {
 
     Uint32 *pixels;
     int pitch_px;
-    Uint32 pixel;
+
 
     Uint8 r = 0, g = 0, b = 0, a = 0;
 
-    int char_x = 0, char_y = 0;
+    
     int i;
-    Uint8 num_pad = 0;
+
 
     /* Nearest-neighbour sampling: this is pixel art, it must stay crisp
      * if it is ever scaled. SDL snapshots this hint when the texture is
@@ -71,31 +71,44 @@ void load_font(SDL_Renderer *rend) {
 
 
     for( i = 0; i < NUM_CHARS; i++) {
+        Uint32 pixel;
+        int char_x = i * FONT_STRIDE;
+        int char_y = 0;
 
-        char_x = i * FONT_STRIDE;
-        char_y = 0;
-        /* Find the char's padding */
-        pixel = pixels[char_y * pitch_px + char_x]; 
+        int mid_x = char_x + FONT_STRIDE/2;
+        int mid_y = char_y + surface->h/2;
+
+        int left_pad = 0;
+        int top_pad = 0;
+
+        /* left pad */
+        pixel = pixels[mid_y * pitch_px + char_x]; 
         SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);  
         while (! (r == 255 && g == 255 && b == 255 && a == 255 )) { 
             char_x += 1;   
-            char_y += 1;   
+            left_pad += 1;
             /* y * pitch + x */
-            pixel = pixels[char_y * pitch_px + char_x]; 
-            SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);  
-           
+            pixel = pixels[mid_y * pitch_px + char_x]; 
+            SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);             
         }
 
-        num_pad = (Uint8) char_y; /* steps taken == border thickness */
+        /* top pad */
+        pixel = pixels[char_y * pitch_px + mid_x]; 
+        SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);  
+        while (! (r == 255 && g == 255 && b == 255 && a == 255 )) { 
+            char_y += 1;   
+            top_pad += 1;
+            /* y * pitch + x */
+            pixel = pixels[char_y * pitch_px + mid_x]; 
+            SDL_GetRGBA(pixel, surface->format, &r, &g, &b, &a);             
+        }
 
-        
+        my_font.char_x[i] = (uint16_t) ((i * FONT_STRIDE) + left_pad);
+        my_font.char_w[i] = (uint16_t) (FONT_STRIDE - (left_pad * 2));
+        my_font.char_y[i] = (uint16_t) top_pad;
+        my_font.char_h[i] = (uint16_t) (surface->h - (top_pad * 2));
 
-        my_font.char_x[i] = (uint16_t) ((i * FONT_STRIDE) + num_pad);
-        my_font.char_w[i]   =  (uint16_t) (FONT_STRIDE - (num_pad * 2));
-        my_font.char_y[i] = num_pad;
-        my_font.char_h[i]   = (uint16_t) (surface->h - (num_pad * 2));
-
-        SDL_Log("char %d ('%c'): num_pad = %u, x = %u", i, my_font.supported_chars[i], (unsigned) num_pad, (unsigned) my_font.char_x[i]);
+        SDL_Log("char %d ('%c'): left_pad = %u, top_pad = %u, w = %u", i, my_font.supported_chars[i], (unsigned) left_pad, (unsigned) top_pad, (unsigned) my_font.char_w[i]);
     }
 
     font_texture = SDL_CreateTextureFromSurface(rend, surface);
@@ -107,28 +120,27 @@ void render_text(SDL_Renderer *rend, Uint32 x, Uint32 y, const char *text) {
     size_t string_idx;
     size_t font_idx;
 
-    SDL_Rect rect_src = {
-        0,
-        0,
-        0,
-        0
-    };
-
-    SDL_Rect rect_dst = {
-        0,
-        0,
-        0,
-        0
-    };
-
     if (!text) return;
 
     for (string_idx = 0; text[string_idx] != '\0'; string_idx++) {
+        SDL_Rect rect_src = {
+            0,
+            0,
+            0,
+            0
+        };
+
+        SDL_Rect rect_dst = {
+            0,
+            0,
+            0,
+            0
+        };
         char current = text[string_idx];
 
         for (font_idx = 0; my_font.supported_chars[font_idx] != current; font_idx++);
 
-        /*SDL_Log("char: %c, idx: %lu", current, font_idx);*/
+        /*SDL_Log("char: %c, idx: %lu, w = %u, x = %u ",  current, font_idx, my_font.char_w[font_idx], x);*/
 
         rect_src.x = my_font.char_x[font_idx];
         rect_src.y = my_font.char_y[font_idx];
