@@ -5,7 +5,7 @@
       "label": "Build native (debug)",
       "type": "process",
       "command": "cmd.exe",
-      "args": ["/c", "${workspaceFolder}\\app\\build.bat", "native"],
+      "args": ["/c", "${workspaceFolder}\\app\\build.bat", "-win"],
       "problemMatcher": "$msCompile",
       "group": { "kind": "build", "isDefault": true },
       "presentation": {

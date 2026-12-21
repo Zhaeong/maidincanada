@@ -17,9 +17,11 @@ if not exist "%~dp0src\*.c" (
 set "SRCS="
 for %%I in ("%~dp0src\*.c") do set "SRCS=!SRCS! "%%~fI""
 
-:: "build.bat native" skips the WebAssembly stage and builds only the
-:: MSVC exe. VS Code's debug task uses this, so pressing F5 does not
-:: rebuild the wasm package every time.
+:: "build.bat -win" (or the legacy alias "build.bat native", which the
+:: VS Code debug task uses so pressing F5 does not rebuild the wasm
+:: package every time) skips the WebAssembly stage and builds only the
+:: MSVC exe. No argument means the full build (wasm + native).
+if /I "%~1"=="-win"   goto native
 if /I "%~1"=="native" goto native
 
 :: ---------------- 1. WebAssembly build (emcc) ----------------
