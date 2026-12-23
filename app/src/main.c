@@ -44,7 +44,7 @@ Uint8 fade_alpha = 255;
 
 
 Uint64 frame_start = 0;
-Uint64 frame_end = 0;
+Uint64 last_frame_start = 0;   /* start time of the previous run_game() call */
 Uint64 time_since_draw = 0;
 
 SDL_Rect canvas_full = {
@@ -107,6 +107,10 @@ static void run_game(void) {
 
     frame_start = SDL_GetTicks64();
 
+    /* Need to use time since last draw since the browser calls run_game() once per requestAnimationFrame, ~16.67ms apart */
+    time_since_draw += frame_start - last_frame_start;
+    last_frame_start = frame_start;
+
     SDL_GetMouseState(&mouse_x, &mouse_y);
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_QUIT) {
@@ -137,10 +141,6 @@ static void run_game(void) {
         draw(mouse_x, mouse_y);
         time_since_draw = 0;
     }
-
-    frame_end = SDL_GetTicks64();
-    time_since_draw += frame_end - frame_start;
-
 }
 
 
