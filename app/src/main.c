@@ -45,13 +45,15 @@ static SDL_Texture *font_image;
 static SDL_Rect font_rect; 
 
 /* Trudeau*/
-static SDL_Texture *image;    /* NULL until the BMP loads; draw() checks it */
-static SDL_Rect image_rect;   /* the bitmap at natural size, centered */
+static SDL_Texture *image;    
+static SDL_Rect image_rect;   
 
 Uint8 fade_alpha = 255;
 
-Uint64 frame_start;
-Uint64 frame_end;
+
+Uint64 frame_start = 0;
+Uint64 frame_end = 0;
+Uint64 time_since_draw = 0;
 
 SDL_Rect canvas_full = {
         0,
@@ -128,14 +130,10 @@ void fade_in(SDL_Renderer *rend) {
     }
 }
 
-static void draw(void) {
-
-    /* Gotta declare variable above logic for C89*/
-    Uint64 elapsed;
-    static SDL_Rect letter_rect;
-
-
-    frame_start = SDL_GetTicks64();
+static Uint64 draw(int mouse_x, int mouse_y) {
+    /* returns elapsed time it took to draw frame*/
+    Uint64 draw_start = SDL_GetTicks64();
+    Uint64 draw_end;
 
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
@@ -155,20 +153,46 @@ static void draw(void) {
     fade_in(renderer);
     SDL_RenderPresent(renderer);
 
-    frame_end = SDL_GetTicks64();
+    draw_end = SDL_GetTicks64();
+    return draw_end - draw_start;
+}
 
-    elapsed = frame_end - frame_start;
-    
-    if ( elapsed < FRAME_TIME ) {
-        SDL_Delay(FRAME_TIME - (Uint32)elapsed);
-        /*
-        Note: 1000 / frametime == FPS
-        SDL_Log("elapsed: %llu)", 1000/(FRAME_TIME - elapsed));
-        */
+static void run_game(void) {
+    int mouse_x, mouse_y;
+    SDL_Event event;
+
+    frame_start = SDL_GetTicks64();
+
+    SDL_GetMouseState(&mouse_x, &mouse_y);
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_QUIT) {
+            SDL_Log("quit");
+            SDL_Quit();
+        } 
+        if (event.type == SDL_MOUSEBUTTONDOWN) {
+            if (event.button.button == SDL_BUTTON_LEFT) {
+                int x = event.button.x;
+                int y = event.button.y;
+                SDL_Log("clicked: %d, %d", x, y);
+            }
+        }
     }
 
+    /*
+        Note: 1000 / frametime == FPS
+        SDL_Log("elapsed: %llu)", 1000/(FRAME_TIME - elapsed));
+    */
+    if (time_since_draw > FRAME_TIME) {
+        draw(mouse_x, mouse_y);
+        time_since_draw = 0;
+    }
+
+    frame_end = SDL_GetTicks64();
+    time_since_draw += frame_end - frame_start;
 
 }
+
+
 
 int main(void) {
     SDL_Window *window;
@@ -189,21 +213,15 @@ int main(void) {
      * 0 == use the browser's requestAnimationFrame
      * 1 == simulate an infinite loop so local stack variables aren't torn down prematurely
      */
-    emscripten_set_main_loop(draw, 0, 1);
+    emscripten_set_main_loop(run_game, 0, 1);
 #else
     /* Native: keep drawing until the window is closed. */
     {
         int running = 1;
 
         while (running) {
-            SDL_Event event;
-
-            while (SDL_PollEvent(&event)) {
-                if (event.type == SDL_QUIT)
-                    running = 0;
-            }
-            draw();
-            SDL_Delay(16);
+            run_game();
+            /* SDL_Delay(16); */
         }
     }
 #endif
