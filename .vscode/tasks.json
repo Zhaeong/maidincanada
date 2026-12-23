@@ -11,6 +11,11 @@
       "presentation": {
         "reveal": "always",
         "clear": true
+      },
+      "osx": {
+        "command": "bash",
+        "args": ["${workspaceFolder}/app/build.sh", "-mac"],
+        "problemMatcher": "$gcc"
       }
     },
     {
@@ -22,6 +27,11 @@
       "presentation": {
         "reveal": "always",
         "clear": true
+      },
+      "osx": {
+        "command": "bash",
+        "args": ["${workspaceFolder}/app/build.sh"],
+        "problemMatcher": "$gcc"
       }
     }
   ]

@@ -48,6 +48,18 @@ emcc src\main.c -O2 -o out\index.html -sUSE_SDL=2 --preload-file assets --shell-
 Emscripten-branded one; `-g1` and `-sMINIFY_HTML=0` keep the generated
 JS/HTML readable rather than minified.)
 
+On macOS, use `build.sh` instead (activate emsdk first with
+`source ../../emsdk/emsdk_env.sh` once installed, or let the script find
+`../../emsdk/emsdk_env.sh`):
+
+```
+./build.sh          # wasm + native (outputs out_mac/app)
+./build.sh -mac     # native only, skips wasm
+```
+
+If `SDL2.framework` is missing from `third_party/SDL2-2.32.10/`, `build.sh`
+automatically downloads SDL2 2.32.10 for macOS into `third_party/`.
+
 ```
 
 ## Run

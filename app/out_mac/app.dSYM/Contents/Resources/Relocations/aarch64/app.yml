@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/cindy/Documents/owen/maidincanada/app/out_mac/app'
+relocations:     []
+...

@@ -10,6 +10,19 @@
       "preLaunchTask": "Build native (debug)",
       "console": "internalConsole",
       "stopAtEntry": false
+    },
+    {
+      "name": "Debug app (macOS)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/app/out_mac/app",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/app/out_mac",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "lldb",
+      "preLaunchTask": "Build native (debug)"
     }
   ]
 }
