@@ -7,7 +7,6 @@
 #define FONTENGINE_H
 
 #ifdef __EMSCRIPTEN__
-
 #define IMAGE_PATH_FONT "assets/img/font.bmp"
 #else
 #define IMAGE_PATH_FONT "../assets/img/font.bmp"
@@ -22,7 +21,7 @@
 #define NUM_CHARS 28
 
 struct font_info{
-    char    supported_chars[NUM_CHARS];
+    char     supported_chars[NUM_CHARS];
     uint16_t char_x[NUM_CHARS];
     uint16_t char_w[NUM_CHARS];
     uint16_t char_y[NUM_CHARS];    

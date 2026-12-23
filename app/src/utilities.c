@@ -9,6 +9,7 @@
 
 #include "utilities.h"
 
+struct image_info images;
 
 SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
     SDL_Surface *surface;
@@ -53,4 +54,59 @@ SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
     }
 
     return tex;
+}
+
+
+/* Load the app's bitmap as a texture (utilities.c does the actual file
+ * loading) and center it at its natural size. Must run after the
+ * renderer exists (textures belong to a renderer). On any failure
+ * image stays NULL and draw() keeps drawing the square.
+ */
+void setup_images(SDL_Renderer *rend) {
+    
+    const char *image_str_list[] = IMAGE_LIST;
+    size_t i;
+
+    for (i = 0; image_str_list[i] != NULL; i++) {
+
+        SDL_Texture *tex;
+        int w, h;
+
+        tex = load_image(rend, image_str_list[i]);
+        if (tex == NULL) {
+            return;
+        }
+
+        if (SDL_QueryTexture(tex, NULL, NULL, &w, &h) != 0) {
+            SDL_Log("SDL_QueryTexture failed: %s", SDL_GetError());
+            SDL_DestroyTexture(tex);
+            return;
+        }
+
+        images.image_texture[i] = tex;
+        images.image_rect[i].w = w;
+        images.image_rect[i].h = h;
+        images.image_rect[i].x = 0;
+        images.image_rect[i].y = 0;
+    }
+
+}
+
+
+void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y) {
+
+    SDL_Rect dst_rect;
+    dst_rect.x = x;
+    dst_rect.y = y;
+    dst_rect.w = images.image_rect[image_idx].w;
+    dst_rect.h = images.image_rect[image_idx].h;
+    
+    if (images.image_texture[image_idx] != NULL) {
+        SDL_RenderCopy(rend, images.image_texture[image_idx], &images.image_rect[image_idx], &dst_rect);
+    } else {
+        SDL_SetRenderDrawColor(rend, 0, 0, 255, 255);
+        SDL_RenderFillRect(rend, &dst_rect);
+        SDL_Log("Failed to render imaged: %d", image_idx);
+    } 
+
 }

@@ -30,23 +30,11 @@
  *   Native: resolved against out_win\ (the exe's own directory, via
  *     SDL_GetBasePath), so assets\ sits one directory up from the exe.
  */
-#ifdef __EMSCRIPTEN__
-#define IMAGE_PATH_TRUDEAU "assets/img/trudeau_9x16_p04.bmp"
-#define IMAGE_PATH_FONT "assets/img/font.bmp"
-#else
-#define IMAGE_PATH_TRUDEAU "../assets/img/trudeau_9x16_p04.bmp"
-#define IMAGE_PATH_FONT "../assets/img/font.bmp"
-#endif
+
 
 static SDL_Renderer *renderer;
 
-/* Font*/
-static SDL_Texture *font_image;   
-static SDL_Rect font_rect; 
 
-/* Trudeau*/
-static SDL_Texture *image;    
-static SDL_Rect image_rect;   
 
 Uint8 fade_alpha = 255;
 
@@ -68,51 +56,7 @@ SDL_Rect square = {
         SQUARE_SIZE,
         SQUARE_SIZE
     };
-/* Load the app's bitmap as a texture (utilities.c does the actual file
- * loading) and center it at its natural size. Must run after the
- * renderer exists (textures belong to a renderer). On any failure
- * image stays NULL and draw() keeps drawing the square.
- */
-static void setup_images(void) {
-    
-    SDL_Texture *tex;
-    int w, h;
 
-    tex = load_image(renderer, IMAGE_PATH_TRUDEAU);
-    if (tex == NULL) {
-        return;
-    }
-
-    if (SDL_QueryTexture(tex, NULL, NULL, &w, &h) != 0) {
-        SDL_Log("SDL_QueryTexture failed: %s", SDL_GetError());
-        SDL_DestroyTexture(tex);
-        return;
-    }
-
-    image = tex;
-    image_rect.w = w;
-    image_rect.h = h;
-    image_rect.x = (CANVAS_SIZE_X - w) / 2;
-    image_rect.y = (CANVAS_SIZE_Y - h) / 2;
-
-    tex = load_image(renderer, IMAGE_PATH_FONT);
-    if (tex == NULL) {
-        return;
-    }
-
-        if (SDL_QueryTexture(tex, NULL, NULL, &w, &h) != 0) {
-        SDL_Log("SDL_QueryTexture failed: %s", SDL_GetError());
-        SDL_DestroyTexture(tex);
-        return;
-    }
-
-    font_image = tex;
-    font_rect.w = 23;
-    font_rect.h = 28;
-    font_rect.x = 20;
-    font_rect.y = 20;
-
-}
 
 /* Parameter is deliberately not called 'renderer': that would hide the
  * file-scope renderer and trip /W4's C4459. */
@@ -138,16 +82,12 @@ static Uint64 draw(int mouse_x, int mouse_y) {
     SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
     SDL_RenderClear(renderer);
 
-    if (image != NULL) {
-        /* NULL source rect: draw the whole bitmap into image_rect. */
-        SDL_RenderCopy(renderer, image, NULL, &image_rect);
-    } else {
-        /* Fallback while the bitmap is unavailable: the blue square. */
-        SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-        SDL_RenderFillRect(renderer, &square);
-    }
+    render_image(renderer, IMAGE_TRUDEAU, 100, 100);
 
     render_text(renderer, 50, 50, "MaID IN CANADA");
+
+    /* Cursor render last */
+    render_image(renderer, IMAGE_CURSOR, mouse_x, mouse_y);
 
     /* fade_in before render so all textures fade in*/
     fade_in(renderer);
@@ -168,6 +108,7 @@ static void run_game(void) {
         if (event.type == SDL_QUIT) {
             SDL_Log("quit");
             SDL_Quit();
+            return;
         } 
         if (event.type == SDL_MOUSEBUTTONDOWN) {
             if (event.button.button == SDL_BUTTON_LEFT) {
@@ -201,7 +142,9 @@ int main(void) {
 
     SDL_CreateWindowAndRenderer(CANVAS_SIZE_X, CANVAS_SIZE_Y, 0, &window, &renderer);
 
-    setup_images();
+    SDL_ShowCursor(SDL_DISABLE);
+
+    setup_images(renderer);
 
     load_font(renderer);
     
@@ -226,9 +169,9 @@ int main(void) {
     }
 #endif
 
-    if (image != NULL) {
+/*     if (image != NULL) {
         SDL_DestroyTexture(image);
-    }
+    } */
     SDL_Quit();
     return 0;
 }

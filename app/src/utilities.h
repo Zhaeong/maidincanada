@@ -12,6 +12,33 @@
 #include <SDL.h>
 #endif
 
+/* Texture loading logic, make sure num texture matches the image list */
+
+#define NUM_TEXTURES 2
+#define IMAGE_CURSOR  0
+#define IMAGE_TRUDEAU 1
+
+#ifdef __EMSCRIPTEN__
+#define IMAGE_LIST {                           \
+    "assets/img/cursor.bmp",                   \
+    "assets/img/trudeau_9x16_p04.bmp",         \
+    NULL                                       \
+}
+#else
+#define IMAGE_LIST {                           \
+    "../assets/img/cursor.bmp",                \
+    "../assets/img/trudeau_9x16_p04.bmp",      \
+    NULL                                       \
+}
+#endif
+
+
+struct image_info{
+    uint16_t image_idx[NUM_TEXTURES];
+    SDL_Texture *image_texture[NUM_TEXTURES];    
+    SDL_Rect image_rect[NUM_TEXTURES];   
+};
+
 /* Load a BMP from img_path as a texture for the given renderer.
  *
  * img_path is interpreted per build:
@@ -28,5 +55,9 @@
  * via SDL_Log (visible in the browser console / program stderr).
  */
 SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path);
+
+void setup_images(SDL_Renderer *rend);
+
+void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y);
 
 #endif /* UTILITIES_H */
