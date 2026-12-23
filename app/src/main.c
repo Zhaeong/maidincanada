@@ -34,6 +34,10 @@
 
 static SDL_Renderer *renderer;
 
+/* Cleared by run_game() on SDL_QUIT so main()'s native loop can exit;
+ * run_game must stay void(void) for emscripten_set_main_loop. */
+static int app_running = 1;
+
 
 
 Uint8 fade_alpha = 255;
@@ -107,6 +111,12 @@ static void run_game(void) {
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_QUIT) {
             SDL_Log("quit");
+            app_running = 0;
+#ifdef __EMSCRIPTEN__
+            /* Web: stop the browser main loop; main() never resumes
+             * past emscripten_set_main_loop(..., simulate=1). */
+            emscripten_cancel_main_loop();
+#endif
             SDL_Quit();
             return;
         } 
@@ -160,9 +170,7 @@ int main(void) {
 #else
     /* Native: keep drawing until the window is closed. */
     {
-        int running = 1;
-
-        while (running) {
+        while (app_running) {
             run_game();
             /* SDL_Delay(16); */
         }
