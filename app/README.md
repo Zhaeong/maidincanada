@@ -60,7 +60,7 @@ On macOS, use `build.sh` instead (activate emsdk first with
 If `SDL2.framework` is missing from `third_party/SDL2-2.32.10/`, `build.sh`
 automatically downloads SDL2 2.32.10 for macOS into `third_party/`.
 
-```
+
 
 ## Run
 
@@ -68,6 +68,12 @@ The generated `.wasm` must be served over HTTP (not opened via `file://`):
 
 ```
 node serve.js
+```
+
+Or
+
+```
+python3.12 -m http.server 8000 --directory out
 ```
 
 (or `python -m http.server --directory out`, if a real Python is on PATH —
