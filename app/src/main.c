@@ -110,6 +110,7 @@ int main(void) {
 
     load_font(renderer);
     
+    level_table[g_current_level].init(renderer);
 
 #ifdef __EMSCRIPTEN__
     /* Render via the browser's animation loop. Drawing only once in main()
