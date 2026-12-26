@@ -60,4 +60,6 @@ void setup_images(SDL_Renderer *rend);
 
 void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y);
 
+void fade_in(SDL_Renderer *rend);
+
 #endif /* UTILITIES_H */

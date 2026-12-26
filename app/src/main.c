@@ -14,15 +14,11 @@
 #include <SDL.h>
 #endif
 
+#include "game_globals.h"
 #include "utilities.h"
 #include "font_engine.h"
 
-#define CANVAS_SIZE_X 640
-#define CANVAS_SIZE_Y 480
-#define SQUARE_SIZE 128
 
-/* frametime, 60FPS ~= 16ms per frame*/
-#define FRAME_TIME 16
 
 /* Where the bitmap comes from in each build.
  *   Emscripten: build.bat's --preload-file packs assets\ into the
@@ -39,56 +35,12 @@ static SDL_Renderer *renderer;
 static int app_running = 1;
 
 
-
-Uint8 fade_alpha = 255;
-
-
-Uint64 frame_start = 0;
-Uint64 last_frame_start = 0;   /* start time of the previous run_game() call */
-Uint64 time_since_draw = 0;
-
-SDL_Rect canvas_full = {
-        0,
-        0,
-        CANVAS_SIZE_X,
-        CANVAS_SIZE_Y
-    };
-
-SDL_Rect square = {
-        (CANVAS_SIZE_X - SQUARE_SIZE) / 2,
-        (CANVAS_SIZE_Y - SQUARE_SIZE) / 2,
-        SQUARE_SIZE,
-        SQUARE_SIZE
-    };
-
-
-/* Parameter is deliberately not called 'renderer': that would hide the
- * file-scope renderer and trip /W4's C4459. */
-void fade_in(SDL_Renderer *rend) {
-
-    SDL_SetRenderDrawBlendMode(rend, SDL_BLENDMODE_BLEND);
-
-    SDL_SetRenderDrawColor(rend, 0, 0, 0, fade_alpha);
-    SDL_RenderFillRect(rend, &canvas_full);
-
-    if ( fade_alpha > 0) {
-        fade_alpha -= 5;
-    } else {
-        fade_alpha = 0;
-    }
-}
-
 static Uint64 draw(int mouse_x, int mouse_y) {
     /* returns elapsed time it took to draw frame*/
     Uint64 draw_start = SDL_GetTicks64();
     Uint64 draw_end;
 
-    SDL_SetRenderDrawColor(renderer, 255, 165, 0, 255);
-    SDL_RenderClear(renderer);
-
-    render_image(renderer, IMAGE_TRUDEAU, 100, 100);
-
-    render_text(renderer, 50, 50, "MaID IN CANADA");
+    level_table[g_current_level].draw(renderer, mouse_x, mouse_y);
 
     /* Cursor render last */
     render_image(renderer, IMAGE_CURSOR, mouse_x, mouse_y);

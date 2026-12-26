@@ -8,6 +8,7 @@
 #endif
 
 #include "utilities.h"
+#include "game_globals.h"
 
 struct image_info images;
 
@@ -109,4 +110,31 @@ void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y) {
         SDL_Log("Failed to render imaged: %d", image_idx);
     } 
 
+}
+
+
+
+/* Parameter is deliberately not called 'renderer': that would hide the
+ * file-scope renderer and trip /W4's C4459. */
+void fade_in(SDL_Renderer *rend) {
+
+    SDL_Rect canvas_full = {
+        0,
+        0,
+        CANVAS_SIZE_X,
+        CANVAS_SIZE_Y
+    };
+
+    SDL_SetRenderDrawBlendMode(rend, SDL_BLENDMODE_BLEND);
+
+    SDL_SetRenderDrawColor(rend, 0, 0, 0, g_fade_alpha);
+
+    
+    SDL_RenderFillRect(rend, &canvas_full);
+
+    if ( g_fade_alpha > 0) {
+        g_fade_alpha -= 5;
+    } else {
+        g_fade_alpha = 0;
+    }
 }

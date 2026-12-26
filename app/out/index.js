@@ -14,10 +14,10 @@
 // after the generated code, you will need to define   var Module = {};
 // before the code. Then that object will be used in the code, and you
 // can continue to use Module afterwards as well.
-var Module = typeof Module !== "undefined" ? Module : {};
+var Module = typeof Module != "undefined" ? Module : {};
 
 // Determine the runtime environment we are in. You can customize this by
-// setting the ENVIRONMENT setting at compile time.
+// setting the ENVIRONMENT setting at compile time (see settings.js).
 // Attempt to auto-detect the environment
 var ENVIRONMENT_IS_WEB = !!globalThis.window;
 
@@ -29,15 +29,15 @@ var ENVIRONMENT_IS_NODE = globalThis.process?.versions?.node && globalThis.proce
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: /var/folders/wz/_3ysh9nn5mv7yq9hyxdz5rm00000gn/T/tmpbx6la711.js
+// include: D:\temp\tmp7j6fud7p.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
 
 ((() => {
   // Do not attempt to redownload the virtual filesystem data when in a pthread or a Wasm Worker context.
-  var isPthread = typeof ENVIRONMENT_IS_PTHREAD !== "undefined" && ENVIRONMENT_IS_PTHREAD;
-  var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER !== "undefined" && ENVIRONMENT_IS_WASM_WORKER;
+  var isPthread = typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD;
+  var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER;
   if (isPthread || isWasmWorker) return;
   var isNode = globalThis.process && globalThis.process.versions && globalThis.process.versions.node && globalThis.process.type != "renderer";
   async function loadPackage(metadata) {
@@ -48,7 +48,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "/Users/cindy/Documents/owen/maidincanada/app/out/index.data";
+    var PACKAGE_NAME = "D:/Github/maidincanada/app/out/index.data";
     var REMOTE_PACKAGE_BASE = "index.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -123,9 +123,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_/Users/cindy/Documents/owen/maidincanada/app/out/index.data");
+        Module["removeRunDependency"]("datafile_D:/Github/maidincanada/app/out/index.data");
       }
-      Module["addRunDependency"]("datafile_/Users/cindy/Documents/owen/maidincanada/app/out/index.data");
+      Module["addRunDependency"]("datafile_D:/Github/maidincanada/app/out/index.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -147,21 +147,21 @@ Module["expectedDataFileDownloads"]++;
     "files": [ {
       "filename": "/assets/img/cursor.bmp",
       "start": 0,
-      "end": 198
+      "end": 358
     }, {
       "filename": "/assets/img/font.bmp",
-      "start": 198,
-      "end": 25876
+      "start": 358,
+      "end": 26036
     }, {
       "filename": "/assets/img/trudeau_9x16_p04.bmp",
-      "start": 25876,
-      "end": 417610
+      "start": 26036,
+      "end": 417770
     } ],
-    "remote_package_size": 417610
+    "remote_package_size": 417770
   });
 }))();
 
-// end include: /var/folders/wz/_3ysh9nn5mv7yq9hyxdz5rm00000gn/T/tmpbx6la711.js
+// end include: D:\temp\tmp7j6fud7p.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -174,7 +174,7 @@ var quit_ = (status, toThrow) => {
 // before the page load. In non-MODULARIZE modes generate it here.
 var _scriptName = globalThis.document?.currentScript?.src;
 
-if (typeof __filename !== "undefined") {
+if (typeof __filename != "undefined") {
   // Node
   _scriptName = __filename;
 } else if (ENVIRONMENT_IS_WORKER) {
@@ -218,7 +218,7 @@ if (ENVIRONMENT_IS_NODE) {
   }
   programArgs = process.argv.slice(2);
   // MODULARIZE will export the module in the proper place outside, we don't need to export here
-  if (typeof module !== "undefined") {
+  if (typeof module != "undefined") {
     module["exports"] = Module;
   }
   quit_ = (status, toThrow) => {
@@ -289,12 +289,10 @@ var err = console.error.bind(console);
 //    site/build/text/docs/api_reference/preamble.js.txt
 // You can also build docs locally as HTML or other formats in site/
 // An online HTML version (which may be of a different version of Emscripten)
-//    is up at https://emscripten.org/docs/api_reference/preamble.js.html
+//    is up at http://kripken.github.io/emscripten-site/docs/api_reference/preamble.js.html
 var wasmBinary;
 
 // Wasm globals
-var wasmModule;
-
 //========================================
 // Runtime essentials
 //========================================
@@ -344,7 +342,7 @@ function updateMemoryViews() {
 function preRun() {
   var preRun = Module["preRun"];
   if (preRun) {
-    if (typeof preRun === "function") preRun = [ preRun ];
+    if (typeof preRun == "function") preRun = [ preRun ];
     onPreRuns.push(...preRun);
   }
   // Begin ATPRERUNS hooks
@@ -365,7 +363,7 @@ function initRuntime() {
 function postRun() {
   var postRun = Module["postRun"];
   if (postRun) {
-    if (typeof postRun === "function") postRun = [ postRun ];
+    if (typeof postRun == "function") postRun = [ postRun ];
     onPostRuns.push(...postRun);
   }
   // Begin ATPOSTRUNS hooks
@@ -390,7 +388,15 @@ function postRun() {
   // a trap or not based on a hidden field within the object. So at the moment
   // we don't have a way of throwing a wasm trap from JS. TODO Make a JS API that
   // allows this in the wasm spec.
-  throw new WebAssembly.RuntimeError(what);
+  // Suppress closure compiler warning here. Closure compiler's builtin extern
+  // definition for WebAssembly.RuntimeError claims it takes no arguments even
+  // though it can.
+  // TODO(https://github.com/google/closure-compiler/pull/3913): Remove if/when upstream closure gets fixed.
+  /** @suppress {checkTypes} */ var e = new WebAssembly.RuntimeError(what);
+  // Throw the error whether or not MODULARIZE is set because abort is used
+  // in code paths apart from instantiation where an exception is expected
+  // to be thrown when abort is called.
+  throw e;
 }
 
 var wasmBinaryFile;
@@ -413,8 +419,8 @@ async function getWasmBinary(binaryFile) {
   if (!wasmBinary) {
     // Fetch the binary using readAsync
     try {
-      // Await so a rejection is caught and falls back to getBinarySync.
-      return await readAsync(binaryFile);
+      var response = await readAsync(binaryFile);
+      return new Uint8Array(response);
     } catch {}
   }
   // Otherwise, getBinarySync should be able to get it synchronously
@@ -471,6 +477,14 @@ async function createWasm() {
     updateMemoryViews();
     return wasmExports;
   }
+  // Prefer streaming instantiation if available.
+  function receiveInstantiationResult(result) {
+    // 'result' is a ResultObject object which has both the module and instance.
+    // receiveInstance() will swap in the exports (to Module.asm) so they can be called
+    // TODO: Due to Closure regression https://github.com/google/closure-compiler/issues/3193, the above line no longer optimizes out down to the following line.
+    // When the regression is fixed, can restore the above PTHREADS-enabled path.
+    return receiveInstance(result["instance"]);
+  }
   var info = getWasmImports();
   // User shell pages can write their own Module.instantiateWasm = function(imports, successCallback) callback
   // to manually instantiate the Wasm module themselves. This allows pages to
@@ -481,16 +495,13 @@ async function createWasm() {
   var instantiateWasm = Module["instantiateWasm"];
   if (instantiateWasm) {
     return new Promise(resolve => {
-      instantiateWasm(info, (inst, mod) => {
-        wasmModule = mod;
-        resolve(receiveInstance(inst));
-      });
+      instantiateWasm(info, inst => resolve(receiveInstance(inst)));
     });
   }
   wasmBinaryFile ??= findWasmBinary();
   var result = await instantiateAsync(wasmBinary, wasmBinaryFile, info);
-  wasmModule = result.module;
-  return receiveInstance(result.instance);
+  var exports = receiveInstantiationResult(result);
+  return exports;
 }
 
 // end include: preamble.js
@@ -520,68 +531,16 @@ var stackRestore = val => __emscripten_stack_restore(val);
 
 var stackSave = () => _emscripten_stack_get_current();
 
-const EINVAL = 28;
+/** @type {!Int32Array} */ var HEAP32;
 
-const EACCES = 2;
-
-const EAGAIN = 6;
-
-const EBADF = 8;
-
-const EBUSY = 10;
-
-const EEXIST = 20;
-
-const EFBIG = 22;
-
-const EIO = 29;
-
-const EISDIR = 31;
-
-const ELOOP = 32;
-
-const EMFILE = 33;
-
-const EMLINK = 34;
-
-const ENODEV = 43;
-
-const ENOENT = 44;
-
-const ENOMEM = 48;
-
-const ENOSYS = 52;
-
-const ENOTDIR = 54;
-
-const ENOTEMPTY = 55;
-
-const ENOTTY = 59;
-
-const EPERM = 63;
-
-const ESPIPE = 70;
-
-const EXDEV = 75;
-
-const FS_MAX_OPEN_FDS = 4096;
-
-var FS_createDataFile = (...args) => FS.createDataFile(...args);
-
-var preloadPlugins = [];
-
-var FS_handledByPreloadPlugin = async (byteArray, fullname) => {
-  // Ensure plugins are ready.
-  if (typeof Browser !== "undefined") Browser.init();
-  for (var plugin of preloadPlugins) {
-    if (plugin["canHandle"](fullname)) {
-      return plugin["handle"](byteArray, fullname);
-    }
-  }
-  // If no plugin handled this file then return the original/unmodified
-  // byteArray.
-  return byteArray;
+var syscallGetVarargI = () => {
+  // the `+` prepended here is necessary to convince the JSCompiler that varargs is indeed a number.
+  var ret = HEAP32[((+SYSCALLS.varargs) >> 2)];
+  SYSCALLS.varargs += 4;
+  return ret;
 };
+
+var syscallGetVarargP = syscallGetVarargI;
 
 var PATH = {
   isAbs: path => path.charAt(0) === "/",
@@ -641,13 +600,24 @@ var PATH = {
   join2: (l, r) => PATH.normalize(l + "/" + r)
 };
 
+var initRandomFill = () => {
+  // This block is not needed on v19+ since crypto.getRandomValues is builtin
+  if (ENVIRONMENT_IS_NODE) {
+    var nodeCrypto = require("node:crypto");
+    return view => (nodeCrypto.randomFillSync(view), 0);
+  }
+  return view => (crypto.getRandomValues(view), 0);
+};
+
+var randomFill = view => (randomFill = initRandomFill())(view);
+
 var PATH_FS = {
   resolve: (...args) => {
     var resolvedPath = "", resolvedAbsolute = false;
     for (var i = args.length - 1; i >= -1 && !resolvedAbsolute; i--) {
       var path = (i >= 0) ? args[i] : FS.cwd();
       // Skip empty and invalid entries
-      if (typeof path !== "string") {
+      if (typeof path != "string") {
         throw new TypeError("Arguments to path.resolve must be strings");
       } else if (!path) {
         return "";
@@ -694,78 +664,92 @@ var PATH_FS = {
   }
 };
 
-var dependenciesPromise = null;
+var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
 
-var dependenciesPromiseResolve = null;
+/**
+   * heapOrArray is either a regular array, or a JavaScript typed array view.
+   * @param {number} idx
+   * @param {number=} maxBytesToRead
+   * @param {boolean=} ignoreNul
+   * @return {number}
+   */ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
+  var maxIdx = idx + maxBytesToRead;
+  if (ignoreNul) return maxIdx;
+  // TextDecoder needs to know the byte length in advance, it doesn't stop on
+  // null terminator by itself.
+  // As a tiny code save trick, compare idx against maxIdx using a negation,
+  // so that maxBytesToRead=undefined/NaN means Infinity.
+  while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
+  return idx;
+};
 
-var resolveRunDependencies = async () => dependenciesPromise;
-
-var runDependencies = 0;
-
-var removeRunDependency = id => {
-  runDependencies--;
-  Module["monitorRunDependencies"]?.(runDependencies);
-  if (!runDependencies) {
-    dependenciesPromiseResolve();
+/**
+   * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
+   * array that contains uint8 values, returns a copy of that string as a
+   * Javascript String object.
+   * heapOrArray is either a regular array, or a JavaScript typed array view.
+   * @param {number=} idx
+   * @param {number=} maxBytesToRead
+   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
+   * @return {string}
+   */ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
+  var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
+  // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
+  if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
+    return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
   }
-};
-
-var addRunDependency = id => {
-  if (!runDependencies) {
-    dependenciesPromise = new Promise(resolve => dependenciesPromiseResolve = resolve);
-  }
-  runDependencies++;
-  Module["monitorRunDependencies"]?.(runDependencies);
-};
-
-var asyncLoad = async url => {
-  var arrayBuffer = await readAsync(url);
-  return new Uint8Array(arrayBuffer);
-};
-
-var getUniqueRunDependency = id => id;
-
-var FS_preloadFile = async (parent, name, url, canRead = undefined, canWrite = undefined, dontCreateFile = undefined, canOwn = undefined, preFinish = undefined) => {
-  // TODO we should allow people to just pass in a complete filename instead
-  // of parent and name being that we just join them anyways
-  var fullname = name ? PATH_FS.resolve(PATH.join2(parent, name)) : parent;
-  var dep = getUniqueRunDependency(`cp ${fullname}`);
-  // might have several active requests for the same fullname
-  addRunDependency(dep);
-  try {
-    var byteArray = url;
-    if (typeof url === "string") {
-      byteArray = await asyncLoad(url);
+  var str = "";
+  while (idx < endPtr) {
+    // For UTF8 byte structure, see:
+    // http://en.wikipedia.org/wiki/UTF-8#Description
+    // https://www.ietf.org/rfc/rfc2279.txt
+    // https://tools.ietf.org/html/rfc3629
+    var u0 = heapOrArray[idx++];
+    if (!(u0 & 128)) {
+      str += String.fromCharCode(u0);
+      continue;
     }
-    byteArray = await FS_handledByPreloadPlugin(byteArray, fullname);
-    preFinish?.();
-    if (!dontCreateFile) {
-      FS_createDataFile(parent, name, byteArray, canRead, canWrite, canOwn);
+    var u1 = heapOrArray[idx++] & 63;
+    if ((u0 & 224) == 192) {
+      str += String.fromCharCode(((u0 & 31) << 6) | u1);
+      continue;
     }
-  } finally {
-    removeRunDependency(dep);
+    var u2 = heapOrArray[idx++] & 63;
+    if ((u0 & 240) == 224) {
+      u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
+    } else {
+      u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
+    }
+    if (u0 < 65536) {
+      str += String.fromCharCode(u0);
+    } else {
+      var ch = u0 - 65536;
+      str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
+    }
   }
+  return str;
 };
 
-var FS_createPreloadedFile = (parent, name, url, canRead = undefined, canWrite = undefined, onload = undefined, onerror = undefined, dontCreateFile = undefined, canOwn = undefined, preFinish = undefined) => {
-  FS_preloadFile(parent, name, url, canRead, canWrite, dontCreateFile, canOwn, preFinish).then(onload).catch(onerror);
-};
+var FS_stdin_getChar_buffer = [];
 
 var lengthBytesUTF8 = str => {
   var len = 0;
   for (var i = 0; i < str.length; ++i) {
-    var u = str.codePointAt(i);
-    if (u <= 127) {
+    // Gotcha: charCodeAt returns a 16-bit word that is a UTF-16 encoded code
+    // unit, not a Unicode code point of the character! So decode
+    // UTF16->UTF32->UTF8.
+    // See http://unicode.org/faq/utf_bom.html#utf16-3
+    var c = str.charCodeAt(i);
+    // possibly a lead surrogate
+    if (c <= 127) {
       len++;
-    } else if (u <= 2047) {
+    } else if (c <= 2047) {
       len += 2;
-    } else if (u <= 65535) {
-      len += 3;
-    } else {
+    } else if (c >= 55296 && c <= 57343) {
       len += 4;
-      // Gotcha: if codePoint is over 0xFFFF, it is represented as a surrogate pair in UTF-16.
-      // We need to manually skip over the second code unit for correct iteration.
-      i++;
+      ++i;
+    } else {
+      len += 3;
     }
   }
   return len;
@@ -819,85 +803,182 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
   return u8array;
 };
 
-var FS_fileDataToTypedArray = data => {
-  if (typeof data === "string") {
-    data = intArrayFromString(data, true);
+var FS_stdin_getChar = () => {
+  if (!FS_stdin_getChar_buffer.length) {
+    var result = null;
+    if (ENVIRONMENT_IS_NODE) {
+      // we will read data by chunks of BUFSIZE
+      var BUFSIZE = 256;
+      var buf = Buffer.alloc(BUFSIZE);
+      var bytesRead = 0;
+      try {
+        bytesRead = fs.readSync(process.stdin.fd, buf, 0, BUFSIZE);
+      } catch (e) {
+        // Cross-platform differences: on Windows, reading EOF throws an
+        // exception, but on other OSes, reading EOF returns 0. Uniformize
+        // behavior by treating the EOF exception to return 0.
+        if (e.toString().includes("EOF")) bytesRead = 0; else throw e;
+      }
+      if (bytesRead > 0) {
+        result = buf.toString("utf-8", 0, bytesRead);
+      }
+    } else if (globalThis.window?.prompt) {
+      // Browser.
+      result = window.prompt("Input: ");
+      // returns null on cancel
+      if (result !== null) {
+        result += "\n";
+      }
+    } else {}
+    if (!result) {
+      return null;
+    }
+    FS_stdin_getChar_buffer = intArrayFromString(result, true);
   }
-  if (!data.subarray) {
-    data = new Uint8Array(data);
-  }
-  return data;
+  return FS_stdin_getChar_buffer.shift();
 };
 
-const S_IRUGO = 292;
-
-const S_IWUGO = 146;
-
-const S_IXUGO = 73;
-
-var FS_getMode = (canRead, canWrite) => {
-  var mode = 0;
-  if (canRead) mode |= S_IRUGO | S_IXUGO;
-  if (canWrite) mode |= S_IWUGO;
-  return mode;
-};
-
-const O_APPEND = 1024;
-
-const O_CREAT = 64;
-
-const O_RDONLY = 0;
-
-const O_RDWR = 2;
-
-const O_TRUNC = 512;
-
-const O_WRONLY = 1;
-
-var FS_modeStringToFlags = str => {
-  if (typeof str !== "string") return str;
-  var flagModes = {
-    "r": O_RDONLY,
-    "r+": O_RDWR,
-    "w": O_TRUNC | O_CREAT | O_WRONLY,
-    "w+": O_TRUNC | O_CREAT | O_RDWR,
-    "a": O_APPEND | O_CREAT | O_WRONLY,
-    "a+": O_APPEND | O_CREAT | O_RDWR
-  };
-  var flags = flagModes[str];
-  if (typeof flags === "undefined") {
-    throw new Error(`Unknown file open mode: ${str}`);
+var TTY = {
+  ttys: [],
+  init() {},
+  shutdown() {},
+  register(dev, ops) {
+    TTY.ttys[dev] = {
+      input: [],
+      output: [],
+      ops
+    };
+    FS.registerDevice(dev, TTY.stream_ops);
+  },
+  stream_ops: {
+    open(stream) {
+      var tty = TTY.ttys[stream.node.rdev];
+      if (!tty) {
+        throw new FS.ErrnoError(43);
+      }
+      stream.tty = tty;
+      stream.seekable = false;
+    },
+    close(stream) {
+      // flush any pending line data
+      stream.tty.ops.fsync(stream.tty);
+    },
+    fsync(stream) {
+      stream.tty.ops.fsync(stream.tty);
+    },
+    read(stream, buffer, offset, length, pos) {
+      if (!stream.tty || !stream.tty.ops.get_char) {
+        throw new FS.ErrnoError(60);
+      }
+      var bytesRead = 0;
+      for (var i = 0; i < length; i++) {
+        var result;
+        try {
+          result = stream.tty.ops.get_char(stream.tty);
+        } catch (e) {
+          throw new FS.ErrnoError(29);
+        }
+        if (result === undefined && !bytesRead) {
+          throw new FS.ErrnoError(6);
+        }
+        if (result === null || result === undefined) break;
+        bytesRead++;
+        buffer[offset + i] = result;
+        // We currently only support canonical mode (ICANON), where
+        // read(2) returns as soon as a line delimiter is read.
+        if (result === 10) break;
+      }
+      if (bytesRead) {
+        stream.node.atime = Date.now();
+      }
+      return bytesRead;
+    },
+    write(stream, buffer, offset, length, pos) {
+      if (!stream.tty || !stream.tty.ops.put_char) {
+        throw new FS.ErrnoError(60);
+      }
+      try {
+        for (var i = 0; i < length; i++) {
+          stream.tty.ops.put_char(stream.tty, buffer[offset + i]);
+        }
+      } catch (e) {
+        throw new FS.ErrnoError(29);
+      }
+      if (length) {
+        stream.node.mtime = stream.node.ctime = Date.now();
+      }
+      return i;
+    }
+  },
+  default_tty_ops: {
+    get_char(tty) {
+      return FS_stdin_getChar();
+    },
+    put_char(tty, val) {
+      if (val === null || val === 10) {
+        out(UTF8ArrayToString(tty.output));
+        tty.output = [];
+      } else {
+        if (val != 0) tty.output.push(val);
+      }
+    },
+    fsync(tty) {
+      if (tty.output?.length > 0) {
+        out(UTF8ArrayToString(tty.output));
+        tty.output = [];
+      }
+    },
+    ioctl_tcgets(tty) {
+      // typical setting
+      return {
+        c_iflag: 25856,
+        c_oflag: 5,
+        c_cflag: 191,
+        c_lflag: 35387,
+        c_cc: [ 3, 28, 127, 21, 4, 0, 1, 0, 17, 19, 26, 0, 18, 15, 23, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+      };
+    },
+    ioctl_tcsets(tty, optional_actions, data) {
+      // currently just ignore
+      return 0;
+    },
+    ioctl_tiocgwinsz(tty) {
+      return [ 24, 80 ];
+    }
+  },
+  default_tty1_ops: {
+    put_char(tty, val) {
+      if (val === null || val === 10) {
+        err(UTF8ArrayToString(tty.output));
+        tty.output = [];
+      } else {
+        if (val != 0) tty.output.push(val);
+      }
+    },
+    fsync(tty) {
+      if (tty.output?.length > 0) {
+        err(UTF8ArrayToString(tty.output));
+        tty.output = [];
+      }
+    }
   }
-  return flags;
 };
-
-/** @type {!Int8Array} */ var HEAP8;
-
-const MAP_PRIVATE = 2;
-
-const SEEK_CUR = 1;
-
-const SEEK_END = 2;
-
-const S_IFDIR = 16384;
-
-const S_IFLNK = 40960;
-
-const S_IRWXUGO = 511;
 
 var mmapAlloc = size => {
   abort();
 };
 
+/** @type {!Int8Array} */ var HEAP8;
+
 var MEMFS = {
   ops_table: null,
   mount(mount) {
-    return MEMFS.createNode(null, "/", S_IFDIR | S_IRWXUGO, 0);
+    return MEMFS.createNode(null, "/", 16895, 0);
   },
-  createNode(parent, name, mode, dev = undefined) {
+  createNode(parent, name, mode, dev) {
     if (FS.isBlkdev(mode) || FS.isFIFO(mode)) {
       // not supported
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     MEMFS.ops_table ||= {
       dir: {
@@ -988,7 +1069,7 @@ var MEMFS = {
     // For small filesizes (<1MB), perform size*2 geometric increase, but for
     // large sizes, do a much more conservative size*1.125 increase to avoid
     // overshooting the allocation cap by a very large margin.
-    const CAPACITY_DOUBLING_MAX = 1024 * 1024;
+    var CAPACITY_DOUBLING_MAX = 1024 * 1024;
     newCapacity = Math.max(newCapacity, (prevCapacity * (prevCapacity < CAPACITY_DOUBLING_MAX ? 2 : 1.125)) >>> 0);
     if (prevCapacity) newCapacity = Math.max(newCapacity, 256);
     // At minimum allocate 256b for each file when expanding.
@@ -1029,6 +1110,11 @@ var MEMFS = {
       attr.atime = new Date(node.atime);
       attr.mtime = new Date(node.mtime);
       attr.ctime = new Date(node.ctime);
+      // A Date only holds whole milliseconds: also return the exact times
+      // (e.g. as set by utimensat), which SYSCALLS.writeStat prefers.
+      attr.atimeMs = node.atime;
+      attr.mtimeMs = node.mtime;
+      attr.ctimeMs = node.ctime;
       // NOTE: In our implementation, st_blocks = Math.ceil(st_size/st_blksize),
       //       but this is not required by the standard.
       attr.blksize = 4096;
@@ -1049,12 +1135,12 @@ var MEMFS = {
       // This error may happen quite a bit. To avoid overhead we reuse it (and
       // suffer a lack of stack info).
       if (!MEMFS.doesNotExistError) {
-        MEMFS.doesNotExistError = new FS.ErrnoError(ENOENT);
+        MEMFS.doesNotExistError = new FS.ErrnoError(44);
         /** @suppress {checkTypes} */ MEMFS.doesNotExistError.stack = "<generic error, no stack>";
       }
       throw MEMFS.doesNotExistError;
     },
-    mknod(parent, name, mode, dev = undefined) {
+    mknod(parent, name, mode, dev) {
       return MEMFS.createNode(parent, name, mode, dev);
     },
     rename(old_node, new_dir, new_name) {
@@ -1065,7 +1151,7 @@ var MEMFS = {
       if (new_node && FS.isDir(old_node.mode)) {
         // if we're overwriting a directory at new_name, make sure it's empty.
         for (var i in new_node.contents) {
-          throw new FS.ErrnoError(ENOTEMPTY);
+          throw new FS.ErrnoError(55);
         }
       }
       // do the internal rewiring
@@ -1081,7 +1167,7 @@ var MEMFS = {
     rmdir(parent, name) {
       var node = FS.lookupNode(parent, name);
       for (var i in node.contents) {
-        throw new FS.ErrnoError(ENOTEMPTY);
+        throw new FS.ErrnoError(55);
       }
       delete parent.contents[name];
       parent.ctime = parent.mtime = Date.now();
@@ -1090,13 +1176,13 @@ var MEMFS = {
       return [ ".", "..", ...Object.keys(node.contents) ];
     },
     symlink(parent, newname, oldpath) {
-      var node = MEMFS.createNode(parent, newname, S_IRWXUGO | S_IFLNK, 0);
+      var node = MEMFS.createNode(parent, newname, 511 | 40960, 0);
       node.link = oldpath;
       return node;
     },
     readlink(node) {
       if (!FS.isLink(node.mode)) {
-        throw new FS.ErrnoError(EINVAL);
+        throw new FS.ErrnoError(28);
       }
       return node.link;
     }
@@ -1130,27 +1216,27 @@ var MEMFS = {
     },
     llseek(stream, offset, whence) {
       var position = offset;
-      if (whence === SEEK_CUR) {
+      if (whence === 1) {
         position += stream.position;
-      } else if (whence === SEEK_END) {
+      } else if (whence === 2) {
         if (FS.isFile(stream.node.mode)) {
           position += stream.node.usedBytes;
         }
       }
       if (position < 0) {
-        throw new FS.ErrnoError(EINVAL);
+        throw new FS.ErrnoError(28);
       }
       return position;
     },
     mmap(stream, length, position, prot, flags) {
       if (!FS.isFile(stream.node.mode)) {
-        throw new FS.ErrnoError(ENODEV);
+        throw new FS.ErrnoError(43);
       }
       var ptr;
       var allocated;
       var contents = stream.node.contents;
       // Only make a new copy when MAP_PRIVATE is specified.
-      if (!(flags & MAP_PRIVATE) && contents.buffer === HEAP8.buffer) {
+      if (!(flags & 2) && contents.buffer === HEAP8.buffer) {
         // We can't emulate MAP_SHARED when the file is not backed by the
         // buffer we're mapping to (e.g. the HEAP buffer).
         allocated = false;
@@ -1159,7 +1245,7 @@ var MEMFS = {
         allocated = true;
         ptr = mmapAlloc(length);
         if (!ptr) {
-          throw new FS.ErrnoError(ENOMEM);
+          throw new FS.ErrnoError(48);
         }
         if (contents) {
           // Try to avoid unnecessary slices.
@@ -1167,7 +1253,7 @@ var MEMFS = {
             if (contents.subarray) {
               contents = contents.subarray(position, position + length);
             } else {
-              contents = contents.slice(position, position + length);
+              contents = Array.prototype.slice.call(contents, position, position + length);
             }
           }
           HEAP8.set(contents, ptr);
@@ -1186,315 +1272,113 @@ var MEMFS = {
   }
 };
 
-const NAME_MAX = 255;
-
-const O_ACCMODE = 2097155;
-
-const O_DIRECTORY = 65536;
-
-const O_EXCL = 128;
-
-const O_NOFOLLOW = 131072;
-
-const POLLNVAL = 32;
-
-const PROT_WRITE = 2;
-
-const SEEK_SET = 0;
-
-const SYMLOOP_MAX = 40;
-
-const S_IALLUGO = 4095;
-
-const S_IFBLK = 24576;
-
-const S_IFCHR = 8192;
-
-const S_IFIFO = 4096;
-
-const S_IFMT = 61440;
-
-const S_IFREG = 32768;
-
-const S_IFSOCK = 49152;
-
-const S_ISVTX = 512;
-
-const B38400 = 15;
-
-const CREAD = 128;
-
-const CSIZE = 48;
-
-const ECHO = 8;
-
-const ECHOCTL = 512;
-
-const ECHOE = 16;
-
-const ECHOK = 32;
-
-const ECHOKE = 2048;
-
-const ENXIO = 60;
-
-var FS_stdin_getChar_buffer = [];
-
-var FS_stdin_getChar = () => {
-  if (!FS_stdin_getChar_buffer.length) {
-    var result = null;
-    if (ENVIRONMENT_IS_NODE) {
-      // we will read data by chunks of BUFSIZE
-      var BUFSIZE = 256;
-      var buf = Buffer.alloc(BUFSIZE);
-      var bytesRead = 0;
-      try {
-        bytesRead = fs.readSync(process.stdin.fd, buf, 0, BUFSIZE);
-      } catch (e) {
-        // Cross-platform differences: on Windows, reading EOF throws an
-        // exception, but on other OSes, reading EOF returns 0. Uniformize
-        // behavior by treating the EOF exception to return 0.
-        if (e.toString().includes("EOF")) bytesRead = 0; else throw e;
-      }
-      if (bytesRead > 0) {
-        result = buf.toString("utf-8", 0, bytesRead);
-      }
-    } else if (globalThis.window?.prompt) {
-      // Browser.
-      result = window.prompt("Input: ");
-      // returns null on cancel
-      if (result !== null) {
-        result += "\n";
-      }
-    } else {}
-    if (!result) {
-      return null;
-    }
-    FS_stdin_getChar_buffer = intArrayFromString(result, true);
+var FS_modeStringToFlags = str => {
+  if (typeof str != "string") return str;
+  var flagModes = {
+    "r": 0,
+    "r+": 2,
+    "w": 512 | 64 | 1,
+    "w+": 512 | 64 | 2,
+    "a": 1024 | 64 | 1,
+    "a+": 1024 | 64 | 2
+  };
+  var flags = flagModes[str];
+  if (typeof flags == "undefined") {
+    throw new Error(`Unknown file open mode: ${str}`);
   }
-  return FS_stdin_getChar_buffer.shift();
+  return flags;
 };
 
-const ICANON = 2;
-
-const ICRNL = 256;
-
-const IEXTEN = 32768;
-
-const IMAXBEL = 8192;
-
-const ISIG = 1;
-
-const IUTF8 = 16384;
-
-const IXON = 1024;
-
-const ONLCR = 4;
-
-const OPOST = 1;
-
-var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
-
-/**
-   * heapOrArray is either a regular array, or a JavaScript typed array view.
-   * @param {number} idx
-   * @param {number=} maxBytesToRead
-   * @param {boolean=} ignoreNul
-   * @return {number}
-   */ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
-  var maxIdx = idx + maxBytesToRead;
-  if (ignoreNul) return maxIdx;
-  // TextDecoder needs to know the byte length in advance, it doesn't stop on
-  // null terminator by itself.
-  // As a tiny code save trick, compare idx against maxIdx using a negation,
-  // so that maxBytesToRead=undefined/NaN means Infinity.
-  while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
-  return idx;
+var FS_fileDataToTypedArray = data => {
+  if (typeof data == "string") {
+    data = intArrayFromString(data, true);
+  }
+  if (!data.subarray) {
+    data = new Uint8Array(data);
+  }
+  return data;
 };
 
-/**
-   * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
-   * array that contains uint8 values, returns a copy of that string as a
-   * Javascript String object.
-   * heapOrArray is either a regular array, or a JavaScript typed array view.
-   * @param {number=} idx
-   * @param {number=} maxBytesToRead
-   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
-   * @return {string}
-   */ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
-  var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
-  // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
-  if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
-    return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
-  }
-  var str = "";
-  while (idx < endPtr) {
-    // For UTF8 byte structure, see:
-    // http://en.wikipedia.org/wiki/UTF-8#Description
-    // https://www.ietf.org/rfc/rfc2279.txt
-    // https://tools.ietf.org/html/rfc3629
-    var u0 = heapOrArray[idx++];
-    if (!(u0 & 128)) {
-      str += String.fromCharCode(u0);
-      continue;
-    }
-    var u1 = heapOrArray[idx++] & 63;
-    if ((u0 & 224) == 192) {
-      str += String.fromCharCode(((u0 & 31) << 6) | u1);
-      continue;
-    }
-    var u2 = heapOrArray[idx++] & 63;
-    if ((u0 & 240) == 224) {
-      u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
-    } else {
-      u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
-    }
-    if (u0 < 65536) {
-      str += String.fromCharCode(u0);
-    } else {
-      var ch = u0 - 65536;
-      str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
-    }
-  }
-  return str;
+var FS_getMode = (canRead, canWrite) => {
+  var mode = 0;
+  if (canRead) mode |= 292 | 73;
+  if (canWrite) mode |= 146;
+  return mode;
 };
 
-var TTY = {
-  ttys: [],
-  init() {},
-  shutdown() {},
-  register(dev, ops) {
-    TTY.ttys[dev] = {
-      input: [],
-      output: [],
-      ops
-    };
-    FS.registerDevice(dev, TTY.stream_ops);
-  },
-  stream_ops: {
-    open(stream) {
-      var tty = TTY.ttys[stream.node.rdev];
-      if (!tty) {
-        throw new FS.ErrnoError(ENODEV);
-      }
-      stream.tty = tty;
-      stream.seekable = false;
-    },
-    close(stream) {
-      // flush any pending line data
-      stream.tty.ops.fsync(stream.tty);
-    },
-    fsync(stream) {
-      stream.tty.ops.fsync(stream.tty);
-    },
-    read(stream, buffer, offset, length, pos) {
-      if (!stream.tty || !stream.tty.ops.get_char) {
-        throw new FS.ErrnoError(ENXIO);
-      }
-      var bytesRead = 0;
-      for (var i = 0; i < length; i++) {
-        var result;
-        try {
-          result = stream.tty.ops.get_char(stream.tty);
-        } catch (e) {
-          throw new FS.ErrnoError(EIO);
-        }
-        if (result === undefined && !bytesRead) {
-          throw new FS.ErrnoError(EAGAIN);
-        }
-        if (result === null || result === undefined) break;
-        bytesRead++;
-        buffer[offset + i] = result;
-        // We currently only support canonical mode (ICANON), where
-        // read(2) returns as soon as a line delimiter is read.
-        if (result === 10) break;
-      }
-      if (bytesRead) {
-        stream.node.atime = Date.now();
-      }
-      return bytesRead;
-    },
-    write(stream, buffer, offset, length, pos) {
-      if (!stream.tty || !stream.tty.ops.put_char) {
-        throw new FS.ErrnoError(ENXIO);
-      }
-      try {
-        for (var i = 0; i < length; i++) {
-          stream.tty.ops.put_char(stream.tty, buffer[offset + i]);
-        }
-      } catch (e) {
-        throw new FS.ErrnoError(EIO);
-      }
-      if (length) {
-        stream.node.mtime = stream.node.ctime = Date.now();
-      }
-      return i;
-    }
-  },
-  default_tty_ops: {
-    get_char(tty) {
-      return FS_stdin_getChar();
-    },
-    put_char(tty, val) {
-      if (val === null || val === 10) {
-        out(UTF8ArrayToString(tty.output));
-        tty.output = [];
-      } else {
-        if (val != 0) tty.output.push(val);
-      }
-    },
-    fsync(tty) {
-      if (tty.output?.length > 0) {
-        out(UTF8ArrayToString(tty.output));
-        tty.output = [];
-      }
-    },
-    ioctl_tcgets(tty) {
-      // typical setting
-      return {
-        c_iflag: ICRNL | IXON | IMAXBEL | IUTF8,
-        c_oflag: OPOST | ONLCR,
-        c_cflag: B38400 | CSIZE | CREAD,
-        c_lflag: ISIG | ICANON | ECHO | ECHOE | ECHOK | ECHOCTL | ECHOKE | IEXTEN,
-        c_cc: [ 3, 28, 127, 21, 4, 0, 1, 0, 17, 19, 26, 0, 18, 15, 23, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
-      };
-    },
-    ioctl_tcsets(tty, optional_actions, data) {
-      // currently just ignore
-      return 0;
-    },
-    ioctl_tiocgwinsz(tty) {
-      return [ 24, 80 ];
-    }
-  },
-  default_tty1_ops: {
-    put_char(tty, val) {
-      if (val === null || val === 10) {
-        err(UTF8ArrayToString(tty.output));
-        tty.output = [];
-      } else {
-        if (val != 0) tty.output.push(val);
-      }
-    },
-    fsync(tty) {
-      if (tty.output?.length > 0) {
-        err(UTF8ArrayToString(tty.output));
-        tty.output = [];
-      }
-    }
+var asyncLoad = async url => {
+  var arrayBuffer = await readAsync(url);
+  return new Uint8Array(arrayBuffer);
+};
+
+var FS_createDataFile = (...args) => FS.createDataFile(...args);
+
+var getUniqueRunDependency = id => id;
+
+var dependenciesPromise = null;
+
+var resolveRunDependencies = async () => dependenciesPromise;
+
+var runDependencies = 0;
+
+var dependenciesPromiseResolve = null;
+
+var removeRunDependency = id => {
+  runDependencies--;
+  Module["monitorRunDependencies"]?.(runDependencies);
+  if (!runDependencies) {
+    dependenciesPromiseResolve();
   }
 };
 
-var initRandomFill = () => {
-  // This block is not needed on v19+ since crypto.getRandomValues is builtin
-  if (ENVIRONMENT_IS_NODE) {
-    var nodeCrypto = require("node:crypto");
-    return view => (nodeCrypto.randomFillSync(view), 0);
+var addRunDependency = id => {
+  if (!runDependencies) {
+    dependenciesPromise = new Promise(resolve => dependenciesPromiseResolve = resolve);
   }
-  return view => (crypto.getRandomValues(view), 0);
+  runDependencies++;
+  Module["monitorRunDependencies"]?.(runDependencies);
 };
 
-var randomFill = view => (randomFill = initRandomFill())(view);
+var preloadPlugins = [];
+
+var FS_handledByPreloadPlugin = async (byteArray, fullname) => {
+  // Ensure plugins are ready.
+  if (typeof Browser != "undefined") Browser.init();
+  for (var plugin of preloadPlugins) {
+    if (plugin["canHandle"](fullname)) {
+      return plugin["handle"](byteArray, fullname);
+    }
+  }
+  // If no plugin handled this file then return the original/unmodified
+  // byteArray.
+  return byteArray;
+};
+
+var FS_preloadFile = async (parent, name, url, canRead, canWrite, dontCreateFile, canOwn, preFinish) => {
+  // TODO we should allow people to just pass in a complete filename instead
+  // of parent and name being that we just join them anyways
+  var fullname = name ? PATH_FS.resolve(PATH.join2(parent, name)) : parent;
+  var dep = getUniqueRunDependency(`cp ${fullname}`);
+  // might have several active requests for the same fullname
+  addRunDependency(dep);
+  try {
+    var byteArray = url;
+    if (typeof url == "string") {
+      byteArray = await asyncLoad(url);
+    }
+    byteArray = await FS_handledByPreloadPlugin(byteArray, fullname);
+    preFinish?.();
+    if (!dontCreateFile) {
+      FS_createDataFile(parent, name, byteArray, canRead, canWrite, canOwn);
+    }
+  } finally {
+    removeRunDependency(dep);
+  }
+};
+
+var FS_createPreloadedFile = (parent, name, url, canRead, canWrite, onload, onerror, dontCreateFile, canOwn, preFinish) => {
+  FS_preloadFile(parent, name, url, canRead, canWrite, dontCreateFile, canOwn, preFinish).then(onload).catch(onerror);
+};
 
 var FS = {
   root: null,
@@ -1506,6 +1390,7 @@ var FS = {
   currentPath: "/",
   initialized: false,
   ignorePermissions: true,
+  filesystems: null,
   syncFSRequests: 0,
   ErrnoError: class {
     name="ErrnoError";
@@ -1528,13 +1413,13 @@ var FS = {
       this.node = val;
     }
     get isRead() {
-      return (this.flags & O_ACCMODE) !== O_WRONLY;
+      return (this.flags & 2097155) !== 1;
     }
     get isWrite() {
-      return (this.flags & O_ACCMODE) !== O_RDONLY;
+      return (this.flags & 2097155) !== 0;
     }
     get isAppend() {
-      return (this.flags & O_APPEND);
+      return (this.flags & 1024);
     }
     get flags() {
       return this.shared.flags;
@@ -1552,8 +1437,8 @@ var FS = {
   FSNode: class {
     node_ops={};
     stream_ops={};
-    readMode=S_IRUGO | S_IXUGO;
-    writeMode=S_IWUGO;
+    readMode=292 | 73;
+    writeMode=146;
     mounted=null;
     constructor(parent, name, mode, rdev) {
       if (!parent) {
@@ -1635,14 +1520,14 @@ var FS = {
   },
   lookupPath(path, opts = {}) {
     if (!path) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     opts.follow_mount ??= true;
     if (!PATH.isAbs(path)) {
       path = FS.cwd() + "/" + path;
     }
     // limit max consecutive symlinks to SYMLOOP_MAX.
-    linkloop: for (var nlinks = 0; nlinks < SYMLOOP_MAX; nlinks++) {
+    linkloop: for (var nlinks = 0; nlinks < 40; nlinks++) {
       // split the absolute path
       var parts = path.split("/").filter(p => !!p);
       // start at the root
@@ -1677,7 +1562,7 @@ var FS = {
           // if noent_okay is true, suppress a ENOENT in the last component
           // and return an object with an undefined node. This is needed for
           // resolving symlinks in the path when creating a file.
-          if ((e?.errno === ENOENT) && islast && opts.noent_okay) {
+          if ((e?.errno === 44) && islast && opts.noent_okay) {
             return {
               path: current_path
             };
@@ -1692,7 +1577,7 @@ var FS = {
         // setting opts.follow = true will override this behavior.
         if (FS.isLink(current.mode) && (!islast || opts.follow)) {
           if (!current.node_ops.readlink) {
-            throw new FS.ErrnoError(ENOSYS);
+            throw new FS.ErrnoError(52);
           }
           var link = current.node_ops.readlink(current);
           if (!PATH.isAbs(link)) {
@@ -1707,7 +1592,7 @@ var FS = {
         node: current
       };
     }
-    throw new FS.ErrnoError(ELOOP);
+    throw new FS.ErrnoError(32);
   },
   getPath(node) {
     var path;
@@ -1763,7 +1648,7 @@ var FS = {
     // if we failed to find it in the cache, call into the VFS
     return FS.lookup(parent, name);
   },
-  createNode(parent, name, mode, rdev = undefined) {
+  createNode(parent, name, mode, rdev) {
     var node = new FS.FSNode(parent, name, mode, rdev);
     FS.hashAddNode(node);
     return node;
@@ -1778,29 +1663,29 @@ var FS = {
     return !!node.mounted;
   },
   isFile(mode) {
-    return (mode & S_IFMT) === S_IFREG;
+    return (mode & 61440) === 32768;
   },
   isDir(mode) {
-    return (mode & S_IFMT) === S_IFDIR;
+    return (mode & 61440) === 16384;
   },
   isLink(mode) {
-    return (mode & S_IFMT) === S_IFLNK;
+    return (mode & 61440) === 40960;
   },
   isChrdev(mode) {
-    return (mode & S_IFMT) === S_IFCHR;
+    return (mode & 61440) === 8192;
   },
   isBlkdev(mode) {
-    return (mode & S_IFMT) === S_IFBLK;
+    return (mode & 61440) === 24576;
   },
   isFIFO(mode) {
-    return (mode & S_IFMT) === S_IFIFO;
+    return (mode & 61440) === 4096;
   },
   isSocket(mode) {
-    return (mode & S_IFSOCK) === S_IFSOCK;
+    return (mode & 49152) === 49152;
   },
   flagsToPermissionString(flag) {
     var perms = [ "r", "w", "rw" ][flag & 3];
-    if ((flag & O_TRUNC)) {
+    if ((flag & 512)) {
       perms += "w";
     }
     return perms;
@@ -1810,31 +1695,31 @@ var FS = {
       return 0;
     }
     // return 0 if any user, group or owner bits are set.
-    if (perms.includes("r") && !(node.mode & S_IRUGO)) {
-      return EACCES;
+    if (perms.includes("r") && !(node.mode & 292)) {
+      return 2;
     }
-    if (perms.includes("w") && !(node.mode & S_IWUGO)) {
-      return EACCES;
+    if (perms.includes("w") && !(node.mode & 146)) {
+      return 2;
     }
-    if (perms.includes("x") && !(node.mode & S_IXUGO)) {
-      return EACCES;
+    if (perms.includes("x") && !(node.mode & 73)) {
+      return 2;
     }
     return 0;
   },
   mayLookup(dir) {
-    if (!FS.isDir(dir.mode)) return ENOTDIR;
+    if (!FS.isDir(dir.mode)) return 54;
     var errCode = FS.nodePermissions(dir, "x");
     if (errCode) return errCode;
-    if (!dir.node_ops.lookup) return EACCES;
+    if (!dir.node_ops.lookup) return 2;
     return 0;
   },
   mayCreate(dir, name) {
     if (!FS.isDir(dir.mode)) {
-      return ENOTDIR;
+      return 54;
     }
     try {
       var node = FS.lookupNode(dir, name);
-      return EEXIST;
+      return 20;
     } catch (e) {}
     return FS.nodePermissions(dir, "wx");
   },
@@ -1851,29 +1736,29 @@ var FS = {
     }
     if (isdir) {
       if (!FS.isDir(node.mode)) {
-        return ENOTDIR;
+        return 54;
       }
       if (FS.isRoot(node) || FS.getPath(node) === FS.cwd()) {
-        return EBUSY;
+        return 10;
       }
     } else if (FS.isDir(node.mode)) {
-      return EISDIR;
+      return 31;
     }
     return 0;
   },
   mayOpen(node, flags) {
     if (!node) {
-      return ENOENT;
+      return 44;
     }
     if (FS.isLink(node.mode)) {
-      return ELOOP;
+      return 32;
     }
     var mode = FS.flagsToPermissionString(flags);
     if (FS.isDir(node.mode)) {
       // opening for write
       // TODO: check for O_SEARCH? (== search for dir only)
-      if (mode !== "r" || (flags & (O_TRUNC | O_CREAT))) {
-        return EISDIR;
+      if (mode !== "r" || (flags & (512 | 64))) {
+        return 31;
       }
     }
     return FS.nodePermissions(node, mode);
@@ -1884,18 +1769,19 @@ var FS = {
     }
     return op;
   },
+  MAX_OPEN_FDS: 4096,
   nextfd() {
-    for (var fd = 0; fd <= FS_MAX_OPEN_FDS; fd++) {
+    for (var fd = 0; fd <= FS.MAX_OPEN_FDS; fd++) {
       if (!FS.streams[fd]) {
         return fd;
       }
     }
-    throw new FS.ErrnoError(EMFILE);
+    throw new FS.ErrnoError(33);
   },
   getStreamChecked(fd) {
     var stream = FS.getStream(fd);
     if (!stream) {
-      throw new FS.ErrnoError(EBADF);
+      throw new FS.ErrnoError(8);
     }
     return stream;
   },
@@ -1922,12 +1808,12 @@ var FS = {
     var setattr = stream?.stream_ops.setattr;
     var arg = setattr ? stream : node;
     setattr ??= node.node_ops.setattr;
-    FS.checkOpExists(setattr, EPERM);
+    FS.checkOpExists(setattr, 63);
     try {
       setattr(arg, attr);
     } catch (e) {
       if (e instanceof RangeError) {
-        throw new FS.ErrnoError(EFBIG);
+        throw new FS.ErrnoError(22);
       }
       throw e;
     }
@@ -1941,7 +1827,7 @@ var FS = {
       stream.stream_ops.open?.(stream);
     },
     llseek() {
-      throw new FS.ErrnoError(ESPIPE);
+      throw new FS.ErrnoError(70);
     }
   },
   major: dev => ((dev) >> 8),
@@ -1964,7 +1850,7 @@ var FS = {
     return mounts;
   },
   syncfs(populate, callback) {
-    if (typeof populate === "function") {
+    if (typeof populate == "function") {
       callback = populate;
       populate = false;
     }
@@ -2004,7 +1890,7 @@ var FS = {
     var pseudo = !mountpoint;
     var node;
     if (root && FS.root) {
-      throw new FS.ErrnoError(EBUSY);
+      throw new FS.ErrnoError(10);
     } else if (!root && !pseudo) {
       var lookup = FS.lookupPath(mountpoint, {
         follow_mount: false
@@ -2013,10 +1899,10 @@ var FS = {
       // use the absolute path
       node = lookup.node;
       if (FS.isMountpoint(node)) {
-        throw new FS.ErrnoError(EBUSY);
+        throw new FS.ErrnoError(10);
       }
       if (!FS.isDir(node.mode)) {
-        throw new FS.ErrnoError(ENOTDIR);
+        throw new FS.ErrnoError(54);
       }
     }
     var mount = {
@@ -2046,7 +1932,7 @@ var FS = {
       follow_mount: false
     });
     if (!FS.isMountpoint(lookup.node)) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     // destroy the nodes for this mount, and all its child mounts
     var node = lookup.node;
@@ -2077,17 +1963,17 @@ var FS = {
     var parent = lookup.node;
     var name = PATH.basename(path);
     if (!name) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     if (name === "." || name === "..") {
-      throw new FS.ErrnoError(EEXIST);
+      throw new FS.ErrnoError(20);
     }
     var errCode = FS.mayCreate(parent, name);
     if (errCode) {
       throw new FS.ErrnoError(errCode);
     }
     if (!parent.node_ops.mknod) {
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     return parent.node_ops.mknod(parent, name, mode, dev);
   },
@@ -2116,24 +2002,24 @@ var FS = {
       ffree: FS.nextInode - 1,
       fsid: 42,
       flags: 2,
-      namelen: NAME_MAX
+      namelen: 255
     };
     if (node.node_ops.statfs) {
       Object.assign(rtn, node.node_ops.statfs(node.mount.opts.root));
     }
     return rtn;
   },
-  create(path, mode = S_IRUGO | S_IWUGO) {
-    mode &= S_IALLUGO;
-    mode |= S_IFREG;
+  create(path, mode = 438) {
+    mode &= 4095;
+    mode |= 32768;
     return FS.mknod(path, mode, 0);
   },
-  mkdir(path, mode = S_IRWXUGO) {
-    mode &= S_IRWXUGO | S_ISVTX;
-    mode |= S_IFDIR;
+  mkdir(path, mode = 511) {
+    mode &= 511 | 512;
+    mode |= 16384;
     return FS.mknod(path, mode, 0);
   },
-  mkdirTree(path, mode = S_IRWXUGO) {
+  mkdirTree(path, mode = 511) {
     var dirs = path.split("/");
     var d = "";
     for (var dir of dirs) {
@@ -2143,28 +2029,28 @@ var FS = {
       try {
         FS.mkdir(d, mode);
       } catch (e) {
-        if (e.errno != EEXIST) throw e;
+        if (e.errno != 20) throw e;
       }
     }
   },
-  mkdev(path, mode, dev = undefined) {
-    if (typeof dev === "undefined") {
+  mkdev(path, mode, dev) {
+    if (typeof dev == "undefined") {
       dev = mode;
-      mode = S_IRUGO | S_IWUGO;
+      mode = 438;
     }
-    mode |= S_IFCHR;
+    mode |= 8192;
     return FS.mknod(path, mode, dev);
   },
   symlink(oldpath, newpath) {
     if (!PATH_FS.resolve(oldpath)) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     var lookup = FS.lookupPath(newpath, {
       parent: true
     });
     var parent = lookup.node;
     if (!parent) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     var newname = PATH.basename(newpath);
     var errCode = FS.mayCreate(parent, newname);
@@ -2172,7 +2058,7 @@ var FS = {
       throw new FS.ErrnoError(errCode);
     }
     if (!parent.node_ops.symlink) {
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     return parent.node_ops.symlink(parent, newname, oldpath);
   },
@@ -2182,7 +2068,7 @@ var FS = {
     });
     var parent = lookup.node;
     if (!parent) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     var newname = PATH.basename(newpath);
     var errCode = FS.mayCreate(parent, newname);
@@ -2193,7 +2079,7 @@ var FS = {
     // `link` node op (e.g. NODERAWFS backed by the host). NODEFS omits it:
     // a host hardlink cannot be confined to the mount root.
     if (!parent.node_ops.link) {
-      throw new FS.ErrnoError(EMLINK);
+      throw new FS.ErrnoError(34);
     }
     return parent.node_ops.link(parent, newname, oldpath, flags);
   },
@@ -2213,22 +2099,22 @@ var FS = {
       parent: true
     });
     new_dir = lookup.node;
-    if (!old_dir || !new_dir) throw new FS.ErrnoError(ENOENT);
+    if (!old_dir || !new_dir) throw new FS.ErrnoError(44);
     // need to be part of the same mount
     if (old_dir.mount !== new_dir.mount) {
-      throw new FS.ErrnoError(EXDEV);
+      throw new FS.ErrnoError(75);
     }
     // source must exist
     var old_node = FS.lookupNode(old_dir, old_name);
     // old path should not be an ancestor of the new path
     var relative = PATH_FS.relative(old_path, new_dirname);
     if (relative.charAt(0) !== ".") {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     // new path should not be an ancestor of the old path
     relative = PATH_FS.relative(new_path, old_dirname);
     if (relative.charAt(0) !== ".") {
-      throw new FS.ErrnoError(ENOTEMPTY);
+      throw new FS.ErrnoError(55);
     }
     // see if the new path already exists
     var new_node;
@@ -2252,10 +2138,10 @@ var FS = {
       throw new FS.ErrnoError(errCode);
     }
     if (!old_dir.node_ops.rename) {
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     if (FS.isMountpoint(old_node) || (new_node && FS.isMountpoint(new_node))) {
-      throw new FS.ErrnoError(EBUSY);
+      throw new FS.ErrnoError(10);
     }
     // if we are going to change the parent, check write permissions
     if (new_dir !== old_dir) {
@@ -2297,10 +2183,10 @@ var FS = {
       throw new FS.ErrnoError(errCode);
     }
     if (!parent.node_ops.rmdir) {
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     if (FS.isMountpoint(node)) {
-      throw new FS.ErrnoError(EBUSY);
+      throw new FS.ErrnoError(10);
     }
     parent.node_ops.rmdir(parent, name);
     FS.destroyNode(node);
@@ -2310,7 +2196,7 @@ var FS = {
       follow: true
     });
     var node = lookup.node;
-    var readdir = FS.checkOpExists(node.node_ops.readdir, ENOTDIR);
+    var readdir = FS.checkOpExists(node.node_ops.readdir, 54);
     return readdir(node);
   },
   unlink(path) {
@@ -2319,7 +2205,7 @@ var FS = {
     });
     var parent = lookup.node;
     if (!parent) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     var name = PATH.basename(path);
     var node = FS.lookupNode(parent, name);
@@ -2331,10 +2217,10 @@ var FS = {
       throw new FS.ErrnoError(errCode);
     }
     if (!parent.node_ops.unlink) {
-      throw new FS.ErrnoError(EPERM);
+      throw new FS.ErrnoError(63);
     }
     if (FS.isMountpoint(node)) {
-      throw new FS.ErrnoError(EBUSY);
+      throw new FS.ErrnoError(10);
     }
     parent.node_ops.unlink(parent, name);
     FS.destroyNode(node);
@@ -2343,10 +2229,10 @@ var FS = {
     var lookup = FS.lookupPath(path);
     var link = lookup.node;
     if (!link) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     if (!link.node_ops.readlink) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     return link.node_ops.readlink(link);
   },
@@ -2355,7 +2241,7 @@ var FS = {
       follow: !dontFollow
     });
     var node = lookup.node;
-    var getattr = FS.checkOpExists(node.node_ops.getattr, EPERM);
+    var getattr = FS.checkOpExists(node.node_ops.getattr, 63);
     return getattr(node);
   },
   fstat(fd) {
@@ -2364,7 +2250,7 @@ var FS = {
     var getattr = stream.stream_ops.getattr;
     var arg = getattr ? stream : node;
     getattr ??= node.node_ops.getattr;
-    FS.checkOpExists(getattr, EPERM);
+    FS.checkOpExists(getattr, 63);
     return getattr(arg);
   },
   lstat(path) {
@@ -2372,14 +2258,14 @@ var FS = {
   },
   doChmod(stream, node, mode, dontFollow = false) {
     FS.doSetAttr(stream, node, {
-      mode: (mode & S_IALLUGO) | (node.mode & ~S_IALLUGO),
+      mode: (mode & 4095) | (node.mode & ~4095),
       ctime: Date.now(),
       dontFollow
     });
   },
   chmod(path, mode, dontFollow = false) {
     var node;
-    if (typeof path === "string") {
+    if (typeof path == "string") {
       var lookup = FS.lookupPath(path, {
         follow: !dontFollow
       });
@@ -2404,7 +2290,7 @@ var FS = {
   },
   chown(path, uid, gid, dontFollow = false) {
     var node;
-    if (typeof path === "string") {
+    if (typeof path == "string") {
       var lookup = FS.lookupPath(path, {
         follow: !dontFollow
       });
@@ -2423,10 +2309,10 @@ var FS = {
   },
   doTruncate(stream, node, len) {
     if (FS.isDir(node.mode)) {
-      throw new FS.ErrnoError(EISDIR);
+      throw new FS.ErrnoError(31);
     }
     if (!FS.isFile(node.mode)) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     var errCode = FS.nodePermissions(node, "w");
     if (errCode) {
@@ -2439,10 +2325,10 @@ var FS = {
   },
   truncate(path, len) {
     if (len < 0) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     var node;
-    if (typeof path === "string") {
+    if (typeof path == "string") {
       var lookup = FS.lookupPath(path, {
         follow: true
       });
@@ -2454,8 +2340,8 @@ var FS = {
   },
   ftruncate(fd, len) {
     var stream = FS.getStreamChecked(fd);
-    if (len < 0 || (stream.flags & O_ACCMODE) === O_RDONLY) {
-      throw new FS.ErrnoError(EINVAL);
+    if (len < 0 || (stream.flags & 2097155) === 0) {
+      throw new FS.ErrnoError(28);
     }
     FS.doTruncate(stream, stream.node, len);
   },
@@ -2469,59 +2355,61 @@ var FS = {
       dontFollow
     });
   },
-  open(path, flags, mode = S_IRUGO | S_IWUGO) {
+  open(path, flags, mode = 438) {
     if (path === "") {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     flags = FS_modeStringToFlags(flags);
-    if ((flags & O_CREAT)) {
-      mode = (mode & S_IALLUGO) | S_IFREG;
+    if ((flags & 64)) {
+      mode = (mode & 4095) | 32768;
     } else {
       mode = 0;
     }
     var node;
     var isDirPath;
-    if (typeof path === "object") {
+    if (typeof path == "object") {
       node = path;
     } else {
       isDirPath = path.endsWith("/");
       // noent_okay makes it so that if the final component of the path
       // doesn't exist, lookupPath returns `node: undefined`. `path` will be
       // updated to point to the target of all symlinks.
-      ({node, path} = FS.lookupPath(path, {
-        follow: !(flags & O_NOFOLLOW),
+      var lookup = FS.lookupPath(path, {
+        follow: !(flags & 131072),
         noent_okay: true
-      }));
+      });
+      node = lookup.node;
+      path = lookup.path;
     }
     // perhaps we need to create the node
     var created = false;
-    if ((flags & O_CREAT)) {
+    if ((flags & 64)) {
       if (node) {
         // if O_CREAT and O_EXCL are set, error out if the node already exists
-        if ((flags & O_EXCL)) {
-          throw new FS.ErrnoError(EEXIST);
+        if ((flags & 128)) {
+          throw new FS.ErrnoError(20);
         }
       } else if (isDirPath) {
-        throw new FS.ErrnoError(EISDIR);
+        throw new FS.ErrnoError(31);
       } else {
         // node doesn't exist, try to create it
         // Ignore the permission bits here to ensure we can `open` this new
         // file below. We use chmod below to apply the permissions once the
         // file is open.
-        node = FS.mknod(path, mode | S_IRWXUGO, 0);
+        node = FS.mknod(path, mode | 511, 0);
         created = true;
       }
     }
     if (!node) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     // can't truncate a device
     if (FS.isChrdev(node.mode)) {
-      flags &= ~O_TRUNC;
+      flags &= ~512;
     }
     // if asked only for a directory, then this must be one
-    if ((flags & O_DIRECTORY) && !FS.isDir(node.mode)) {
-      throw new FS.ErrnoError(ENOTDIR);
+    if ((flags & 65536) && !FS.isDir(node.mode)) {
+      throw new FS.ErrnoError(54);
     }
     // check permissions, if this is not a file we just created now (it is ok to
     // create and write to a file with read-only permissions; it is read-only
@@ -2533,11 +2421,11 @@ var FS = {
       }
     }
     // do truncation if necessary
-    if ((flags & O_TRUNC) && !created) {
+    if ((flags & 512) && !created) {
       FS.truncate(node, 0);
     }
     // we've already handled these, don't pass down to the underlying vfs
-    flags &= ~(O_EXCL | O_TRUNC | O_NOFOLLOW);
+    flags &= ~(128 | 512 | 131072);
     // register the stream with the filesystem
     var stream = FS.createStream({
       node,
@@ -2556,13 +2444,13 @@ var FS = {
       stream.stream_ops.open(stream);
     }
     if (created) {
-      FS.chmod(node, mode & S_IRWXUGO);
+      FS.chmod(node, mode & 511);
     }
     return stream;
   },
   close(stream) {
     if (FS.isClosed(stream)) {
-      throw new FS.ErrnoError(EBADF);
+      throw new FS.ErrnoError(8);
     }
     if (stream.getdents) stream.getdents = null;
     // free readdir state
@@ -2570,7 +2458,7 @@ var FS = {
     // POLLNVAL so a blocking wait unblocks and an epoll registration is evicted
     // on its next derive. Only sockets/pipes/epoll ever carry a wait-queue, so
     // for every other stream (incl. nodeless noderawfs stdio) this is a no-op.
-    stream.node?.notifyListeners(POLLNVAL);
+    stream.node?.notifyListeners(32);
     try {
       if (stream.stream_ops.close) {
         stream.stream_ops.close(stream);
@@ -2587,69 +2475,69 @@ var FS = {
   },
   llseek(stream, offset, whence) {
     if (FS.isClosed(stream)) {
-      throw new FS.ErrnoError(EBADF);
+      throw new FS.ErrnoError(8);
     }
     if (!stream.seekable || !stream.stream_ops.llseek) {
-      throw new FS.ErrnoError(ESPIPE);
+      throw new FS.ErrnoError(70);
     }
-    if (whence != SEEK_SET && whence != SEEK_CUR && whence != SEEK_END) {
-      throw new FS.ErrnoError(EINVAL);
+    if (whence != 0 && whence != 1 && whence != 2) {
+      throw new FS.ErrnoError(28);
     }
     stream.position = stream.stream_ops.llseek(stream, offset, whence);
     stream.ungotten = [];
     return stream.position;
   },
-  read(stream, buffer, offset, length, position = undefined) {
+  read(stream, buffer, offset, length, position) {
     if (length < 0 || position < 0) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     if (FS.isClosed(stream)) {
-      throw new FS.ErrnoError(EBADF);
+      throw new FS.ErrnoError(8);
     }
-    if ((stream.flags & O_ACCMODE) === O_WRONLY) {
-      throw new FS.ErrnoError(EBADF);
+    if ((stream.flags & 2097155) === 1) {
+      throw new FS.ErrnoError(8);
     }
     if (FS.isDir(stream.node.mode)) {
-      throw new FS.ErrnoError(EISDIR);
+      throw new FS.ErrnoError(31);
     }
     if (!stream.stream_ops.read) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
-    var seeking = typeof position !== "undefined";
+    var seeking = typeof position != "undefined";
     if (!seeking) {
       position = stream.position;
     } else if (!stream.seekable) {
-      throw new FS.ErrnoError(ESPIPE);
+      throw new FS.ErrnoError(70);
     }
     var bytesRead = stream.stream_ops.read(stream, buffer, offset, length, position);
     if (!seeking) stream.position += bytesRead;
     return bytesRead;
   },
-  write(stream, buffer, offset, length, position = undefined, canOwn = undefined) {
+  write(stream, buffer, offset, length, position, canOwn) {
     if (length < 0 || position < 0) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     if (FS.isClosed(stream)) {
-      throw new FS.ErrnoError(EBADF);
+      throw new FS.ErrnoError(8);
     }
-    if ((stream.flags & O_ACCMODE) === O_RDONLY) {
-      throw new FS.ErrnoError(EBADF);
+    if ((stream.flags & 2097155) === 0) {
+      throw new FS.ErrnoError(8);
     }
     if (FS.isDir(stream.node.mode)) {
-      throw new FS.ErrnoError(EISDIR);
+      throw new FS.ErrnoError(31);
     }
     if (!stream.stream_ops.write) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
-    if (stream.seekable && stream.flags & O_APPEND) {
+    if (stream.seekable && stream.flags & 1024) {
       // seek to the end before writing in append mode
-      FS.llseek(stream, 0, SEEK_END);
+      FS.llseek(stream, 0, 2);
     }
-    var seeking = typeof position !== "undefined";
+    var seeking = typeof position != "undefined";
     if (!seeking) {
       position = stream.position;
     } else if (!stream.seekable) {
-      throw new FS.ErrnoError(ESPIPE);
+      throw new FS.ErrnoError(70);
     }
     var bytesWritten = stream.stream_ops.write(stream, buffer, offset, length, position, canOwn);
     if (!seeking) stream.position += bytesWritten;
@@ -2662,17 +2550,17 @@ var FS = {
     // to write to file opened in read-only mode with MAP_PRIVATE flag,
     // as all modifications will be visible only in the memory of
     // the current process.
-    if ((prot & PROT_WRITE) && !(flags & MAP_PRIVATE) && (stream.flags & O_ACCMODE) !== O_RDWR) {
-      throw new FS.ErrnoError(EACCES);
+    if ((prot & 2) && !(flags & 2) && (stream.flags & 2097155) !== 2) {
+      throw new FS.ErrnoError(2);
     }
-    if ((stream.flags & O_ACCMODE) === O_WRONLY) {
-      throw new FS.ErrnoError(EACCES);
+    if ((stream.flags & 2097155) === 1) {
+      throw new FS.ErrnoError(2);
     }
     if (!stream.stream_ops.mmap) {
-      throw new FS.ErrnoError(ENODEV);
+      throw new FS.ErrnoError(43);
     }
     if (!length) {
-      throw new FS.ErrnoError(EINVAL);
+      throw new FS.ErrnoError(28);
     }
     return stream.stream_ops.mmap(stream, length, position, prot, flags);
   },
@@ -2684,12 +2572,12 @@ var FS = {
   },
   ioctl(stream, cmd, arg) {
     if (!stream.stream_ops.ioctl) {
-      throw new FS.ErrnoError(ENOTTY);
+      throw new FS.ErrnoError(59);
     }
     return stream.stream_ops.ioctl(stream, cmd, arg);
   },
   readFile(path, opts = {}) {
-    opts.flags ??= O_RDONLY;
+    opts.flags ??= 0;
     opts.encoding ??= "binary";
     if (opts.encoding !== "utf8" && opts.encoding !== "binary") {
       abort(`Invalid encoding type "${opts.encoding}"`);
@@ -2706,7 +2594,7 @@ var FS = {
     return buf;
   },
   writeFile(path, data, opts = {}) {
-    opts.flags ??= O_TRUNC | O_CREAT | O_WRONLY;
+    opts.flags ??= 577;
     var stream = FS.open(path, opts.flags, opts.mode);
     data = FS_fileDataToTypedArray(data);
     FS.write(stream, data, 0, data.byteLength, undefined, opts.canOwn);
@@ -2718,10 +2606,10 @@ var FS = {
       follow: true
     });
     if (lookup.node === null) {
-      throw new FS.ErrnoError(ENOENT);
+      throw new FS.ErrnoError(44);
     }
     if (!FS.isDir(lookup.node.mode)) {
-      throw new FS.ErrnoError(ENOTDIR);
+      throw new FS.ErrnoError(54);
     }
     var errCode = FS.nodePermissions(lookup.node, "x");
     if (errCode) {
@@ -2776,7 +2664,7 @@ var FS = {
     FS.mkdir("/proc/self/fd");
     FS.mount({
       mount() {
-        var node = FS.createNode(proc_self, "fd", S_IFDIR | S_IRWXUGO, S_IXUGO);
+        var node = FS.createNode(proc_self, "fd", 16895, 73);
         node.stream_ops = {
           llseek: MEMFS.stream_ops.llseek
         };
@@ -2830,9 +2718,9 @@ var FS = {
       FS.symlink("/dev/tty1", "/dev/stderr");
     }
     // open default streams for the stdin, stdout and stderr devices
-    var stdin = FS.open("/dev/stdin", O_RDONLY);
-    var stdout = FS.open("/dev/stdout", O_WRONLY);
-    var stderr = FS.open("/dev/stderr", O_WRONLY);
+    var stdin = FS.open("/dev/stdin", 0);
+    var stdout = FS.open("/dev/stdout", 1);
+    var stderr = FS.open("/dev/stderr", 1);
   },
   staticInit() {
     FS.nameTable.length = 4096;
@@ -2840,8 +2728,11 @@ var FS = {
     FS.createDefaultDirectories();
     FS.createDefaultDevices();
     FS.createSpecialDirectories();
+    FS.filesystems = {
+      "MEMFS": MEMFS
+    };
   },
-  init(input = undefined, output = undefined, error = undefined) {
+  init(input, output, error) {
     FS.initialized = true;
     // Allow Module.stdin etc. to provide defaults, if none explicitly passed to us here
     input ??= Module["stdin"];
@@ -2899,8 +2790,8 @@ var FS = {
     }
     return ret;
   },
-  createPath(parent, path, canRead = undefined, canWrite = undefined) {
-    parent = typeof parent === "string" ? parent : FS.getPath(parent);
+  createPath(parent, path, canRead, canWrite) {
+    parent = typeof parent == "string" ? parent : FS.getPath(parent);
     var parts = path.split("/").reverse();
     while (parts.length) {
       var part = parts.pop();
@@ -2909,21 +2800,21 @@ var FS = {
       try {
         FS.mkdir(current);
       } catch (e) {
-        if (e.errno != EEXIST) throw e;
+        if (e.errno != 20) throw e;
       }
       parent = current;
     }
     return current;
   },
-  createFile(parent, name, properties, canRead = undefined, canWrite = undefined) {
-    var path = PATH.join2(typeof parent === "string" ? parent : FS.getPath(parent), name);
+  createFile(parent, name, properties, canRead, canWrite) {
+    var path = PATH.join2(typeof parent == "string" ? parent : FS.getPath(parent), name);
     var mode = FS_getMode(canRead, canWrite);
     return FS.create(path, mode);
   },
-  createDataFile(parent, name, data = undefined, canRead = undefined, canWrite = undefined, canOwn = undefined) {
+  createDataFile(parent, name, data, canRead, canWrite, canOwn) {
     var path = name;
     if (parent) {
-      parent = typeof parent === "string" ? parent : FS.getPath(parent);
+      parent = typeof parent == "string" ? parent : FS.getPath(parent);
       path = name ? PATH.join2(parent, name) : parent;
     }
     var mode = FS_getMode(canRead, canWrite);
@@ -2931,15 +2822,15 @@ var FS = {
     if (data) {
       data = FS_fileDataToTypedArray(data);
       // make sure we can write to the file
-      FS.chmod(node, mode | S_IWUGO);
-      var stream = FS.open(node, O_TRUNC | O_CREAT | O_WRONLY);
+      FS.chmod(node, mode | 146);
+      var stream = FS.open(node, 577);
       FS.write(stream, data, 0, data.length, 0, canOwn);
       FS.close(stream);
       FS.chmod(node, mode);
     }
   },
-  createDevice(parent, name, input = undefined, output = undefined) {
-    var path = PATH.join2(typeof parent === "string" ? parent : FS.getPath(parent), name);
+  createDevice(parent, name, input, output) {
+    var path = PATH.join2(typeof parent == "string" ? parent : FS.getPath(parent), name);
     var mode = FS_getMode(!!input, !!output);
     FS.createDevice.major ??= 64;
     var dev = FS.makedev(FS.createDevice.major++, 0);
@@ -2962,10 +2853,10 @@ var FS = {
           try {
             result = input();
           } catch (e) {
-            throw new FS.ErrnoError(EIO);
+            throw new FS.ErrnoError(29);
           }
           if (result === undefined && !bytesRead) {
-            throw new FS.ErrnoError(EAGAIN);
+            throw new FS.ErrnoError(6);
           }
           if (result === null || result === undefined) break;
           bytesRead++;
@@ -2981,7 +2872,7 @@ var FS = {
           try {
             output(buffer[offset + i]);
           } catch (e) {
-            throw new FS.ErrnoError(EIO);
+            throw new FS.ErrnoError(29);
           }
         }
         if (length) {
@@ -3001,11 +2892,11 @@ var FS = {
       try {
         obj.contents = readBinary(obj.url);
       } catch (e) {
-        throw new FS.ErrnoError(EIO);
+        throw new FS.ErrnoError(29);
       }
     }
   },
-  createLazyFile(parent, name, url, canRead = undefined, canWrite = undefined) {
+  createLazyFile(parent, name, url, canRead, canWrite) {
     // Lazy chunked Uint8Array (implements get and length from Uint8Array).
     // Actual getting is abstracted away for eventual reuse.
     class LazyUint8Array {
@@ -3063,10 +2954,10 @@ var FS = {
           // including this byte
           end = Math.min(end, datalength - 1);
           // if datalength-1 is selected, this is the last block
-          if (typeof lazyArray.chunks[chunkNum] === "undefined") {
+          if (typeof lazyArray.chunks[chunkNum] == "undefined") {
             lazyArray.chunks[chunkNum] = doXHR(start, end);
           }
-          if (typeof lazyArray.chunks[chunkNum] === "undefined") abort("doXHR failed!");
+          if (typeof lazyArray.chunks[chunkNum] == "undefined") abort("doXHR failed!");
           return lazyArray.chunks[chunkNum];
         });
         if (usesGzip || !datalength) {
@@ -3160,7 +3051,7 @@ var FS = {
       FS.forceLoadFile(node);
       var ptr = mmapAlloc(length);
       if (!ptr) {
-        throw new FS.ErrnoError(ENOMEM);
+        throw new FS.ErrnoError(48);
       }
       writeChunks(stream, HEAP8, ptr, length, position);
       return {
@@ -3173,45 +3064,7 @@ var FS = {
   }
 };
 
-const F_DUPFD = 0;
-
-const F_GETFD = 1;
-
-const F_GETFL = 3;
-
-const F_GETLK = 12;
-
-const F_SETFD = 2;
-
-const F_SETFL = 4;
-
-const F_SETLK = 13;
-
-const F_SETLKW = 14;
-
-const F_UNLCK = 2;
-
-/** @type {!Int16Array} */ var HEAP16;
-
-const O_ASYNC = 8192;
-
-const O_DIRECT = 16384;
-
-const O_NOATIME = 262144;
-
-const O_NONBLOCK = 2048;
-
-const AT_FDCWD = -100;
-
-/** @type {!Int32Array} */ var HEAP32;
-
-/** not-@type {!BigInt64Array} */ var HEAP64;
-
-/** @type {!Uint32Array} */ var HEAPU32;
-
 /** @type {!Uint8Array} */ var HEAPU8;
-
-var UTF8ToString_cache = {};
 
 /**
    * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the
@@ -3225,22 +3078,11 @@ var UTF8ToString_cache = {};
    *   string will cut short at that byte index.
    * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
    * @return {string}
-   */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
-  // Only cache full string reads (when maxBytesToRead is omitted).
-  // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 63644;
-  if (useCache) {
-    var rtn = UTF8ToString_cache[ptr];
-    if (rtn != null) {
-      return rtn;
-    }
-  }
-  var rtn = ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
-  if (useCache) {
-    UTF8ToString_cache[ptr] = rtn;
-  }
-  return rtn;
-};
+   */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
+
+/** @type {!Uint32Array} */ var HEAPU32;
+
+/** not-@type {!BigInt64Array} */ var HEAP64;
 
 var SYSCALLS = {
   currentUmask: 18,
@@ -3250,7 +3092,7 @@ var SYSCALLS = {
     }
     // relative path
     var dir;
-    if (dirfd === AT_FDCWD) {
+    if (dirfd === -100) {
       dir = FS.cwd();
     } else {
       var dirstream = SYSCALLS.getStreamFromFD(dirfd);
@@ -3258,7 +3100,7 @@ var SYSCALLS = {
     }
     if (path.length == 0) {
       if (!allowEmpty) {
-        throw new FS.ErrnoError(ENOENT);
+        throw new FS.ErrnoError(44);
       }
       return dir;
     }
@@ -3274,15 +3116,18 @@ var SYSCALLS = {
     HEAP64[(((buf) + (24)) >> 3)] = BigInt(stat.size);
     HEAP32[(((buf) + (32)) >> 2)] = 4096;
     HEAP32[(((buf) + (36)) >> 2)] = stat.blocks;
-    var atime = stat.atime.getTime();
-    var mtime = stat.mtime.getTime();
-    var ctime = stat.ctime.getTime();
+    // Prefer `*Ms` properties if available (e.g. from MEMFS, or NODEFS / host
+    // `fs.Stats`) for sub-millisecond precision; fall back to Date#getTime for
+    // other filesystems.
+    var atime = stat.atimeMs ?? stat.atime.getTime();
+    var mtime = stat.mtimeMs ?? stat.mtime.getTime();
+    var ctime = stat.ctimeMs ?? stat.ctime.getTime();
     HEAP64[(((buf) + (40)) >> 3)] = BigInt(Math.floor(atime / 1e3));
-    HEAPU32[(((buf) + (48)) >> 2)] = (atime % 1e3) * 1e3 * 1e3;
+    HEAPU32[(((buf) + (48)) >> 2)] = Math.floor((atime % 1e3) * 1e6);
     HEAP64[(((buf) + (56)) >> 3)] = BigInt(Math.floor(mtime / 1e3));
-    HEAPU32[(((buf) + (64)) >> 2)] = (mtime % 1e3) * 1e3 * 1e3;
+    HEAPU32[(((buf) + (64)) >> 2)] = Math.floor((mtime % 1e3) * 1e6);
     HEAP64[(((buf) + (72)) >> 3)] = BigInt(Math.floor(ctime / 1e3));
-    HEAPU32[(((buf) + (80)) >> 2)] = (ctime % 1e3) * 1e3 * 1e3;
+    HEAPU32[(((buf) + (80)) >> 2)] = Math.floor((ctime % 1e3) * 1e6);
     HEAP64[(((buf) + (88)) >> 3)] = BigInt(stat.ino);
     return 0;
   },
@@ -3301,9 +3146,9 @@ var SYSCALLS = {
   },
   doMsync(addr, stream, len, flags, offset) {
     if (!FS.isFile(stream.node.mode)) {
-      throw new FS.ErrnoError(ENODEV);
+      throw new FS.ErrnoError(43);
     }
-    if (flags & MAP_PRIVATE) {
+    if (flags & 2) {
       // MAP_PRIVATE calls need not to be synced back to underlying fs
       return 0;
     }
@@ -3321,23 +3166,18 @@ var SYSCALLS = {
   }
 };
 
-var syscallGetVarargI = () => {
-  // the `+` prepended here is necessary to convince the JSCompiler that varargs is indeed a number.
-  var ret = HEAP32[((+SYSCALLS.varargs) >> 2)];
-  SYSCALLS.varargs += 4;
-  return ret;
-};
+/** @type {!Int16Array} */ var HEAP16;
 
 function ___syscall_fcntl64(fd, cmd, varargs) {
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     switch (cmd) {
-     case F_DUPFD:
+     case 0:
       {
         var arg = syscallGetVarargI();
         if (arg < 0) {
-          return -EINVAL;
+          return -28;
         }
         while (FS.streams[arg]) {
           arg++;
@@ -3347,42 +3187,42 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
         return newStream.fd;
       }
 
-     case F_GETFD:
-     case F_SETFD:
+     case 1:
+     case 2:
       return 0;
 
      // FD_CLOEXEC makes no sense for a single process.
-      case F_GETFL:
+      case 3:
       return stream.flags;
 
-     case F_SETFL:
+     case 4:
       {
         var arg = syscallGetVarargI();
-        var mask = O_APPEND | O_ASYNC | O_DIRECT | O_NOATIME | O_NONBLOCK;
+        var mask = 289792;
         stream.flags = (stream.flags & ~mask) | (arg & mask);
         return 0;
       }
 
-     case F_GETLK:
+     case 12:
       {
         var arg = syscallGetVarargP();
         var offset = 0;
         // We're always unlocked.
-        HEAP16[(((arg) + (offset)) >> 1)] = F_UNLCK;
+        HEAP16[(((arg) + (offset)) >> 1)] = 2;
         return 0;
       }
 
-     case F_SETLK:
-     case F_SETLKW:
+     case 13:
+     case 14:
       // Pretend that the locking is successful. These are process-level locks,
       // and Emscripten programs are a single process. If we supported linking a
       // filesystem between programs, we'd need to do more here.
       // See https://github.com/emscripten-core/emscripten/issues/23697
       return 0;
     }
-    return -EINVAL;
+    return -28;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
@@ -3391,57 +3231,25 @@ function ___syscall_fstat64(fd, buf) {
   try {
     return SYSCALLS.writeStat(buf, FS.fstat(fd));
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
-
-const FIONBIO = 21537;
-
-const FIONREAD = 21531;
-
-const NCCS = 32;
-
-const TCFLSH = 21515;
-
-const TCGETA = 21509;
-
-const TCGETS = 21505;
-
-const TCSETA = 21510;
-
-const TCSETAF = 21512;
-
-const TCSETAW = 21511;
-
-const TCSETS = 21506;
-
-const TCSETSF = 21508;
-
-const TCSETSW = 21507;
-
-const TIOCGPGRP = 21519;
-
-const TIOCGWINSZ = 21523;
-
-const TIOCSPGRP = 21520;
-
-const TIOCSWINSZ = 21524;
 
 function ___syscall_ioctl(fd, op, varargs) {
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     switch (op) {
-     case TCGETA:
+     case 21509:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         return 0;
       }
 
-     case TCGETS:
+     case 21505:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         if (stream.tty.ops.ioctl_tcgets) {
           var termios = stream.tty.ops.ioctl_tcgets(stream);
           var argp = syscallGetVarargP();
@@ -3449,7 +3257,7 @@ function ___syscall_ioctl(fd, op, varargs) {
           HEAP32[(((argp) + (4)) >> 2)] = termios.c_oflag || 0;
           HEAP32[(((argp) + (8)) >> 2)] = termios.c_cflag || 0;
           HEAP32[(((argp) + (12)) >> 2)] = termios.c_lflag || 0;
-          for (var i = 0; i < NCCS; i++) {
+          for (var i = 0; i < 32; i++) {
             HEAP8[(argp + i) + (17)] = termios.c_cc[i] || 0;
           }
           return 0;
@@ -3457,19 +3265,19 @@ function ___syscall_ioctl(fd, op, varargs) {
         return 0;
       }
 
-     case TCSETA:
-     case TCSETAW:
-     case TCSETAF:
+     case 21510:
+     case 21511:
+     case 21512:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         return 0;
       }
 
-     case TCSETS:
-     case TCSETSW:
-     case TCSETSF:
+     case 21506:
+     case 21507:
+     case 21508:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         if (stream.tty.ops.ioctl_tcsets) {
           var argp = syscallGetVarargP();
           var c_iflag = HEAP32[((argp) >> 2)];
@@ -3477,7 +3285,7 @@ function ___syscall_ioctl(fd, op, varargs) {
           var c_cflag = HEAP32[(((argp) + (8)) >> 2)];
           var c_lflag = HEAP32[(((argp) + (12)) >> 2)];
           var c_cc = [];
-          for (var i = 0; i < NCCS; i++) {
+          for (var i = 0; i < 32; i++) {
             c_cc.push(HEAP8[(argp + i) + (17)]);
           }
           return stream.tty.ops.ioctl_tcsets(stream.tty, op, {
@@ -3491,32 +3299,32 @@ function ___syscall_ioctl(fd, op, varargs) {
         return 0;
       }
 
-     case TIOCGPGRP:
+     case 21519:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         var argp = syscallGetVarargP();
         HEAP32[((argp) >> 2)] = 0;
         return 0;
       }
 
-     case TIOCSPGRP:
+     case 21520:
       {
-        if (!stream.tty) return -ENOTTY;
-        return -EINVAL;
+        if (!stream.tty) return -59;
+        return -28;
       }
 
-     case FIONBIO:
-     case FIONREAD:
+     case 21537:
+     case 21531:
       {
         var argp = syscallGetVarargP();
         return FS.ioctl(stream, op, argp);
       }
 
-     case TIOCGWINSZ:
+     case 21523:
       {
         // TODO: in theory we should write to the winsize struct that gets
         // passed in, but for now musl doesn't read anything on it
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         if (stream.tty.ops.ioctl_tiocgwinsz) {
           var winsize = stream.tty.ops.ioctl_tiocgwinsz(stream.tty);
           var argp = syscallGetVarargP();
@@ -3526,26 +3334,26 @@ function ___syscall_ioctl(fd, op, varargs) {
         return 0;
       }
 
-     case TIOCSWINSZ:
+     case 21524:
       {
         // TODO: technically, this ioctl call should change the window size.
         // but, since emscripten doesn't have any concept of a terminal window
         // yet, we'll just silently throw it away as we do TIOCGWINSZ
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         return 0;
       }
 
-     case TCFLSH:
+     case 21515:
       {
-        if (!stream.tty) return -ENOTTY;
+        if (!stream.tty) return -59;
         return 0;
       }
 
      default:
-      return -EINVAL;
+      return -28;
     }
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
@@ -3555,27 +3363,21 @@ function ___syscall_lstat64(path, buf) {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.lstat(path));
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
 
-const AT_EMPTY_PATH = 4096;
-
-const AT_NO_AUTOMOUNT = 2048;
-
-const AT_SYMLINK_NOFOLLOW = 256;
-
 function ___syscall_newfstatat(dirfd, path, buf, flags) {
   try {
     path = SYSCALLS.getStr(path);
-    var nofollow = flags & AT_SYMLINK_NOFOLLOW;
-    var allowEmpty = flags & AT_EMPTY_PATH;
-    flags = flags & (~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_NO_AUTOMOUNT));
+    var nofollow = flags & 256;
+    var allowEmpty = flags & 4096;
+    flags = flags & (~6400);
     path = SYSCALLS.calculateAt(dirfd, path, allowEmpty);
     return SYSCALLS.writeStat(buf, nofollow ? FS.lstat(path) : FS.stat(path));
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
@@ -3586,12 +3388,12 @@ function ___syscall_openat(dirfd, path, flags, varargs) {
     path = SYSCALLS.getStr(path);
     path = SYSCALLS.calculateAt(dirfd, path);
     var mode = varargs ? syscallGetVarargI() : 0;
-    if (flags & O_CREAT) {
+    if (flags & 64) {
       mode &= ~SYSCALLS.currentUmask;
     }
     return FS.open(path, flags, mode).fd;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
@@ -3601,50 +3403,44 @@ function ___syscall_stat64(path, buf) {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.stat(path));
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return -e.errno;
   }
 }
 
-const __WASI_CLOCKID_REALTIME = 0;
-
-const INT53_MAX = 9007199254740992;
-
-const INT53_MIN = -9007199254740992;
-
-var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
-
-const __WASI_CLOCKID_THREAD_CPUTIME_ID = 3;
-
-var checkWasiClock = clock_id => clock_id >= __WASI_CLOCKID_REALTIME && clock_id <= __WASI_CLOCKID_THREAD_CPUTIME_ID;
-
-const nowIsMonotonic = 1;
+var _emscripten_get_now = () => performance.now();
 
 var _emscripten_date_now = () => Date.now();
 
-var _emscripten_get_now = () => performance.now();
+var nowIsMonotonic = 1;
+
+var checkWasiClock = clock_id => clock_id >= 0 && clock_id <= 3;
+
+var INT53_MAX = 9007199254740992;
+
+var INT53_MIN = -9007199254740992;
+
+var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
 
 function _clock_time_get(clk_id, ignored_precision, ptime) {
   ignored_precision = bigintToI53Checked(ignored_precision);
   if (!checkWasiClock(clk_id)) {
-    return EINVAL;
+    return 28;
   }
   var now;
   // all wasi clocks but realtime are monotonic
-  if (clk_id === __WASI_CLOCKID_REALTIME) {
+  if (clk_id === 0) {
     now = _emscripten_date_now();
   } else if (nowIsMonotonic) {
     now = _emscripten_get_now();
   } else {
-    return ENOSYS;
+    return 52;
   }
   // "now" is in ms, and wasi times are in ns.
   var nsec = Math.round(now * 1e6);
   HEAP64[((ptime) >> 3)] = BigInt(nsec);
   return 0;
 }
-
-const SDL_FULLSCREEN = 8388608;
 
 function getFullscreenElement() {
   return document.fullscreenElement ?? document.webkitFullscreenElement;
@@ -3679,6 +3475,8 @@ var _proc_exit = code => {
   EXITSTATUS = status;
   _proc_exit(status);
 };
+
+var _exit = exitJS;
 
 var maybeExit = () => {
   if (!keepRuntimeAlive()) {
@@ -3790,7 +3588,7 @@ var Browser = {
         err(`warning: browser could not fully decode audio ${name}, trying slower base64 approach`);
         function encode64(data) {
           var BASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-          const PAD = "=";
+          var PAD = "=";
           var ret = "";
           var leftchar = 0;
           var leftbits = 0;
@@ -3862,7 +3660,7 @@ var Browser = {
       // This check of existence of GL is here to satisfy Closure compiler, which yells if variable GL is referenced below but GL object is not
       // actually compiled in because application is not doing any GL operations. TODO: Ideally if GL is not being used, this function
       // Browser.createContext() should not even be emitted.
-      if (typeof GL !== "undefined") {
+      if (typeof GL != "undefined") {
         contextHandle = GL.createContext(canvas, contextAttributes);
         if (contextHandle) {
           ctx = GL.getContext(contextHandle).GLctx;
@@ -3887,15 +3685,15 @@ var Browser = {
   requestFullscreen(lockPointer, resizeCanvas) {
     Browser.lockPointer = lockPointer;
     Browser.resizeCanvas = resizeCanvas;
-    if (typeof Browser.lockPointer === "undefined") Browser.lockPointer = true;
-    if (typeof Browser.resizeCanvas === "undefined") Browser.resizeCanvas = false;
+    if (typeof Browser.lockPointer == "undefined") Browser.lockPointer = true;
+    if (typeof Browser.resizeCanvas == "undefined") Browser.resizeCanvas = false;
     var canvas = Browser.getCanvas();
     function fullscreenChange() {
       Browser.isFullscreen = false;
       var canvasContainer = canvas.parentNode;
       if (getFullscreenElement() === canvasContainer) {
         canvas.exitFullscreen = Browser.exitFullscreen;
-        if (Browser.lockPointer) canvas.requestPointerLock?.();
+        if (Browser.lockPointer) canvas.requestPointerLock();
         Browser.isFullscreen = true;
         if (Browser.resizeCanvas) {
           Browser.setFullscreenCanvasSize();
@@ -3936,7 +3734,7 @@ var Browser = {
       return false;
     }
     var CFS = document.exitFullscreen ?? document["webkitCancelFullScreen"];
-    CFS.call(document);
+    CFS.apply(document, []);
     return true;
   },
   getMimetype(name) {
@@ -4057,16 +3855,16 @@ var Browser = {
     var canvas = Browser.getCanvas();
     Browser.resizeListeners.forEach(listener => listener(canvas.width, canvas.height));
   },
-  setCanvasSize(width, height, noUpdates = undefined) {
+  setCanvasSize(width, height, noUpdates) {
     var canvas = Browser.getCanvas();
     Browser.updateCanvasDimensions(canvas, width, height);
     if (!noUpdates) Browser.updateResizeListeners();
   },
   setFullscreenCanvasSize() {
     // check if SDL is available
-    if (typeof SDL !== "undefined") {
+    if (typeof SDL != "undefined") {
       var flags = HEAPU32[((SDL.screen) >> 2)];
-      flags = flags | SDL_FULLSCREEN;
+      flags = flags | 8388608;
       HEAP32[((SDL.screen) >> 2)] = flags;
     }
     Browser.updateCanvasDimensions(Browser.getCanvas());
@@ -4074,15 +3872,15 @@ var Browser = {
   },
   setWindowedCanvasSize() {
     // check if SDL is available
-    if (typeof SDL !== "undefined") {
+    if (typeof SDL != "undefined") {
       var flags = HEAPU32[((SDL.screen) >> 2)];
-      flags = flags & ~SDL_FULLSCREEN;
+      flags = flags & ~8388608;
       HEAP32[((SDL.screen) >> 2)] = flags;
     }
     Browser.updateCanvasDimensions(Browser.getCanvas());
     Browser.updateResizeListeners();
   },
-  updateCanvasDimensions(canvas, wNative = undefined, hNative = undefined) {
+  updateCanvasDimensions(canvas, wNative, hNative) {
     if (wNative && hNative) {
       canvas.widthNative = wNative;
       canvas.heightNative = hNative;
@@ -4092,7 +3890,7 @@ var Browser = {
     }
     var w = wNative;
     var h = hNative;
-    if ((getFullscreenElement() === canvas.parentNode) && (typeof screen !== "undefined")) {
+    if ((getFullscreenElement() === canvas.parentNode) && (typeof screen != "undefined")) {
       var factor = Math.min(screen.width / w, screen.height / h);
       w = Math.round(w * factor);
       h = Math.round(h * factor);
@@ -4100,14 +3898,14 @@ var Browser = {
     if (Browser.resizeCanvas) {
       if (canvas.width != w) canvas.width = w;
       if (canvas.height != h) canvas.height = h;
-      if (typeof canvas.style !== "undefined") {
+      if (typeof canvas.style != "undefined") {
         canvas.style.removeProperty("width");
         canvas.style.removeProperty("height");
       }
     } else {
       if (canvas.width != wNative) canvas.width = wNative;
       if (canvas.height != hNative) canvas.height = hNative;
-      if (typeof canvas.style !== "undefined") {
+      if (typeof canvas.style != "undefined") {
         if (w != wNative || h != hNative) {
           canvas.style.setProperty("width", w + "px", "important");
           canvas.style.setProperty("height", h + "px", "important");
@@ -4119,36 +3917,6 @@ var Browser = {
     }
   }
 };
-
-const EGL_ALPHA_SIZE = 12321;
-
-const EGL_BAD_DISPLAY = 12296;
-
-const EGL_BAD_PARAMETER = 12300;
-
-const EGL_CONTEXT_PRIORITY_LEVEL_IMG = 12544;
-
-const EGL_CONTEXT_PRIORITY_LOW_IMG = 12547;
-
-const EGL_DEPTH_SIZE = 12325;
-
-const EGL_FALSE = 0;
-
-const EGL_NONE = 12344;
-
-const EGL_SAMPLES = 12337;
-
-const EGL_SAMPLE_BUFFERS = 12338;
-
-const EGL_STENCIL_SIZE = 12326;
-
-const EGL_SUCCESS = 12288;
-
-const EGL_TRUE = 1;
-
-const eglDefaultConfig = 62002;
-
-const eglDefaultDisplay = 62e3;
 
 var EGL = {
   errorCode: 12288,
@@ -4167,90 +3935,66 @@ var EGL = {
     EGL.errorCode = code;
   },
   chooseConfig(display, attribList, config, config_size, numConfigs) {
-    if (display != eglDefaultDisplay) {
-      EGL.setErrorCode(EGL_BAD_DISPLAY);
-      return EGL_FALSE;
+    if (display != 62e3) {
+      EGL.setErrorCode(12296);
+      return 0;
     }
     if (attribList) {
       // read attribList if it is non-null
       for (;;) {
         var param = HEAP32[((attribList) >> 2)];
-        if (param == EGL_ALPHA_SIZE) {
+        if (param == 12321) {
           var alphaSize = HEAP32[(((attribList) + (4)) >> 2)];
           EGL.contextAttributes.alpha = (alphaSize > 0);
-        } else if (param == EGL_DEPTH_SIZE) {
+        } else if (param == 12325) {
           var depthSize = HEAP32[(((attribList) + (4)) >> 2)];
           EGL.contextAttributes.depth = (depthSize > 0);
-        } else if (param == EGL_STENCIL_SIZE) {
+        } else if (param == 12326) {
           var stencilSize = HEAP32[(((attribList) + (4)) >> 2)];
           EGL.contextAttributes.stencil = (stencilSize > 0);
-        } else if (param == EGL_SAMPLES) {
+        } else if (param == 12337) {
           var samples = HEAP32[(((attribList) + (4)) >> 2)];
           EGL.contextAttributes.antialias = (samples > 0);
-        } else if (param == EGL_SAMPLE_BUFFERS) {
+        } else if (param == 12338) {
           var samples = HEAP32[(((attribList) + (4)) >> 2)];
           EGL.contextAttributes.antialias = (samples == 1);
-        } else if (param == EGL_CONTEXT_PRIORITY_LEVEL_IMG) {
+        } else if (param == 12544) {
           var requestedPriority = HEAP32[(((attribList) + (4)) >> 2)];
-          EGL.contextAttributes.lowLatency = (requestedPriority != EGL_CONTEXT_PRIORITY_LOW_IMG);
-        } else if (param == EGL_NONE) {
+          EGL.contextAttributes.lowLatency = (requestedPriority != 12547);
+        } else if (param == 12344) {
           break;
         }
         attribList += 8;
       }
     }
     if ((!config || !config_size) && !numConfigs) {
-      EGL.setErrorCode(EGL_BAD_PARAMETER);
-      return EGL_FALSE;
+      EGL.setErrorCode(12300);
+      return 0;
     }
     if (numConfigs) {
       HEAP32[((numConfigs) >> 2)] = 1;
     }
     if (config && config_size > 0) {
-      HEAPU32[((config) >> 2)] = eglDefaultConfig;
+      HEAPU32[((config) >> 2)] = 62002;
     }
-    EGL.setErrorCode(EGL_SUCCESS);
-    return EGL_TRUE;
+    EGL.setErrorCode(12288);
+    return 1;
   }
 };
 
-const EGL_OPENGL_ES_API = 12448;
-
 var _eglBindAPI = api => {
-  if (api == EGL_OPENGL_ES_API) {
-    EGL.setErrorCode(EGL_SUCCESS);
-    return EGL_TRUE;
+  if (api == 12448) {
+    EGL.setErrorCode(12288);
+    return 1;
   }
   // if (api == 0x30A1 /* EGL_OPENVG_API */ || api == 0x30A2 /* EGL_OPENGL_API */) {
-  EGL.setErrorCode(EGL_BAD_PARAMETER);
-  return EGL_FALSE;
+  EGL.setErrorCode(12300);
+  return 0;
 };
 
 var _eglChooseConfig = (display, attrib_list, configs, config_size, numConfigs) => EGL.chooseConfig(display, attrib_list, configs, config_size, numConfigs);
 
-const EGL_BAD_ATTRIBUTE = 12292;
-
-const EGL_BAD_CONFIG = 12293;
-
-const EGL_BAD_MATCH = 12297;
-
-const EGL_CONTEXT_CLIENT_VERSION = 12440;
-
-const EGL_NO_CONTEXT = 0;
-
-const GL_INVALID_OPERATION = 1282;
-
 var GLctx;
-
-var getEmscriptenSupportedExtensions = ctx => {
-  // Restrict the list of advertised extensions to those that we actually
-  // support.
-  var supportedExtensions = [ // WebGL 1 extensions
-  "ANGLE_instanced_arrays", "EXT_blend_minmax", "EXT_disjoint_timer_query", "EXT_frag_depth", "EXT_shader_texture_lod", "EXT_sRGB", "OES_element_index_uint", "OES_fbo_render_mipmap", "OES_standard_derivatives", "OES_texture_float", "OES_texture_half_float", "OES_texture_half_float_linear", "OES_vertex_array_object", "WEBGL_color_buffer_float", "WEBGL_depth_texture", "WEBGL_draw_buffers", // WebGL 1 and WebGL 2 extensions
-  "EXT_clip_control", "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_polygon_offset_clamp", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "EXT_texture_mirror_clamp_to_edge", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_pvrtc", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw", "WEBGL_polygon_mode" ];
-  // .getSupportedExtensions() can return null if context is lost, so coerce to empty array.
-  return ctx.getSupportedExtensions()?.filter(ext => supportedExtensions.includes(ext)) ?? [];
-};
 
 var webgl_enable_ANGLE_instanced_arrays = ctx => {
   // Extension available in WebGL 1 from Firefox 26 and Google Chrome 30 onwards. Core feature in WebGL 2.
@@ -4265,10 +4009,6 @@ var webgl_enable_ANGLE_instanced_arrays = ctx => {
     return 1;
   }
 };
-
-var webgl_enable_EXT_clip_control = ctx => !!(ctx.extClipControl = ctx.getExtension("EXT_clip_control"));
-
-var webgl_enable_EXT_polygon_offset_clamp = ctx => !!(ctx.extPolygonOffsetClamp = ctx.getExtension("EXT_polygon_offset_clamp"));
 
 var webgl_enable_OES_vertex_array_object = ctx => {
   // Extension available in WebGL 1 from Firefox 25 and WebKit 536.28/desktop Safari 6.0.3 onwards. Core feature in WebGL 2.
@@ -4291,10 +4031,24 @@ var webgl_enable_WEBGL_draw_buffers = ctx => {
   }
 };
 
+var webgl_enable_EXT_polygon_offset_clamp = ctx => !!(ctx.extPolygonOffsetClamp = ctx.getExtension("EXT_polygon_offset_clamp"));
+
+var webgl_enable_EXT_clip_control = ctx => !!(ctx.extClipControl = ctx.getExtension("EXT_clip_control"));
+
+var webgl_enable_WEBGL_polygon_mode = ctx => !!(ctx.webglPolygonMode = ctx.getExtension("WEBGL_polygon_mode"));
+
 var webgl_enable_WEBGL_multi_draw = ctx => // Closure is expected to be allowed to minify the '.multiDrawWebgl' property, so not accessing it quoted.
 !!(ctx.multiDrawWebgl = ctx.getExtension("WEBGL_multi_draw"));
 
-var webgl_enable_WEBGL_polygon_mode = ctx => !!(ctx.webglPolygonMode = ctx.getExtension("WEBGL_polygon_mode"));
+var getEmscriptenSupportedExtensions = ctx => {
+  // Restrict the list of advertised extensions to those that we actually
+  // support.
+  var supportedExtensions = [ // WebGL 1 extensions
+  "ANGLE_instanced_arrays", "EXT_blend_minmax", "EXT_disjoint_timer_query", "EXT_frag_depth", "EXT_shader_texture_lod", "EXT_sRGB", "OES_element_index_uint", "OES_fbo_render_mipmap", "OES_standard_derivatives", "OES_texture_float", "OES_texture_half_float", "OES_texture_half_float_linear", "OES_vertex_array_object", "WEBGL_color_buffer_float", "WEBGL_depth_texture", "WEBGL_draw_buffers", // WebGL 1 and WebGL 2 extensions
+  "EXT_clip_control", "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_polygon_offset_clamp", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw", "WEBGL_polygon_mode" ];
+  // .getSupportedExtensions() can return null if context is lost, so coerce to empty array.
+  return ctx.getSupportedExtensions()?.filter(ext => supportedExtensions.includes(ext)) ?? [];
+};
 
 var GL = {
   counter: 1,
@@ -4331,7 +4085,7 @@ var GL = {
         buffer.name = id;
         objectTable[id] = buffer;
       } else {
-        GL.recordError(GL_INVALID_OPERATION);
+        GL.recordError(1282);
       }
       HEAP32[(((buffers) + (i * 4)) >> 2)] = id;
     }
@@ -4380,7 +4134,7 @@ var GL = {
     // given a canvas without having to pass the parameters again.
     if (ctx.canvas) ctx.canvas.GLctxObject = context;
     GL.contexts[handle] = context;
-    if (typeof webGLContextAttributes.enableExtensionsByDefault === "undefined" || webGLContextAttributes.enableExtensionsByDefault) {
+    if (typeof webGLContextAttributes.enableExtensionsByDefault == "undefined" || webGLContextAttributes.enableExtensionsByDefault) {
       GL.initExtensions(context);
     }
     return handle;
@@ -4397,7 +4151,7 @@ var GL = {
     if (GL.currentContext === GL.contexts[contextHandle]) {
       GL.currentContext = null;
     }
-    if (typeof JSEvents === "object") {
+    if (typeof JSEvents == "object") {
       // Release all JS event handlers on the DOM element that the GL context is
       // associated with since the context is now deleted.
       JSEvents.removeAllHandlersOnTarget(GL.contexts[contextHandle].GLctx.canvas);
@@ -4415,361 +4169,322 @@ var GL = {
     context ||= GL.currentContext;
     if (context.initExtensionsDone) return;
     context.initExtensionsDone = true;
-    var gl = context.GLctx;
+    var GLctx = context.GLctx;
     // Detect the presence of a few extensions manually, since the GL interop
     // layer itself will need to know if they exist.
     // Extensions that are available in both WebGL 1 and WebGL 2
-    webgl_enable_WEBGL_multi_draw(gl);
-    webgl_enable_EXT_polygon_offset_clamp(gl);
-    webgl_enable_EXT_clip_control(gl);
-    webgl_enable_WEBGL_polygon_mode(gl);
+    webgl_enable_WEBGL_multi_draw(GLctx);
+    webgl_enable_EXT_polygon_offset_clamp(GLctx);
+    webgl_enable_EXT_clip_control(GLctx);
+    webgl_enable_WEBGL_polygon_mode(GLctx);
     // Extensions that are only available in WebGL 1 (the calls will be no-ops
     // if called on a WebGL 2 context active)
-    webgl_enable_ANGLE_instanced_arrays(gl);
-    webgl_enable_OES_vertex_array_object(gl);
-    webgl_enable_WEBGL_draw_buffers(gl);
+    webgl_enable_ANGLE_instanced_arrays(GLctx);
+    webgl_enable_OES_vertex_array_object(GLctx);
+    webgl_enable_WEBGL_draw_buffers(GLctx);
     {
-      gl.disjointTimerQueryExt = gl.getExtension("EXT_disjoint_timer_query");
+      GLctx.disjointTimerQueryExt = GLctx.getExtension("EXT_disjoint_timer_query");
     }
-    for (var ext of getEmscriptenSupportedExtensions(gl)) {
+    for (var ext of getEmscriptenSupportedExtensions(GLctx)) {
       // WEBGL_lose_context, WEBGL_debug_renderer_info and WEBGL_debug_shaders
       // are not enabled by default.
       if (!ext.includes("lose_context") && !ext.includes("debug")) {
         // Call .getExtension() to enable that extension permanently.
-        gl.getExtension(ext);
+        GLctx.getExtension(ext);
       }
     }
   }
 };
 
-const eglDefaultContext = 62004;
-
 var _eglCreateContext = (display, config, hmm, contextAttribs) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_NO_CONTEXT;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
   // EGL 1.4 spec says default EGL_CONTEXT_CLIENT_VERSION is GLES1, but this is not supported by Emscripten.
   // So user must pass EGL_CONTEXT_CLIENT_VERSION == 2 to initialize EGL.
   var glesContextVersion = 1;
   for (;;) {
     var param = HEAP32[((contextAttribs) >> 2)];
-    if (param == EGL_CONTEXT_CLIENT_VERSION) {
+    if (param == 12440) {
       glesContextVersion = HEAP32[(((contextAttribs) + (4)) >> 2)];
-    } else if (param == EGL_NONE) {
+    } else if (param == 12344) {
       break;
     } else {
-      /* EGL1.4 specifies only EGL_CONTEXT_CLIENT_VERSION as supported attribute */ EGL.setErrorCode(EGL_BAD_ATTRIBUTE);
-      return EGL_NO_CONTEXT;
+      /* EGL1.4 specifies only EGL_CONTEXT_CLIENT_VERSION as supported attribute */ EGL.setErrorCode(12292);
+      return 0;
     }
     contextAttribs += 8;
   }
   if (glesContextVersion != 2) {
-    EGL.setErrorCode(EGL_BAD_CONFIG);
-    return EGL_NO_CONTEXT;
+    EGL.setErrorCode(12293);
+    return 0;
   }
   EGL.contextAttributes.majorVersion = glesContextVersion - 1;
   // WebGL 1 is GLES 2, WebGL2 is GLES3
   EGL.contextAttributes.minorVersion = 0;
   EGL.context = GL.createContext(Browser.getCanvas(), EGL.contextAttributes);
   if (EGL.context != 0) {
-    EGL.setErrorCode(EGL_SUCCESS);
+    EGL.setErrorCode(12288);
     // Run callbacks so that GL emulation works
     GL.makeContextCurrent(EGL.context);
     Browser.useWebGL = true;
     Browser.moduleContextCreatedCallbacks.forEach(callback => callback());
     // Note: This function only creates a context, but it shall not make it active.
     GL.makeContextCurrent(null);
-    return eglDefaultContext;
+    return 62004;
   } else {
-    EGL.setErrorCode(EGL_BAD_MATCH);
+    EGL.setErrorCode(12297);
     // By the EGL 1.4 spec, an implementation that does not support GLES2 (WebGL in this case), this error code is set.
-    return EGL_NO_CONTEXT;
+    return 0;
   }
 };
 
-const EGL_NO_SURFACE = 0;
-
-const eglDefaultSurface = 62006;
-
 var _eglCreateWindowSurface = (display, config, win, attrib_list) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_NO_SURFACE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  if (config != eglDefaultConfig) {
-    EGL.setErrorCode(EGL_BAD_CONFIG);
-    return EGL_NO_SURFACE;
+  if (config != 62002) {
+    EGL.setErrorCode(12293);
+    return 0;
   }
   // TODO: Examine attrib_list! Parameters that can be present there are:
   // - EGL_RENDER_BUFFER (must be EGL_BACK_BUFFER)
   // - EGL_VG_COLORSPACE (can't be set)
   // - EGL_VG_ALPHA_FORMAT (can't be set)
-  EGL.setErrorCode(EGL_SUCCESS);
-  return eglDefaultSurface;
+  EGL.setErrorCode(12288);
+  return 62006;
 };
-
-const EGL_BAD_CONTEXT = 12294;
 
 var _eglDestroyContext = (display, context) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  if (context != eglDefaultContext) {
-    EGL.setErrorCode(EGL_BAD_CONTEXT);
-    return EGL_FALSE;
+  if (context != 62004) {
+    EGL.setErrorCode(12294);
+    return 0;
   }
   GL.deleteContext(EGL.context);
-  EGL.setErrorCode(EGL_SUCCESS);
+  EGL.setErrorCode(12288);
   if (EGL.currentContext == context) {
-    EGL.currentContext = EGL_NO_CONTEXT;
+    EGL.currentContext = 0;
   }
-  return EGL_TRUE;
+  return 1;
 };
-
-const EGL_BAD_SURFACE = 12301;
 
 var _eglDestroySurface = (display, surface) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  if (surface != eglDefaultSurface) {
-    EGL.setErrorCode(EGL_BAD_SURFACE);
-    return EGL_FALSE;
+  if (surface != 62006) {
+    EGL.setErrorCode(12301);
+    return 1;
   }
   if (EGL.currentReadSurface == surface) {
-    EGL.currentReadSurface = EGL_NO_SURFACE;
+    EGL.currentReadSurface = 0;
   }
   if (EGL.currentDrawSurface == surface) {
-    EGL.currentDrawSurface = EGL_NO_SURFACE;
+    EGL.currentDrawSurface = 0;
   }
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
-
-const EGL_ALPHA_MASK_SIZE = 12350;
-
-const EGL_BIND_TO_TEXTURE_RGB = 12345;
-
-const EGL_BIND_TO_TEXTURE_RGBA = 12346;
-
-const EGL_BLUE_SIZE = 12322;
-
-const EGL_BUFFER_SIZE = 12320;
-
-const EGL_COLOR_BUFFER_TYPE = 12351;
-
-const EGL_CONFIG_CAVEAT = 12327;
-
-const EGL_CONFIG_ID = 12328;
-
-const EGL_CONFORMANT = 12354;
-
-const EGL_GREEN_SIZE = 12323;
-
-const EGL_LEVEL = 12329;
-
-const EGL_LUMINANCE_SIZE = 12349;
-
-const EGL_MAX_PBUFFER_HEIGHT = 12330;
-
-const EGL_MAX_PBUFFER_PIXELS = 12331;
-
-const EGL_MAX_PBUFFER_WIDTH = 12332;
-
-const EGL_MAX_SWAP_INTERVAL = 12348;
-
-const EGL_MIN_SWAP_INTERVAL = 12347;
-
-const EGL_NATIVE_RENDERABLE = 12333;
-
-const EGL_NATIVE_VISUAL_ID = 12334;
-
-const EGL_NATIVE_VISUAL_TYPE = 12335;
-
-const EGL_RED_SIZE = 12324;
-
-const EGL_RENDERABLE_TYPE = 12352;
-
-const EGL_SURFACE_TYPE = 12339;
-
-const EGL_TRANSPARENT_BLUE_VALUE = 12341;
-
-const EGL_TRANSPARENT_GREEN_VALUE = 12342;
-
-const EGL_TRANSPARENT_RED_VALUE = 12343;
-
-const EGL_TRANSPARENT_TYPE = 12340;
 
 var _eglGetConfigAttrib = (display, config, attribute, value) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  if (config != eglDefaultConfig) {
-    EGL.setErrorCode(EGL_BAD_CONFIG);
-    return EGL_FALSE;
+  if (config != 62002) {
+    EGL.setErrorCode(12293);
+    return 0;
   }
   if (!value) {
-    EGL.setErrorCode(EGL_BAD_PARAMETER);
-    return EGL_FALSE;
+    EGL.setErrorCode(12300);
+    return 0;
   }
-  EGL.setErrorCode(EGL_SUCCESS);
+  EGL.setErrorCode(12288);
   switch (attribute) {
-   case EGL_BUFFER_SIZE:
+   case 12320:
+    // EGL_BUFFER_SIZE
     HEAP32[((value) >> 2)] = EGL.contextAttributes.alpha ? 32 : 24;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_ALPHA_SIZE:
+   case 12321:
+    // EGL_ALPHA_SIZE
     HEAP32[((value) >> 2)] = EGL.contextAttributes.alpha ? 8 : 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_BLUE_SIZE:
+   case 12322:
+    // EGL_BLUE_SIZE
     HEAP32[((value) >> 2)] = 8;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_GREEN_SIZE:
+   case 12323:
+    // EGL_GREEN_SIZE
     HEAP32[((value) >> 2)] = 8;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_RED_SIZE:
+   case 12324:
+    // EGL_RED_SIZE
     HEAP32[((value) >> 2)] = 8;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_DEPTH_SIZE:
+   case 12325:
+    // EGL_DEPTH_SIZE
     HEAP32[((value) >> 2)] = EGL.contextAttributes.depth ? 24 : 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_STENCIL_SIZE:
+   case 12326:
+    // EGL_STENCIL_SIZE
     HEAP32[((value) >> 2)] = EGL.contextAttributes.stencil ? 8 : 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_CONFIG_CAVEAT:
+   case 12327:
+    // EGL_CONFIG_CAVEAT
     // We can return here one of EGL_NONE (0x3038), EGL_SLOW_CONFIG (0x3050) or EGL_NON_CONFORMANT_CONFIG (0x3051).
     HEAP32[((value) >> 2)] = 12344;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_CONFIG_ID:
-    HEAP32[((value) >> 2)] = eglDefaultConfig;
-    return EGL_TRUE;
+   case 12328:
+    // EGL_CONFIG_ID
+    HEAP32[((value) >> 2)] = 62002;
+    return 1;
 
-   case EGL_LEVEL:
+   case 12329:
+    // EGL_LEVEL
     HEAP32[((value) >> 2)] = 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_MAX_PBUFFER_HEIGHT:
+   case 12330:
+    // EGL_MAX_PBUFFER_HEIGHT
     HEAP32[((value) >> 2)] = 4096;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_MAX_PBUFFER_PIXELS:
+   case 12331:
+    // EGL_MAX_PBUFFER_PIXELS
     HEAP32[((value) >> 2)] = 16777216;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_MAX_PBUFFER_WIDTH:
+   case 12332:
+    // EGL_MAX_PBUFFER_WIDTH
     HEAP32[((value) >> 2)] = 4096;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_NATIVE_RENDERABLE:
+   case 12333:
+    // EGL_NATIVE_RENDERABLE
     HEAP32[((value) >> 2)] = 0;
-    // This config does not allow co-rendering with other 'native' rendering APIs.
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_NATIVE_VISUAL_ID:
+   case 12334:
+    // EGL_NATIVE_VISUAL_ID
     HEAP32[((value) >> 2)] = 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_NATIVE_VISUAL_TYPE:
+   case 12335:
+    // EGL_NATIVE_VISUAL_TYPE
     HEAP32[((value) >> 2)] = 12344;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_SAMPLES:
+   case 12337:
+    // EGL_SAMPLES
     HEAP32[((value) >> 2)] = EGL.contextAttributes.antialias ? 4 : 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_SAMPLE_BUFFERS:
+   case 12338:
+    // EGL_SAMPLE_BUFFERS
     HEAP32[((value) >> 2)] = EGL.contextAttributes.antialias ? 1 : 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_SURFACE_TYPE:
+   case 12339:
+    // EGL_SURFACE_TYPE
     HEAP32[((value) >> 2)] = 4;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_TRANSPARENT_TYPE:
+   case 12340:
+    // EGL_TRANSPARENT_TYPE
     // If this returns EGL_TRANSPARENT_RGB (0x3052), transparency is used through color-keying. No such thing applies to Emscripten canvas.
     HEAP32[((value) >> 2)] = 12344;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_TRANSPARENT_BLUE_VALUE:
-   case EGL_TRANSPARENT_GREEN_VALUE:
-   case EGL_TRANSPARENT_RED_VALUE:
+   case 12341:
+   // EGL_TRANSPARENT_BLUE_VALUE
+    case 12342:
+   // EGL_TRANSPARENT_GREEN_VALUE
+    case 12343:
+    // EGL_TRANSPARENT_RED_VALUE
     // "If EGL_TRANSPARENT_TYPE is EGL_NONE, then the values for EGL_TRANSPARENT_RED_VALUE, EGL_TRANSPARENT_GREEN_VALUE, and EGL_TRANSPARENT_BLUE_VALUE are undefined."
     HEAP32[((value) >> 2)] = -1;
-    // Report a "does not apply" value.
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_BIND_TO_TEXTURE_RGB:
-   case EGL_BIND_TO_TEXTURE_RGBA:
+   case 12345:
+   // EGL_BIND_TO_TEXTURE_RGB
+    case 12346:
+    // EGL_BIND_TO_TEXTURE_RGBA
     HEAP32[((value) >> 2)] = 0;
-    // Only pbuffers would be bindable, but these are not supported.
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_MIN_SWAP_INTERVAL:
+   case 12347:
+    // EGL_MIN_SWAP_INTERVAL
     HEAP32[((value) >> 2)] = 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_MAX_SWAP_INTERVAL:
+   case 12348:
+    // EGL_MAX_SWAP_INTERVAL
     HEAP32[((value) >> 2)] = 1;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_LUMINANCE_SIZE:
-   case EGL_ALPHA_MASK_SIZE:
+   case 12349:
+   // EGL_LUMINANCE_SIZE
+    case 12350:
+    // EGL_ALPHA_MASK_SIZE
     HEAP32[((value) >> 2)] = 0;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_COLOR_BUFFER_TYPE:
+   case 12351:
+    // EGL_COLOR_BUFFER_TYPE
     // EGL has two types of buffers: EGL_RGB_BUFFER and EGL_LUMINANCE_BUFFER.
     HEAP32[((value) >> 2)] = 12430;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_RENDERABLE_TYPE:
+   case 12352:
+    // EGL_RENDERABLE_TYPE
     // A bit combination of EGL_OPENGL_ES_BIT,EGL_OPENVG_BIT,EGL_OPENGL_ES2_BIT and EGL_OPENGL_BIT.
     HEAP32[((value) >> 2)] = 4;
-    return EGL_TRUE;
+    return 1;
 
-   case EGL_CONFORMANT:
+   case 12354:
+    // EGL_CONFORMANT
     // "EGL_CONFORMANT is a mask indicating if a client API context created with respect to the corresponding EGLConfig will pass the required conformance tests for that API."
     HEAP32[((value) >> 2)] = 0;
-    return EGL_TRUE;
+    return 1;
 
    default:
-    EGL.setErrorCode(EGL_BAD_ATTRIBUTE);
-    return EGL_FALSE;
+    EGL.setErrorCode(12292);
+    return 0;
   }
 };
 
-const EGL_DEFAULT_DISPLAY = 0;
-
-const EGL_NO_DISPLAY = 0;
-
 var _eglGetDisplay = nativeDisplayType => {
-  EGL.setErrorCode(EGL_SUCCESS);
+  EGL.setErrorCode(12288);
   // Emscripten EGL implementation "emulates" X11, and eglGetDisplay is
   // expected to accept/receive a pointer to an X11 Display object (or
   // EGL_DEFAULT_DISPLAY).
-  if (nativeDisplayType != EGL_DEFAULT_DISPLAY && nativeDisplayType != 1) {
-    return EGL_NO_DISPLAY;
+  if (nativeDisplayType != 0 && nativeDisplayType != 1) {
+    return 0;
   }
-  return eglDefaultDisplay;
+  return 62e3;
 };
 
 var _eglGetError = () => EGL.errorCode;
 
 var _eglInitialize = (display, majorVersion, minorVersion) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
   if (majorVersion) {
     HEAP32[((majorVersion) >> 2)] = 1;
@@ -4778,39 +4493,31 @@ var _eglInitialize = (display, majorVersion, minorVersion) => {
     HEAP32[((minorVersion) >> 2)] = 4;
   }
   EGL.defaultDisplayInitialized = true;
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
 
 var _eglMakeCurrent = (display, draw, read, context) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
   //\todo An EGL_NOT_INITIALIZED error is generated if EGL is not initialized for dpy.
-  if (context != EGL_NO_CONTEXT && context != eglDefaultContext) {
-    EGL.setErrorCode(EGL_BAD_CONTEXT);
-    return EGL_FALSE;
+  if (context != 0 && context != 62004) {
+    EGL.setErrorCode(12294);
+    return 0;
   }
-  if ((read != EGL_NO_SURFACE && read != eglDefaultSurface) || (draw != EGL_NO_SURFACE && draw != eglDefaultSurface)) {
-    EGL.setErrorCode(EGL_BAD_SURFACE);
-    return EGL_FALSE;
+  if ((read != 0 && read != 62006) || (draw != 0 && draw != 62006)) {
+    EGL.setErrorCode(12301);
+    return 0;
   }
   GL.makeContextCurrent(context ? EGL.context : null);
   EGL.currentContext = context;
   EGL.currentDrawSurface = draw;
   EGL.currentReadSurface = read;
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
-
-const EGL_CLIENT_APIS = 12429;
-
-const EGL_EXTENSIONS = 12373;
-
-const EGL_VENDOR = 12371;
-
-const EGL_VERSION = 12372;
 
 var stringToUTF8 = (str, outPtr, maxBytesToWrite) => stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
 
@@ -4822,67 +4529,57 @@ var stringToNewUTF8 = str => {
 };
 
 var _eglQueryString = (display, name) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
     return 0;
   }
   //\todo An EGL_NOT_INITIALIZED error is generated if EGL is not initialized for dpy.
-  EGL.setErrorCode(EGL_SUCCESS);
+  EGL.setErrorCode(12288);
   if (EGL.stringCache[name]) return EGL.stringCache[name];
   var ret;
   switch (name) {
-   case EGL_VENDOR:
+   case 12371:
     ret = stringToNewUTF8("Emscripten");
     break;
 
-   case EGL_VERSION:
+   case 12372:
     ret = stringToNewUTF8("1.4 Emscripten EGL");
     break;
 
-   case EGL_EXTENSIONS:
+   case 12373:
     ret = stringToNewUTF8("");
     break;
 
    // Currently not supporting any EGL extensions.
-    case EGL_CLIENT_APIS:
+    case 12429:
     ret = stringToNewUTF8("OpenGL_ES");
     break;
 
    default:
-    EGL.setErrorCode(EGL_BAD_PARAMETER);
+    EGL.setErrorCode(12300);
     return 0;
   }
   EGL.stringCache[name] = ret;
   return ret;
 };
 
-const EGL_BAD_ACCESS = 12290;
-
-const EGL_CONTEXT_LOST = 12302;
-
-const EGL_NOT_INITIALIZED = 12289;
-
 var _eglSwapBuffers = (dpy, surface) => {
   if (!EGL.defaultDisplayInitialized) {
-    EGL.setErrorCode(EGL_NOT_INITIALIZED);
+    EGL.setErrorCode(12289);
   } else if (!GLctx) {
-    EGL.setErrorCode(EGL_BAD_ACCESS);
+    EGL.setErrorCode(12290);
   } else if (GLctx.isContextLost()) {
-    EGL.setErrorCode(EGL_CONTEXT_LOST);
+    EGL.setErrorCode(12302);
   } else {
     // According to documentation this does an implicit flush.
     // Due to discussion at https://github.com/emscripten-core/emscripten/pull/1871
     // the flush was removed since this _may_ result in slowing code down.
     //_glFlush();
-    EGL.setErrorCode(EGL_SUCCESS);
-    return EGL_TRUE;
+    EGL.setErrorCode(12288);
+    return 1;
   }
-  return EGL_FALSE;
+  return 0;
 };
-
-const EM_TIMING_RAF = 1;
-
-const EM_TIMING_SETTIMEOUT = 0;
 
 /**
    * @param {number=} arg
@@ -4891,18 +4588,62 @@ const EM_TIMING_SETTIMEOUT = 0;
   MainLoop.func = iterFunc;
   MainLoop.arg = arg;
   var thisMainLoopId = MainLoop.currentlyRunningMainloop;
+  function checkIsRunning() {
+    if (thisMainLoopId < MainLoop.currentlyRunningMainloop) {
+      maybeExit();
+      return false;
+    }
+    return true;
+  }
   // We create the loop runner here but it is not actually running until
   // _emscripten_set_main_loop_timing is called (which might happen at a
   // later time).
-  MainLoop.runner = () => {
-    MainLoop.tick(thisMainLoopId);
+  MainLoop.runner = function MainLoop_runner() {
+    if (ABORT) return;
+    if (MainLoop.queue.length > 0) {
+      var start = Date.now();
+      var blocker = MainLoop.queue.shift();
+      blocker.func(blocker.arg);
+      if (MainLoop.remainingBlockers) {
+        var remaining = MainLoop.remainingBlockers;
+        var next = remaining % 1 == 0 ? remaining - 1 : Math.floor(remaining);
+        if (blocker.counted) {
+          MainLoop.remainingBlockers = next;
+        } else {
+          // not counted, but move the progress along a tiny bit
+          next = next + .5;
+          // do not steal all the next one's progress
+          MainLoop.remainingBlockers = (8 * remaining + next) / 9;
+        }
+      }
+      MainLoop.updateStatus();
+      // catches pause/resume main loop from blocker execution
+      if (!checkIsRunning()) return;
+      setTimeout(MainLoop.runner, 0);
+      return;
+    }
+    // catch pauses from non-main loop sources
+    if (!checkIsRunning()) return;
+    // Implement very basic swap interval control
+    MainLoop.currentFrameNumber = MainLoop.currentFrameNumber + 1 | 0;
+    if (MainLoop.timingMode == 1 && MainLoop.timingValue > 1 && MainLoop.currentFrameNumber % MainLoop.timingValue != 0) {
+      // Not the scheduled time to render this frame - skip.
+      MainLoop.scheduler();
+      return;
+    } else if (MainLoop.timingMode == 0) {
+      MainLoop.tickStartTime = _emscripten_get_now();
+    }
+    MainLoop.runIter(iterFunc);
+    // catch pauses from the main loop itself
+    if (!checkIsRunning()) return;
+    MainLoop.scheduler();
   };
   if (!noSetTiming) {
     if (fps > 0) {
-      _emscripten_set_main_loop_timing(EM_TIMING_SETTIMEOUT, 1e3 / fps);
+      _emscripten_set_main_loop_timing(0, 1e3 / fps);
     } else {
       // Do rAF by rendering each frame (no decimating)
-      _emscripten_set_main_loop_timing(EM_TIMING_RAF, 1);
+      _emscripten_set_main_loop_timing(1, 1);
     }
     MainLoop.scheduler();
   }
@@ -4931,10 +4672,12 @@ var MainLoop = {
   },
   resume() {
     MainLoop.currentlyRunningMainloop++;
-    const {timingMode, timingValue, func, arg} = MainLoop;
+    var timingMode = MainLoop.timingMode;
+    var timingValue = MainLoop.timingValue;
+    var func = MainLoop.func;
     MainLoop.func = null;
     // do not set timing and call scheduler, we will do it on the next lines
-    setMainLoop(func, 0, false, arg, true);
+    setMainLoop(func, 0, false, MainLoop.arg, true);
     _emscripten_set_main_loop_timing(timingMode, timingValue);
     MainLoop.scheduler();
   },
@@ -4945,7 +4688,7 @@ var MainLoop = {
       var expected = MainLoop.expectedBlockers ?? 0;
       if (remaining) {
         if (remaining < expected) {
-          Module["setStatus"](`${message} (${expected - remaining}/${expected})`);
+          Module["setStatus"](`{message} ({expected - remaining}/{expected})`);
         } else {
           Module["setStatus"](message);
         }
@@ -4988,53 +4731,6 @@ var MainLoop = {
     } else {
       MainLoop.fakeRequestAnimationFrame(func);
     }
-  },
-  checkIsRunning(mainLoopId) {
-    if (mainLoopId < MainLoop.currentlyRunningMainloop) {
-      maybeExit();
-      return false;
-    }
-    return true;
-  },
-  tick(mainLoopId) {
-    if (ABORT) return;
-    if (MainLoop.queue.length > 0) {
-      var start = Date.now();
-      var blocker = MainLoop.queue.shift();
-      blocker.func(blocker.arg);
-      if (MainLoop.remainingBlockers) {
-        var remaining = MainLoop.remainingBlockers;
-        var next = remaining % 1 == 0 ? remaining - 1 : Math.floor(remaining);
-        if (blocker.counted) {
-          MainLoop.remainingBlockers = next;
-        } else {
-          // not counted, but move the progress along a tiny bit
-          next = next + .5;
-          // do not steal all the next one's progress
-          MainLoop.remainingBlockers = (8 * remaining + next) / 9;
-        }
-      }
-      MainLoop.updateStatus();
-      // catches pause/resume main loop from blocker execution
-      if (!MainLoop.checkIsRunning(mainLoopId)) return;
-      setTimeout(MainLoop.runner, 0);
-      return;
-    }
-    // catch pauses from non-main loop sources
-    if (!MainLoop.checkIsRunning(mainLoopId)) return;
-    // Implement very basic swap interval control
-    MainLoop.currentFrameNumber = MainLoop.currentFrameNumber + 1 | 0;
-    if (MainLoop.timingMode == EM_TIMING_RAF && MainLoop.timingValue > 1 && MainLoop.currentFrameNumber % MainLoop.timingValue != 0) {
-      // Not the scheduled time to render this frame - skip.
-      MainLoop.scheduler();
-      return;
-    } else if (MainLoop.timingMode == EM_TIMING_SETTIMEOUT) {
-      MainLoop.tickStartTime = _emscripten_get_now();
-    }
-    MainLoop.runIter(MainLoop.func);
-    // catch pauses from the main loop itself
-    if (!MainLoop.checkIsRunning(mainLoopId)) return;
-    MainLoop.scheduler();
   }
 };
 
@@ -5044,16 +4740,12 @@ var _emscripten_set_main_loop_timing = (mode, value) => {
   if (!MainLoop.func) {
     return 1;
   }
-  if (mode == EM_TIMING_SETTIMEOUT) {
-    if (!MainLoop.scheduler) {
-      MainLoop.tickStartTime = _emscripten_get_now();
-    }
+  if (mode == 0) {
     MainLoop.scheduler = function MainLoop_scheduler_setTimeout() {
-      // Node.js warns if a negative timeout would be passed.
       var timeUntilNextTick = Math.max(0, MainLoop.tickStartTime + value - _emscripten_get_now()) | 0;
       setTimeout(MainLoop.runner, timeUntilNextTick);
     };
-  } else if (mode == EM_TIMING_RAF) {
+  } else if (mode == 1) {
     MainLoop.scheduler = function MainLoop_scheduler_rAF() {
       MainLoop.requestAnimationFrame(MainLoop.runner);
     };
@@ -5095,41 +4787,43 @@ var _emscripten_set_main_loop_timing = (mode, value) => {
 };
 
 var _eglSwapInterval = (display, interval) => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  if (interval == 0) _emscripten_set_main_loop_timing(EM_TIMING_SETTIMEOUT, 0); else _emscripten_set_main_loop_timing(EM_TIMING_RAF, interval);
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  if (interval == 0) _emscripten_set_main_loop_timing(0, 0); else _emscripten_set_main_loop_timing(1, interval);
+  EGL.setErrorCode(12288);
+  return 1;
 };
 
 var _eglTerminate = display => {
-  if (display != eglDefaultDisplay) {
-    EGL.setErrorCode(EGL_BAD_DISPLAY);
-    return EGL_FALSE;
+  if (display != 62e3) {
+    EGL.setErrorCode(12296);
+    return 0;
   }
-  EGL.currentContext = EGL_NO_CONTEXT;
-  EGL.currentReadSurface = EGL_NO_SURFACE;
-  EGL.currentDrawSurface = EGL_NO_SURFACE;
+  EGL.currentContext = 0;
+  EGL.currentReadSurface = 0;
+  EGL.currentDrawSurface = 0;
   EGL.defaultDisplayInitialized = false;
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
 
 var _eglWaitClient = () => {
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
+
+var _eglWaitGL = _eglWaitClient;
 
 var _eglWaitNative = nativeEngineId => {
-  EGL.setErrorCode(EGL_SUCCESS);
-  return EGL_TRUE;
+  EGL.setErrorCode(12288);
+  return 1;
 };
 
-/** @type {!Float64Array} */ var HEAPF64;
-
 var readEmAsmArgsArray = [];
+
+/** @type {!Float64Array} */ var HEAPF64;
 
 var readEmAsmArgs = (sigPtr, buf) => {
   readEmAsmArgsArray.length = 0;
@@ -5170,15 +4864,7 @@ var _emscripten_cancel_main_loop = () => {
   MainLoop.func = null;
 };
 
-const EMSCRIPTEN_EVENT_TARGET_DOCUMENT = 1;
-
-const EMSCRIPTEN_RESULT_NOT_SUPPORTED = -1;
-
-const EMSCRIPTEN_RESULT_SUCCESS = 0;
-
-const EMSCRIPTEN_RESULT_INVALID_PARAM = -5;
-
-const EMSCRIPTEN_RESULT_UNKNOWN_TARGET = -4;
+var onExits = [];
 
 var JSEvents = {
   removeAllEventListeners() {
@@ -5235,7 +4921,7 @@ var JSEvents = {
     }
   },
   eventHandlers: [],
-  removeAllHandlersOnTarget: (target, eventTypeString = undefined) => {
+  removeAllHandlersOnTarget: (target, eventTypeString) => {
     for (var i = 0; i < JSEvents.eventHandlers.length; ++i) {
       if (JSEvents.eventHandlers[i].target == target && (!eventTypeString || eventTypeString == JSEvents.eventHandlers[i].eventTypeString)) {
         JSEvents._removeHandler(i--);
@@ -5249,7 +4935,7 @@ var JSEvents = {
   },
   registerOrRemoveHandler(eventHandler) {
     if (!eventHandler.target) {
-      return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+      return -4;
     }
     if (eventHandler.callbackfunc) {
       eventHandler.eventListenerFunc = function(event) {
@@ -5274,7 +4960,7 @@ var JSEvents = {
         }
       }
     }
-    return EMSCRIPTEN_RESULT_SUCCESS;
+    return 0;
   },
   removeSingleHandler(eventHandler) {
     let success = false;
@@ -5286,7 +4972,7 @@ var JSEvents = {
         success = true;
       }
     }
-    return success ? EMSCRIPTEN_RESULT_SUCCESS : EMSCRIPTEN_RESULT_INVALID_PARAM;
+    return success ? 0 : -5;
   },
   getNodeNameForTarget(target) {
     if (target == window) return "#window";
@@ -5298,26 +4984,24 @@ var JSEvents = {
   }
 };
 
-const EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_NONE = 0;
-
-const EMSCRIPTEN_FULLSCREEN_SCALE_DEFAULT = 0;
-
-const EMSCRIPTEN_RESULT_INVALID_TARGET = -3;
-
-const EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_HIDEF = 2;
-
-const EMSCRIPTEN_FULLSCREEN_FILTERING_NEAREST = 1;
-
-const EMSCRIPTEN_FULLSCREEN_SCALE_ASPECT = 2;
-
-const EMSCRIPTEN_FULLSCREEN_SCALE_CENTER = 3;
-
 /** @type {Object} */ var specialHTMLTargets = [ 0, globalThis.document ?? 0, globalThis.window ?? 0 ];
 
-var getBoundingClientRect = e => specialHTMLTargets.includes(e) ? {
-  "left": 0,
-  "top": 0
-} : e.getBoundingClientRect();
+var maybeCStringToJsString = cString => cString > 2 ? UTF8ToString(cString) : cString;
+
+var findEventTarget = target => {
+  target = maybeCStringToJsString(target);
+  var domElement = specialHTMLTargets[target] || globalThis.document?.querySelector(target);
+  return domElement;
+};
+
+var findCanvasEventTarget = findEventTarget;
+
+var _emscripten_get_canvas_element_size = (target, width, height) => {
+  var canvas = findCanvasEventTarget(target);
+  if (!canvas) return -4;
+  HEAP32[((width) >> 2)] = canvas.width;
+  HEAP32[((height) >> 2)] = canvas.height;
+};
 
 var stackAlloc = sz => __emscripten_stack_alloc(sz);
 
@@ -5328,61 +5012,23 @@ var stringToUTF8OnStack = str => {
   return ret;
 };
 
-const EMSCRIPTEN_EVENT_TARGET_WINDOW = 2;
-
-var maybeCStringToJsString = cString => cString > EMSCRIPTEN_EVENT_TARGET_WINDOW ? UTF8ToString(cString) : cString;
-
-var findEventTarget = target => {
-  target = maybeCStringToJsString(target);
-  var domElement = specialHTMLTargets[target] || globalThis.document?.querySelector(target);
-  return domElement;
-};
-
-var _emscripten_get_canvas_element_size = (target, width, height) => {
-  var canvas = findCanvasEventTarget(target);
-  if (!canvas) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
-  HEAP32[((width) >> 2)] = canvas.width;
-  HEAP32[((height) >> 2)] = canvas.height;
-  return EMSCRIPTEN_RESULT_SUCCESS;
-};
-
 var getCanvasElementSize = target => {
   var sp = stackSave();
   var w = stackAlloc(8);
   var h = w + 4;
   var targetInt = stringToUTF8OnStack(target.id);
-  _emscripten_get_canvas_element_size(targetInt, w, h);
+  var ret = _emscripten_get_canvas_element_size(targetInt, w, h);
   var size = [ HEAP32[((w) >> 2)], HEAP32[((h) >> 2)] ];
   stackRestore(sp);
   return size;
 };
 
-const EMSCRIPTEN_EVENT_CANVASRESIZED = 37;
-
-var wasmTableMirror = [];
-
-var getWasmTableEntry = funcPtr => {
-  var func = wasmTableMirror[funcPtr];
-  if (!func) {
-    /** @suppress {checkTypes} */ wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
-  }
-  return func;
-};
-
-var callCanvasResizedCallback = strategy => {
-  if (strategy.canvasResizedCallback) {
-    getWasmTableEntry(strategy.canvasResizedCallback)(EMSCRIPTEN_EVENT_CANVASRESIZED, 0, strategy.canvasResizedCallbackUserData);
-  }
-};
-
-var currentFullscreenStrategy = 0;
-
 var _emscripten_set_canvas_element_size = (target, width, height) => {
   var canvas = findCanvasEventTarget(target);
-  if (!canvas) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!canvas) return -4;
   canvas.width = width;
   canvas.height = height;
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var setCanvasElementSize = (target, width, height) => {
@@ -5396,6 +5042,24 @@ var setCanvasElementSize = (target, width, height) => {
     var targetInt = stringToUTF8OnStack(target.id);
     _emscripten_set_canvas_element_size(targetInt, width, height);
     stackRestore(sp);
+  }
+};
+
+var currentFullscreenStrategy = 0;
+
+var wasmTableMirror = [];
+
+var getWasmTableEntry = funcPtr => {
+  var func = wasmTableMirror[funcPtr];
+  if (!func) {
+    /** @suppress {checkTypes} */ wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
+  }
+  return func;
+};
+
+var callCanvasResizedCallback = strategy => {
+  if (strategy.canvasResizedCallback) {
+    getWasmTableEntry(strategy.canvasResizedCallback)(37, 0, strategy.canvasResizedCallbackUserData);
   }
 };
 
@@ -5435,11 +5099,9 @@ var registerRestoreOldStyle = canvas => {
       canvas.style.height = oldCssHeight;
       canvas.style.backgroundColor = oldBackgroundColor;
       // Chrome
-      // IE11 hack: assigning 'undefined' or an empty string to document.body.style.backgroundColor
-      // has no effect, so first assign back the default color before setting the undefined value.
-      // Setting undefined value is also important, or otherwise we would later treat that as
-      // something that the user had explicitly set so subsequent fullscreen transitions would not
-      // set background color properly.
+      // IE11 hack: assigning 'undefined' or an empty string to document.body.style.backgroundColor has no effect, so first assign back the default color
+      // before setting the undefined value. Setting undefined value is also important, or otherwise we would later treat that as something that the user
+      // had explicitly set so subsequent fullscreen transitions would not set background color properly.
       if (!oldDocumentBackgroundColor) document.body.style.backgroundColor = "white";
       document.body.style.backgroundColor = oldDocumentBackgroundColor;
       // IE11
@@ -5459,7 +5121,7 @@ var registerRestoreOldStyle = canvas => {
       document.body.scroll = oldDocumentScroll;
       // IE
       canvas.style.imageRendering = oldImageRendering;
-      canvas.GLctxObject?.GLctx.viewport(0, 0, oldWidth, oldHeight);
+      if (canvas.GLctxObject) canvas.GLctxObject.GLctx.viewport(0, 0, oldWidth, oldHeight);
       callCanvasResizedCallback(currentFullscreenStrategy);
     }
   }
@@ -5474,6 +5136,11 @@ var setLetterbox = (element, topBottom, leftRight) => {
   element.style.paddingTop = element.style.paddingBottom = topBottom + "px";
 };
 
+var getBoundingClientRect = e => specialHTMLTargets.indexOf(e) < 0 ? e.getBoundingClientRect() : {
+  "left": 0,
+  "top": 0
+};
+
 var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
   var restoreOldStyle = registerRestoreOldStyle(target);
   var cssWidth = strategy.softFullscreen ? innerWidth : screen.width;
@@ -5484,11 +5151,11 @@ var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
   var canvasSize = getCanvasElementSize(target);
   var windowedRttWidth = canvasSize[0];
   var windowedRttHeight = canvasSize[1];
-  if (strategy.scaleMode == EMSCRIPTEN_FULLSCREEN_SCALE_CENTER) {
+  if (strategy.scaleMode == 3) {
     setLetterbox(target, (cssHeight - windowedCssHeight) / 2, (cssWidth - windowedCssWidth) / 2);
     cssWidth = windowedCssWidth;
     cssHeight = windowedCssHeight;
-  } else if (strategy.scaleMode == EMSCRIPTEN_FULLSCREEN_SCALE_ASPECT) {
+  } else if (strategy.scaleMode == 2) {
     if (cssWidth * windowedRttHeight < windowedRttWidth * cssHeight) {
       var desiredCssHeight = windowedRttHeight * cssWidth / windowedRttWidth;
       setLetterbox(target, (cssHeight - desiredCssHeight) / 2, 0);
@@ -5508,7 +5175,7 @@ var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
   // Firefox always shows black letterboxes independent of style color.
   target.style.width = cssWidth + "px";
   target.style.height = cssHeight + "px";
-  if (strategy.filteringMode == EMSCRIPTEN_FULLSCREEN_FILTERING_NEAREST) {
+  if (strategy.filteringMode == 1) {
     target.style.imageRendering = "optimizeSpeed";
     target.style.imageRendering = "-moz-crisp-edges";
     target.style.imageRendering = "-o-crisp-edges";
@@ -5517,19 +5184,19 @@ var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
     target.style.imageRendering = "crisp-edges";
     target.style.imageRendering = "pixelated";
   }
-  var dpiScale = (strategy.canvasResolutionScaleMode == EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_HIDEF) ? devicePixelRatio : 1;
-  if (strategy.canvasResolutionScaleMode != EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_NONE) {
+  var dpiScale = (strategy.canvasResolutionScaleMode == 2) ? devicePixelRatio : 1;
+  if (strategy.canvasResolutionScaleMode != 0) {
     var newWidth = (cssWidth * dpiScale) | 0;
     var newHeight = (cssHeight * dpiScale) | 0;
     setCanvasElementSize(target, newWidth, newHeight);
-    target.GLctxObject?.GLctx.viewport(0, 0, newWidth, newHeight);
+    if (target.GLctxObject) target.GLctxObject.GLctx.viewport(0, 0, newWidth, newHeight);
   }
   return restoreOldStyle;
 };
 
 var JSEvents_requestFullscreen = (target, strategy) => {
   // EMSCRIPTEN_FULLSCREEN_SCALE_DEFAULT + EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_NONE is a mode where no extra logic is performed to the DOM elements.
-  if (strategy.scaleMode != EMSCRIPTEN_FULLSCREEN_SCALE_DEFAULT || strategy.canvasResolutionScaleMode != EMSCRIPTEN_FULLSCREEN_CANVAS_SCALE_NONE) {
+  if (strategy.scaleMode != 0 || strategy.canvasResolutionScaleMode != 0) {
     JSEvents_resizeCanvasForFullscreen(target, strategy);
   }
   if (target.requestFullscreen) {
@@ -5539,26 +5206,26 @@ var JSEvents_requestFullscreen = (target, strategy) => {
     // See: https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen
     target.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
   } else {
-    return JSEvents.fullscreenEnabled() ? EMSCRIPTEN_RESULT_INVALID_TARGET : EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return JSEvents.fullscreenEnabled() ? -3 : -1;
   }
   currentFullscreenStrategy = strategy;
   callCanvasResizedCallback(strategy);
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var _emscripten_exit_fullscreen = () => {
-  if (!JSEvents.fullscreenEnabled()) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+  if (!JSEvents.fullscreenEnabled()) return -1;
   // Make sure no queued up calls will fire after this.
   JSEvents.removeDeferredCalls(JSEvents_requestFullscreen);
-  var d = specialHTMLTargets[EMSCRIPTEN_EVENT_TARGET_DOCUMENT];
+  var d = specialHTMLTargets[1];
   if (d.exitFullscreen) {
     d.fullscreenElement && d.exitFullscreen();
   } else if (d.webkitExitFullscreen) {
     d.webkitFullscreenElement && d.webkitExitFullscreen();
   } else {
-    return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return -1;
   }
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var requestPointerLock = target => {
@@ -5568,19 +5235,19 @@ var requestPointerLock = target => {
     // document.body is known to accept pointer lock, so use that to differentiate if the user passed a bad element,
     // or if the whole browser just doesn't support the feature.
     if (document.body.requestPointerLock) {
-      return EMSCRIPTEN_RESULT_INVALID_TARGET;
+      return -3;
     }
-    return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return -1;
   }
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var _emscripten_exit_pointerlock = () => {
   // Make sure no queued up calls will fire after this.
   JSEvents.removeDeferredCalls(requestPointerLock);
-  if (!document.exitPointerLock) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+  if (!document.exitPointerLock) return -1;
   document.exitPointerLock();
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var __emscripten_runtime_keepalive_clear = () => {
@@ -5597,16 +5264,12 @@ var _emscripten_get_device_pixel_ratio = () => globalThis.devicePixelRatio ?? 1;
 
 var _emscripten_get_element_css_size = (target, width, height) => {
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!target) return -4;
   var rect = getBoundingClientRect(target);
   HEAPF64[((width) >> 3)] = rect.width;
   HEAPF64[((height) >> 3)] = rect.height;
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
-
-const EMSCRIPTEN_RESULT_NO_DATA = -7;
-
-const EM_HTML5_MEDIUM_STRING_LEN_BYTES = 64;
 
 var fillGamepadEventData = (eventStruct, e) => {
   HEAPF64[((eventStruct) >> 3)] = e.timestamp;
@@ -5621,20 +5284,20 @@ var fillGamepadEventData = (eventStruct, e) => {
   HEAP32[(((eventStruct) + (1108)) >> 2)] = e.index;
   HEAP32[(((eventStruct) + (8)) >> 2)] = e.axes.length;
   HEAP32[(((eventStruct) + (12)) >> 2)] = e.buttons.length;
-  stringToUTF8(e.id, eventStruct + 1112, EM_HTML5_MEDIUM_STRING_LEN_BYTES);
-  stringToUTF8(e.mapping, eventStruct + 1176, EM_HTML5_MEDIUM_STRING_LEN_BYTES);
+  stringToUTF8(e.id, eventStruct + 1112, 64);
+  stringToUTF8(e.mapping, eventStruct + 1176, 64);
 };
 
 var _emscripten_get_gamepad_status = (index, gamepadState) => {
   // INVALID_PARAM is returned on a Gamepad index that never was there.
-  if (index < 0 || index >= JSEvents.lastGamepadState.length) return EMSCRIPTEN_RESULT_INVALID_PARAM;
+  if (index < 0 || index >= JSEvents.lastGamepadState.length) return -5;
   // NO_DATA is returned on a Gamepad index that was removed.
   // For previously disconnected gamepads there should be an empty slot (null/undefined/false) at the index.
   // This is because gamepads must keep their original position in the array.
   // For example, removing the first of two gamepads produces [null/undefined/false, gamepad].
-  if (!JSEvents.lastGamepadState[index]) return EMSCRIPTEN_RESULT_NO_DATA;
+  if (!JSEvents.lastGamepadState[index]) return -7;
   fillGamepadEventData(gamepadState, JSEvents.lastGamepadState[index]);
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
 var _emscripten_get_num_gamepads = () => JSEvents.lastGamepadState.length;
@@ -5677,6 +5340,8 @@ var _emscripten_glBindTexture = (target, texture) => {
 var _emscripten_glBindVertexArray = vao => {
   GLctx.bindVertexArray(GL.vaos[vao]);
 };
+
+var _emscripten_glBindVertexArrayOES = _emscripten_glBindVertexArray;
 
 var _emscripten_glBlendColor = (x0, x1, x2, x3) => GLctx.blendColor(x0, x1, x2, x3);
 
@@ -5787,15 +5452,13 @@ var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
   }
 };
 
-const GL_INVALID_VALUE = 1281;
-
 var _emscripten_glDeleteProgram = id => {
   if (!id) return;
   var program = GL.programs[id];
   if (!program) {
     // glDeleteProgram actually signals an error when deleting a nonexisting
     // object, unlike some other GL delete functions.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   GLctx.deleteProgram(program);
@@ -5832,7 +5495,7 @@ var _emscripten_glDeleteShader = id => {
   if (!shader) {
     // glDeleteShader actually signals an error when deleting a nonexisting
     // object, unlike some other GL delete functions.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   GLctx.deleteShader(shader);
@@ -5860,6 +5523,8 @@ var _emscripten_glDeleteVertexArrays = (n, vaos) => {
   }
 };
 
+var _emscripten_glDeleteVertexArraysOES = _emscripten_glDeleteVertexArrays;
+
 var _emscripten_glDepthFunc = x0 => GLctx.depthFunc(x0);
 
 var _emscripten_glDepthMask = flag => {
@@ -5886,6 +5551,8 @@ var _emscripten_glDrawArraysInstanced = (mode, first, count, primcount) => {
   GLctx.drawArraysInstanced(mode, first, count, primcount);
 };
 
+var _emscripten_glDrawArraysInstancedANGLE = _emscripten_glDrawArraysInstanced;
+
 var tempFixedLengthArray = [];
 
 var _emscripten_glDrawBuffers = (n, bufs) => {
@@ -5896,6 +5563,8 @@ var _emscripten_glDrawBuffers = (n, bufs) => {
   GLctx.drawBuffers(bufArray);
 };
 
+var _emscripten_glDrawBuffersWEBGL = _emscripten_glDrawBuffers;
+
 var _emscripten_glDrawElements = (mode, count, type, indices) => {
   GLctx.drawElements(mode, count, type, indices);
 };
@@ -5903,6 +5572,8 @@ var _emscripten_glDrawElements = (mode, count, type, indices) => {
 var _emscripten_glDrawElementsInstanced = (mode, count, type, indices, primcount) => {
   GLctx.drawElementsInstanced(mode, count, type, indices, primcount);
 };
+
+var _emscripten_glDrawElementsInstancedANGLE = _emscripten_glDrawElementsInstanced;
 
 var _emscripten_glEnable = x0 => GLctx.enable(x0);
 
@@ -5940,7 +5611,7 @@ var _emscripten_glGenQueriesEXT = (n, ids) => {
   for (var i = 0; i < n; i++) {
     var query = GLctx.disjointTimerQueryExt["createQueryEXT"]();
     if (!query) {
-      GL.recordError(GL_INVALID_OPERATION);
+      GL.recordError(1282);
       while (i < n) HEAP32[(((ids) + (i++ * 4)) >> 2)] = 0;
       return;
     }
@@ -5962,6 +5633,8 @@ var _emscripten_glGenTextures = (n, textures) => {
 var _emscripten_glGenVertexArrays = (n, arrays) => {
   GL.genObject(n, arrays, "createVertexArray", GL.vaos);
 };
+
+var _emscripten_glGenVertexArraysOES = _emscripten_glGenVertexArrays;
 
 var _emscripten_glGenerateMipmap = x0 => GLctx.generateMipmap(x0);
 
@@ -5996,49 +5669,13 @@ var _emscripten_glGetAttachedShaders = (program, maxCount, count, shaders) => {
 
 var _emscripten_glGetAttribLocation = (program, name) => GLctx.getAttribLocation(GL.programs[program], UTF8ToString(name));
 
-const EM_FUNC_SIG_PARAM_B = 4;
-
-const EM_FUNC_SIG_PARAM_F = 2;
-
-const EM_FUNC_SIG_PARAM_I = 0;
-
-const EM_FUNC_SIG_PARAM_J = 1;
-
-const GL_ARRAY_BUFFER_BINDING = 34964;
-
-const GL_COMPRESSED_TEXTURE_FORMATS = 34467;
-
-const GL_CURRENT_PROGRAM = 35725;
-
-const GL_ELEMENT_ARRAY_BUFFER_BINDING = 34965;
-
-const GL_FRAMEBUFFER_BINDING = 36006;
-
-const GL_INVALID_ENUM = 1280;
-
-const GL_NUM_COMPRESSED_TEXTURE_FORMATS = 34466;
-
-const GL_NUM_SHADER_BINARY_FORMATS = 36345;
-
-const GL_RENDERBUFFER_BINDING = 36007;
-
-const GL_SHADER_BINARY_FORMATS = 36344;
-
-const GL_SHADER_COMPILER = 36346;
-
-const GL_TEXTURE_BINDING_2D = 32873;
-
-const GL_TEXTURE_BINDING_CUBE_MAP = 34068;
-
-const GL_VERTEX_ARRAY_BINDING = 34229;
-
-/** @type {!Float32Array} */ var HEAPF32;
-
 var writeI53ToI64 = (ptr, num) => {
   HEAPU32[((ptr) >> 2)] = num;
   var lower = HEAPU32[((ptr) >> 2)];
   HEAPU32[(((ptr) + (4)) >> 2)] = (num - lower) / 4294967296;
 };
+
+/** @type {!Float32Array} */ var HEAPF32;
 
 var emscriptenWebGLGet = (name_, p, type) => {
   // Guard against user passing a null pointer.
@@ -6047,34 +5684,38 @@ var emscriptenWebGLGet = (name_, p, type) => {
   // crashes on glGetIntegerv to a null pointer, but better to report an error
   // instead of doing anything random.
   if (!p) {
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   var ret = undefined;
   switch (name_) {
    // Handle a few trivial GLES values
-    case GL_SHADER_COMPILER:
+    case 36346:
+    // GL_SHADER_COMPILER
     ret = 1;
     break;
 
-   case GL_SHADER_BINARY_FORMATS:
-    if (type != EM_FUNC_SIG_PARAM_I && type != EM_FUNC_SIG_PARAM_J) {
-      GL.recordError(GL_INVALID_ENUM);
+   case 36344:
+    // GL_SHADER_BINARY_FORMATS
+    if (type != 0 && type != 1) {
+      GL.recordError(1280);
     }
     // Do not write anything to the out pointer, since no binary formats are
     // supported.
     return;
 
-   case GL_NUM_SHADER_BINARY_FORMATS:
+   case 36345:
+    // GL_NUM_SHADER_BINARY_FORMATS
     ret = 0;
     break;
 
-   case GL_NUM_COMPRESSED_TEXTURE_FORMATS:
+   case 34466:
+    // GL_NUM_COMPRESSED_TEXTURE_FORMATS
     // WebGL doesn't have GL_NUM_COMPRESSED_TEXTURE_FORMATS (it's obsolete
     // since GL_COMPRESSED_TEXTURE_FORMATS returns a JS array that can be
     // queried for length), so implement it ourselves to allow C++ GLES2
     // code to get the length.
-    var formats = GLctx.getParameter(GL_COMPRESSED_TEXTURE_FORMATS);
+    var formats = GLctx.getParameter(34467);
     ret = formats ? formats.length : 0;
     break;
   }
@@ -6090,7 +5731,8 @@ var emscriptenWebGLGet = (name_, p, type) => {
       break;
 
      case "string":
-      GL.recordError(GL_INVALID_ENUM);
+      GL.recordError(1280);
+      // GL_INVALID_ENUM
       return;
 
      case "object":
@@ -6099,39 +5741,46 @@ var emscriptenWebGLGet = (name_, p, type) => {
         // perhaps nothing is bound), but otherwise can mean an invalid
         // name_, which we need to report as an error
         switch (name_) {
-         case GL_ARRAY_BUFFER_BINDING:
-         case GL_CURRENT_PROGRAM:
-         case GL_ELEMENT_ARRAY_BUFFER_BINDING:
-         case GL_FRAMEBUFFER_BINDING:
-         // or GL_DRAW_FRAMEBUFFER_BINDING
-          case GL_RENDERBUFFER_BINDING:
-         case GL_TEXTURE_BINDING_2D:
-         case GL_VERTEX_ARRAY_BINDING:
-         // or WebGL 1 extension OES_vertex_array_object GL_VERTEX_ARRAY_BINDING_OES
-          case GL_TEXTURE_BINDING_CUBE_MAP:
+         case 34964:
+         // ARRAY_BUFFER_BINDING
+          case 35725:
+         // CURRENT_PROGRAM
+          case 34965:
+         // ELEMENT_ARRAY_BUFFER_BINDING
+          case 36006:
+         // FRAMEBUFFER_BINDING or DRAW_FRAMEBUFFER_BINDING
+          case 36007:
+         // RENDERBUFFER_BINDING
+          case 32873:
+         // TEXTURE_BINDING_2D
+          case 34229:
+         // WebGL 2 GL_VERTEX_ARRAY_BINDING, or WebGL 1 extension OES_vertex_array_object GL_VERTEX_ARRAY_BINDING_OES
+          case 34068:
           {
+            // TEXTURE_BINDING_CUBE_MAP
             ret = 0;
             break;
           }
 
          default:
           {
-            GL.recordError(GL_INVALID_ENUM);
+            GL.recordError(1280);
+            // GL_INVALID_ENUM
             return;
           }
         }
       } else if (result instanceof Float32Array || result instanceof Uint32Array || result instanceof Int32Array || result instanceof Array) {
         for (var i = 0; i < result.length; ++i) {
           switch (type) {
-           case EM_FUNC_SIG_PARAM_I:
+           case 0:
             HEAP32[(((p) + (i * 4)) >> 2)] = result[i];
             break;
 
-           case EM_FUNC_SIG_PARAM_F:
+           case 2:
             HEAPF32[(((p) + (i * 4)) >> 2)] = result[i];
             break;
 
-           case EM_FUNC_SIG_PARAM_B:
+           case 4:
             HEAP8[(p) + (i)] = result[i] ? 1 : 0;
             break;
           }
@@ -6141,7 +5790,8 @@ var emscriptenWebGLGet = (name_, p, type) => {
         try {
           ret = result.name | 0;
         } catch (e) {
-          GL.recordError(GL_INVALID_ENUM);
+          GL.recordError(1280);
+          // GL_INVALID_ENUM
           err(`GL_INVALID_ENUM in glGet${type}v: Unknown object returned from WebGL getParameter(${name_})! (error: ${e})`);
           return;
         }
@@ -6149,52 +5799,51 @@ var emscriptenWebGLGet = (name_, p, type) => {
       break;
 
      default:
-      GL.recordError(GL_INVALID_ENUM);
+      GL.recordError(1280);
+      // GL_INVALID_ENUM
       err(`GL_INVALID_ENUM in glGet${type}v: Native code calling glGet${type}v(${name_}) and it returns ${result} of type ${typeof (result)}!`);
       return;
     }
   }
   switch (type) {
-   case EM_FUNC_SIG_PARAM_J:
+   case 1:
     writeI53ToI64(p, ret);
     break;
 
-   case EM_FUNC_SIG_PARAM_I:
+   case 0:
     HEAP32[((p) >> 2)] = ret;
     break;
 
-   case EM_FUNC_SIG_PARAM_F:
+   case 2:
     HEAPF32[((p) >> 2)] = ret;
     break;
 
-   case EM_FUNC_SIG_PARAM_B:
+   case 4:
     HEAP8[p] = ret ? 1 : 0;
     break;
   }
 };
 
-var _emscripten_glGetBooleanv = (name_, p) => emscriptenWebGLGet(name_, p, EM_FUNC_SIG_PARAM_B);
+var _emscripten_glGetBooleanv = (name_, p) => emscriptenWebGLGet(name_, p, 4);
 
 var _emscripten_glGetBufferParameteriv = (target, value, data) => {
   if (!data) {
     // GLES2 specification does not specify how to behave if data is a null
     // pointer. Since calling this function does not make sense if data ==
     // null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAP32[((data) >> 2)] = GLctx.getBufferParameter(target, value);
 };
 
-const GL_NO_ERROR = 0;
-
 var _emscripten_glGetError = () => {
   var error = GLctx.getError() || GL.lastError;
-  GL.lastError = GL_NO_ERROR;
+  GL.lastError = 0;
   return error;
 };
 
-var _emscripten_glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, EM_FUNC_SIG_PARAM_F);
+var _emscripten_glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, 2);
 
 var _emscripten_glGetFramebufferAttachmentParameteriv = (target, attachment, pname, params) => {
   var result = GLctx.getFramebufferAttachmentParameter(target, attachment, pname);
@@ -6204,7 +5853,7 @@ var _emscripten_glGetFramebufferAttachmentParameteriv = (target, attachment, pna
   HEAP32[((params) >> 2)] = result;
 };
 
-var _emscripten_glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, EM_FUNC_SIG_PARAM_I);
+var _emscripten_glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, 0);
 
 var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
   var log = GLctx.getProgramInfoLog(GL.programs[program]);
@@ -6213,56 +5862,43 @@ var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
   if (length) HEAP32[((length) >> 2)] = numBytesWrittenExclNull;
 };
 
-const GL_ACTIVE_ATTRIBUTES = 35721;
-
-const GL_ACTIVE_ATTRIBUTE_MAX_LENGTH = 35722;
-
-const GL_ACTIVE_UNIFORMS = 35718;
-
-const GL_ACTIVE_UNIFORM_BLOCKS = 35382;
-
-const GL_ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH = 35381;
-
-const GL_ACTIVE_UNIFORM_MAX_LENGTH = 35719;
-
-const GL_INFO_LOG_LENGTH = 35716;
-
 var _emscripten_glGetProgramiv = (program, pname, p) => {
   if (!p) {
     // GLES2 specification does not specify how to behave if p is a null
     // pointer. Since calling this function does not make sense if p == null,
     // issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   if (program >= GL.counter) {
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   program = GL.programs[program];
-  if (pname == GL_INFO_LOG_LENGTH) {
+  if (pname == 35716) {
+    // GL_INFO_LOG_LENGTH
     var log = GLctx.getProgramInfoLog(program);
     if (log === null) log = "(unknown error)";
     HEAP32[((p) >> 2)] = log.length + 1;
-  } else if (pname == GL_ACTIVE_UNIFORM_MAX_LENGTH) {
+  } else if (pname == 35719) {
     if (!program.maxUniformLength) {
-      var numActiveUniforms = GLctx.getProgramParameter(program, GL_ACTIVE_UNIFORMS);
+      var numActiveUniforms = GLctx.getProgramParameter(program, 35718);
       for (var i = 0; i < numActiveUniforms; ++i) {
         program.maxUniformLength = Math.max(program.maxUniformLength, GLctx.getActiveUniform(program, i).name.length + 1);
       }
     }
     HEAP32[((p) >> 2)] = program.maxUniformLength;
-  } else if (pname == GL_ACTIVE_ATTRIBUTE_MAX_LENGTH) {
+  } else if (pname == 35722) {
     if (!program.maxAttributeLength) {
-      var numActiveAttributes = GLctx.getProgramParameter(program, GL_ACTIVE_ATTRIBUTES);
+      var numActiveAttributes = GLctx.getProgramParameter(program, 35721);
       for (var i = 0; i < numActiveAttributes; ++i) {
         program.maxAttributeLength = Math.max(program.maxAttributeLength, GLctx.getActiveAttrib(program, i).name.length + 1);
       }
     }
     HEAP32[((p) >> 2)] = program.maxAttributeLength;
-  } else if (pname == GL_ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH) {
+  } else if (pname == 35381) {
     if (!program.maxUniformBlockNameLength) {
-      var numActiveUniformBlocks = GLctx.getProgramParameter(program, GL_ACTIVE_UNIFORM_BLOCKS);
+      var numActiveUniformBlocks = GLctx.getProgramParameter(program, 35382);
       for (var i = 0; i < numActiveUniformBlocks; ++i) {
         program.maxUniformBlockNameLength = Math.max(program.maxUniformBlockNameLength, GLctx.getActiveUniformBlockName(program, i).length + 1);
       }
@@ -6277,7 +5913,7 @@ var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   var query = GL.queries[id];
@@ -6286,7 +5922,7 @@ var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
     param = GLctx.disjointTimerQueryExt["getQueryObjectEXT"](query, pname);
   }
   var ret;
-  if (typeof param === "boolean") {
+  if (typeof param == "boolean") {
     ret = param ? 1 : 0;
   } else {
     ret = param;
@@ -6298,13 +5934,13 @@ var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   var query = GL.queries[id];
   var param = GLctx.disjointTimerQueryExt["getQueryObjectEXT"](query, pname);
   var ret;
-  if (typeof param === "boolean") {
+  if (typeof param == "boolean") {
     ret = param ? 1 : 0;
   } else {
     ret = param;
@@ -6312,11 +5948,15 @@ var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
   HEAP32[((params) >> 2)] = ret;
 };
 
+var _emscripten_glGetQueryObjectui64vEXT = _emscripten_glGetQueryObjecti64vEXT;
+
+var _emscripten_glGetQueryObjectuivEXT = _emscripten_glGetQueryObjectivEXT;
+
 var _emscripten_glGetQueryivEXT = (target, pname, params) => {
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAP32[((params) >> 2)] = GLctx.disjointTimerQueryExt["getQueryEXT"](target, pname);
@@ -6326,7 +5966,7 @@ var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if params == null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAP32[((params) >> 2)] = GLctx.getRenderbufferParameter(target, pname);
@@ -6354,17 +5994,16 @@ var _emscripten_glGetShaderSource = (shader, bufSize, length, source) => {
   if (length) HEAP32[((length) >> 2)] = numBytesWrittenExclNull;
 };
 
-const GL_SHADER_SOURCE_LENGTH = 35720;
-
 var _emscripten_glGetShaderiv = (shader, pname, p) => {
   if (!p) {
     // GLES2 specification does not specify how to behave if p is a null
     // pointer. Since calling this function does not make sense if p == null,
     // issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
-  if (pname == GL_INFO_LOG_LENGTH) {
+  if (pname == 35716) {
+    // GL_INFO_LOG_LENGTH
     var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
     if (log === null) log = "(unknown error)";
     // The GLES2 specification says that if the shader has an empty info log,
@@ -6373,7 +6012,8 @@ var _emscripten_glGetShaderiv = (shader, pname, p) => {
     // looking at log.length.)
     var logLength = log ? log.length + 1 : 0;
     HEAP32[((p) >> 2)] = logLength;
-  } else if (pname == GL_SHADER_SOURCE_LENGTH) {
+  } else if (pname == 35720) {
+    // GL_SHADER_SOURCE_LENGTH
     var source = GLctx.getShaderSource(GL.shaders[shader]);
     // source may be a null, or the empty string, both of which are falsey
     // values that we report a 0 length for.
@@ -6383,20 +6023,6 @@ var _emscripten_glGetShaderiv = (shader, pname, p) => {
     HEAP32[((p) >> 2)] = GLctx.getShaderParameter(GL.shaders[shader], pname);
   }
 };
-
-const GL_EXTENSIONS = 7939;
-
-const GL_RENDERER = 7937;
-
-const GL_SHADING_LANGUAGE_VERSION = 35724;
-
-const GL_UNMASKED_RENDERER_WEBGL = 37446;
-
-const GL_UNMASKED_VENDOR_WEBGL = 37445;
-
-const GL_VENDOR = 7936;
-
-const GL_VERSION = 7938;
 
 var webglGetExtensions = () => {
   var exts = getEmscriptenSupportedExtensions(GLctx);
@@ -6408,30 +6034,30 @@ var _emscripten_glGetString = name_ => {
   var ret = GL.stringCache[name_];
   if (!ret) {
     switch (name_) {
-     case GL_EXTENSIONS:
+     case 7939:
       ret = stringToNewUTF8(webglGetExtensions().join(" "));
       break;
 
-     case GL_VENDOR:
-     case GL_RENDERER:
-     case GL_UNMASKED_VENDOR_WEBGL:
-     case GL_UNMASKED_RENDERER_WEBGL:
+     case 7936:
+     case 7937:
+     case 37445:
+     case 37446:
       var s = GLctx.getParameter(name_);
       if (!s) {
-        GL.recordError(GL_INVALID_ENUM);
+        GL.recordError(1280);
       }
       ret = s ? stringToNewUTF8(s) : 0;
       break;
 
-     case GL_VERSION:
-      var webGLVersion = GLctx.getParameter(GL_VERSION);
+     case 7938:
+      var webGLVersion = GLctx.getParameter(7938);
       // return GLES version string corresponding to the version of the WebGL context
       var glVersion = `OpenGL ES 2.0 (${webGLVersion})`;
       ret = stringToNewUTF8(glVersion);
       break;
 
-     case GL_SHADING_LANGUAGE_VERSION:
-      var glslVersion = GLctx.getParameter(GL_SHADING_LANGUAGE_VERSION);
+     case 35724:
+      var glslVersion = GLctx.getParameter(35724);
       // extract the version number 'N.M' from the string 'WebGL GLSL ES N.M ...'
       var ver_re = /^WebGL GLSL ES ([0-9]\.[0-9][0-9]?)(?:$| .*)/;
       var ver_num = glslVersion.match(ver_re);
@@ -6444,7 +6070,7 @@ var _emscripten_glGetString = name_ => {
       break;
 
      default:
-      GL.recordError(GL_INVALID_ENUM);
+      GL.recordError(1280);
     }
     GL.stringCache[name_] = ret;
   }
@@ -6456,7 +6082,7 @@ var _emscripten_glGetTexParameterfv = (target, pname, params) => {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if p == null,
     // issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAPF32[((params) >> 2)] = GLctx.getTexParameter(target, pname);
@@ -6467,7 +6093,7 @@ var _emscripten_glGetTexParameteriv = (target, pname, params) => {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if p == null,
     // issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAP32[((params) >> 2)] = GLctx.getTexParameter(target, pname);
@@ -6488,7 +6114,7 @@ var webglPrepareUniformLocationsBeforeFirstUse = program => {
     program.uniformLocsById = uniformLocsById = {};
     // maps integer locations back to uniform name strings, so that we can lazily fetch uniform array locations
     program.uniformArrayNamesById = {};
-    var numActiveUniforms = GLctx.getProgramParameter(program, GL_ACTIVE_UNIFORMS);
+    var numActiveUniforms = GLctx.getProgramParameter(program, 35718);
     for (i = 0; i < numActiveUniforms; ++i) {
       var u = GLctx.getActiveUniform(program, i);
       var nm = u.name;
@@ -6554,7 +6180,7 @@ var _emscripten_glGetUniformLocation = (program, name) => {
     // N.b. we are currently unable to distinguish between GL program IDs that
     // never existed vs GL program IDs that have been deleted, so report
     // GL_INVALID_VALUE in both cases.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
   }
   return -1;
 };
@@ -6566,23 +6192,13 @@ var webglGetProgramUniformLocation = (program, location) => {
     // WebGLUniformLocation.
     // If an integer, we have not yet bound the location, so do it now. The
     // integer value specifies the array index we should bind to.
-    if (typeof webglLoc === "number") {
+    if (typeof webglLoc == "number") {
       program.uniformLocsById[location] = webglLoc = GLctx.getUniformLocation(program, program.uniformArrayNamesById[location] + (webglLoc > 0 ? `[${webglLoc}]` : ""));
     }
     // Else an already cached WebGLUniformLocation, return it.
-    // In GLES, calling glUniform*() with a location that is neither -1 nor a
-    // valid uniform location of the program generates GL_INVALID_OPERATION.
-    // WebGL API would silently ignore null/undefined locations (those would
-    // be the same scenario as -1 in native GLES), so we must manually raise
-    // the error here. 
-    // However, we cannot enable this when -sGL_EXPLICIT_UNIFORM_LOCATION is used,
-    // since explicit locations of a uniform that the linker deemed inactive must
-    // be silently ignored, and the locations taken up by inactive uniforms are
-    // currently not being tracked.
-    if (!webglLoc && location != -1) GL.recordError(GL_INVALID_OPERATION);
     return webglLoc;
   } else {
-    GL.recordError(GL_INVALID_OPERATION);
+    GL.recordError(1282);
   }
 };
 
@@ -6591,30 +6207,30 @@ var webglGetProgramUniformLocation = (program, location) => {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if params ==
     // null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   program = GL.programs[program];
   webglPrepareUniformLocationsBeforeFirstUse(program);
   var data = GLctx.getUniform(program, webglGetProgramUniformLocation(program, location));
-  if (typeof data === "number" || typeof data === "boolean") {
+  if (typeof data == "number" || typeof data == "boolean") {
     switch (type) {
-     case EM_FUNC_SIG_PARAM_I:
+     case 0:
       HEAP32[((params) >> 2)] = data;
       break;
 
-     case EM_FUNC_SIG_PARAM_F:
+     case 2:
       HEAPF32[((params) >> 2)] = data;
       break;
     }
   } else {
     for (var i = 0; i < data.length; i++) {
       switch (type) {
-       case EM_FUNC_SIG_PARAM_I:
+       case 0:
         HEAP32[(((params) + (i * 4)) >> 2)] = data[i];
         break;
 
-       case EM_FUNC_SIG_PARAM_F:
+       case 2:
         HEAPF32[(((params) + (i * 4)) >> 2)] = data[i];
         break;
       }
@@ -6623,11 +6239,11 @@ var webglGetProgramUniformLocation = (program, location) => {
 };
 
 var _emscripten_glGetUniformfv = (program, location, params) => {
-  emscriptenWebGLGetUniform(program, location, params, EM_FUNC_SIG_PARAM_F);
+  emscriptenWebGLGetUniform(program, location, params, 2);
 };
 
 var _emscripten_glGetUniformiv = (program, location, params) => {
-  emscriptenWebGLGetUniform(program, location, params, EM_FUNC_SIG_PARAM_I);
+  emscriptenWebGLGetUniform(program, location, params, 0);
 };
 
 var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
@@ -6635,53 +6251,49 @@ var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
     // GLES2 specification does not specify how to behave if pointer is a null
     // pointer. Since calling this function does not make sense if pointer ==
     // null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   HEAP32[((pointer) >> 2)] = GLctx.getVertexAttribOffset(index, pname);
 };
-
-const EM_FUNC_SIG_PARAM_F2I = 5;
-
-const GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING = 34975;
 
 /** @suppress{checkTypes} */ var emscriptenWebGLGetVertexAttrib = (index, pname, params, type) => {
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if params ==
     // null, issue a GL error to notify user about it.
-    GL.recordError(GL_INVALID_VALUE);
+    GL.recordError(1281);
     return;
   }
   var data = GLctx.getVertexAttrib(index, pname);
-  if (pname == GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING) {
+  if (pname == 34975) {
     HEAP32[((params) >> 2)] = data && data["name"];
-  } else if (typeof data === "number" || typeof data === "boolean") {
+  } else if (typeof data == "number" || typeof data == "boolean") {
     switch (type) {
-     case EM_FUNC_SIG_PARAM_I:
+     case 0:
       HEAP32[((params) >> 2)] = data;
       break;
 
-     case EM_FUNC_SIG_PARAM_F:
+     case 2:
       HEAPF32[((params) >> 2)] = data;
       break;
 
-     case EM_FUNC_SIG_PARAM_F2I:
+     case 5:
       HEAP32[((params) >> 2)] = Math.fround(data);
       break;
     }
   } else {
     for (var i = 0; i < data.length; i++) {
       switch (type) {
-       case EM_FUNC_SIG_PARAM_I:
+       case 0:
         HEAP32[(((params) + (i * 4)) >> 2)] = data[i];
         break;
 
-       case EM_FUNC_SIG_PARAM_F:
+       case 2:
         HEAPF32[(((params) + (i * 4)) >> 2)] = data[i];
         break;
 
-       case EM_FUNC_SIG_PARAM_F2I:
+       case 5:
         HEAP32[(((params) + (i * 4)) >> 2)] = Math.fround(data[i]);
         break;
       }
@@ -6693,14 +6305,14 @@ var _emscripten_glGetVertexAttribfv = (index, pname, params) => {
   // N.B. This function may only be called if the vertex attribute was
   // specified using the function glVertexAttrib*f(), otherwise the results
   // are undefined. (GLES3 spec 6.1.12)
-  emscriptenWebGLGetVertexAttrib(index, pname, params, EM_FUNC_SIG_PARAM_F);
+  emscriptenWebGLGetVertexAttrib(index, pname, params, 2);
 };
 
 var _emscripten_glGetVertexAttribiv = (index, pname, params) => {
   // N.B. This function may only be called if the vertex attribute was
   // specified using the function glVertexAttrib*f(), otherwise the results
   // are undefined. (GLES3 spec 6.1.12)
-  emscriptenWebGLGetVertexAttrib(index, pname, params, EM_FUNC_SIG_PARAM_F2I);
+  emscriptenWebGLGetVertexAttrib(index, pname, params, 5);
 };
 
 var _emscripten_glHint = (x0, x1) => GLctx.hint(x0, x1);
@@ -6755,6 +6367,8 @@ var _emscripten_glIsVertexArray = array => {
   return GLctx.isVertexArray(vao);
 };
 
+var _emscripten_glIsVertexArrayOES = _emscripten_glIsVertexArray;
+
 var _emscripten_glLineWidth = x0 => GLctx.lineWidth(x0);
 
 var _emscripten_glLinkProgram = program => {
@@ -6766,14 +6380,10 @@ var _emscripten_glLinkProgram = program => {
   program.uniformSizeAndIdsByName = {};
 };
 
-const GL_UNPACK_ALIGNMENT = 3317;
-
-const GL_UNPACK_ROW_LENGTH = 3314;
-
 var _emscripten_glPixelStorei = (pname, param) => {
-  if (pname == GL_UNPACK_ALIGNMENT) {
+  if (pname == 3317) {
     GL.unpackAlignment = param;
-  } else if (pname == GL_UNPACK_ROW_LENGTH) {
+  } else if (pname == 3314) {
     GL.unpackRowLength = param;
   }
   GLctx.pixelStorei(pname, param);
@@ -6793,26 +6403,6 @@ var _emscripten_glQueryCounterEXT = (id, target) => {
   GLctx.disjointTimerQueryExt["queryCounterEXT"](GL.queries[id], target);
 };
 
-const GL_DEPTH_COMPONENT = 6402;
-
-var colorChannelsInGlTextureFormat = format => {
-  // Micro-optimizations for size: map format to size by subtracting smallest
-  // enum value (0x1902) from all values first.  Also omit the most common
-  // size value (1) from the list, which is assumed by formats not on the
-  // list.
-  var colorChannels = {
-    // [GL_DEPTH_COMPONENT - GL_DEPTH_COMPONENT]: 1,
-    // [GL_ALPHA - GL_DEPTH_COMPONENT]: 1,
-    5: 3,
-    6: 4,
-    // [GL_LUMINANCE - GL_DEPTH_COMPONENT]: 1,
-    8: 2,
-    29502: 3,
-    29504: 4
-  };
-  return colorChannels[format - GL_DEPTH_COMPONENT] || 1;
-};
-
 var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
   function roundedToNextMultipleOf(x, y) {
     return (x + y - 1) & -y;
@@ -6822,17 +6412,23 @@ var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
   return height * alignedRowSize;
 };
 
-const GL_BYTE = 5120;
-
-const GL_FLOAT = 5126;
-
-const GL_INT = 5124;
-
-const GL_UNSIGNED_BYTE = 5121;
-
-const GL_UNSIGNED_INT = 5125;
-
-const GL_UNSIGNED_INT_24_8 = 34042;
+var colorChannelsInGlTextureFormat = format => {
+  // Micro-optimizations for size: map format to size by subtracting smallest
+  // enum value (0x1902) from all values first.  Also omit the most common
+  // size value (1) from the list, which is assumed by formats not on the
+  // list.
+  var colorChannels = {
+    // 0x1902 /* GL_DEPTH_COMPONENT */ - 0x1902: 1,
+    // 0x1906 /* GL_ALPHA */ - 0x1902: 1,
+    5: 3,
+    6: 4,
+    // 0x1909 /* GL_LUMINANCE */ - 0x1902: 1,
+    8: 2,
+    29502: 3,
+    29504: 4
+  };
+  return colorChannels[format - 6402] || 1;
+};
 
 /** @type {!Uint16Array} */ var HEAPU16;
 
@@ -6841,11 +6437,11 @@ var heapObjectForWebGLType = type => {
   // smaller values for the heap, for shorter generated code size.
   // Also the type HEAPU16 is not tested for explicitly, but any unrecognized type will return out HEAPU16.
   // (since most types are HEAPU16)
-  type -= GL_BYTE;
-  if (type == GL_UNSIGNED_BYTE - GL_BYTE) return HEAPU8;
-  if (type == GL_INT - GL_BYTE) return HEAP32;
-  if (type == GL_FLOAT - GL_BYTE) return HEAPF32;
-  if (type == GL_UNSIGNED_INT - GL_BYTE || type == GL_UNSIGNED_INT_24_8 - GL_BYTE) return HEAPU32;
+  type -= 5120;
+  if (type == 1) return HEAPU8;
+  if (type == 4) return HEAP32;
+  if (type == 6) return HEAPF32;
+  if (type == 5 || type == 28922) return HEAPU32;
   return HEAPU16;
 };
 
@@ -6859,11 +6455,9 @@ var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
 };
 
 var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
-  var stride = width;
-  // GL_PACK_ROW_LENGTH does not exist yet in WebGL 1.
-  var pixelData = emscriptenWebGLGetTexPixelData(type, format, stride, height, pixels);
+  var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels);
   if (!pixelData) {
-    GL.recordError(GL_INVALID_ENUM);
+    GL.recordError(1280);
     return;
   }
   GLctx.readPixels(x, y, width, height, format, type, pixelData);
@@ -6880,7 +6474,7 @@ var _emscripten_glSampleCoverage = (value, invert) => {
 var _emscripten_glScissor = (x0, x1, x2, x3) => GLctx.scissor(x0, x1, x2, x3);
 
 var _emscripten_glShaderBinary = (count, shaders, binaryformat, binary, length) => {
-  GL.recordError(GL_INVALID_ENUM);
+  GL.recordError(1280);
 };
 
 var _emscripten_glShaderSource = (shader, count, string, length) => {
@@ -6930,12 +6524,10 @@ var _emscripten_glUniform1f = (location, v0) => {
   GLctx.uniform1f(webglGetUniformLocation(location), v0);
 };
 
-const GL_POOL_TEMP_BUFFERS_SIZE = 288;
-
 var miniTempWebGLFloatBuffers = [];
 
 var _emscripten_glUniform1fv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE) {
+  if (count <= 288) {
     // avoid allocation when uploading few enough uniforms
     var view = miniTempWebGLFloatBuffers[count];
     for (var i = 0; i < count; ++i) {
@@ -6954,7 +6546,7 @@ var _emscripten_glUniform1i = (location, v0) => {
 var miniTempWebGLIntBuffers = [];
 
 var _emscripten_glUniform1iv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE) {
+  if (count <= 288) {
     // avoid allocation when uploading few enough uniforms
     var view = miniTempWebGLIntBuffers[count];
     for (var i = 0; i < count; ++i) {
@@ -6971,7 +6563,7 @@ var _emscripten_glUniform2f = (location, v0, v1) => {
 };
 
 var _emscripten_glUniform2fv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 2) {
+  if (count <= 144) {
     // avoid allocation when uploading few enough uniforms
     count *= 2;
     var view = miniTempWebGLFloatBuffers[count];
@@ -6990,7 +6582,7 @@ var _emscripten_glUniform2i = (location, v0, v1) => {
 };
 
 var _emscripten_glUniform2iv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 2) {
+  if (count <= 144) {
     // avoid allocation when uploading few enough uniforms
     count *= 2;
     var view = miniTempWebGLIntBuffers[count];
@@ -7009,7 +6601,7 @@ var _emscripten_glUniform3f = (location, v0, v1, v2) => {
 };
 
 var _emscripten_glUniform3fv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 3) {
+  if (count <= 96) {
     // avoid allocation when uploading few enough uniforms
     count *= 3;
     var view = miniTempWebGLFloatBuffers[count];
@@ -7029,7 +6621,7 @@ var _emscripten_glUniform3i = (location, v0, v1, v2) => {
 };
 
 var _emscripten_glUniform3iv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 3) {
+  if (count <= 96) {
     // avoid allocation when uploading few enough uniforms
     count *= 3;
     var view = miniTempWebGLIntBuffers[count];
@@ -7049,7 +6641,7 @@ var _emscripten_glUniform4f = (location, v0, v1, v2, v3) => {
 };
 
 var _emscripten_glUniform4fv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 4) {
+  if (count <= 72) {
     // avoid allocation when uploading few enough uniforms
     var view = miniTempWebGLFloatBuffers[4 * count];
     // hoist the heap out of the loop for size and for pthreads+growth.
@@ -7074,7 +6666,7 @@ var _emscripten_glUniform4i = (location, v0, v1, v2, v3) => {
 };
 
 var _emscripten_glUniform4iv = (location, count, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 4) {
+  if (count <= 72) {
     // avoid allocation when uploading few enough uniforms
     count *= 4;
     var view = miniTempWebGLIntBuffers[count];
@@ -7091,7 +6683,7 @@ var _emscripten_glUniform4iv = (location, count, value) => {
 };
 
 var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 4) {
+  if (count <= 72) {
     // avoid allocation when uploading few enough uniforms
     count *= 4;
     var view = miniTempWebGLFloatBuffers[count];
@@ -7108,7 +6700,7 @@ var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
 };
 
 var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 9) {
+  if (count <= 32) {
     // avoid allocation when uploading few enough uniforms
     count *= 9;
     var view = miniTempWebGLFloatBuffers[count];
@@ -7130,7 +6722,7 @@ var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
 };
 
 var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
-  if (count <= GL_POOL_TEMP_BUFFERS_SIZE / 16) {
+  if (count <= 18) {
     // avoid allocation when uploading few enough uniforms
     var view = miniTempWebGLFloatBuffers[16 * count];
     // hoist the heap out of the loop for size and for pthreads+growth.
@@ -7202,6 +6794,8 @@ var _emscripten_glVertexAttribDivisor = (index, divisor) => {
   GLctx.vertexAttribDivisor(index, divisor);
 };
 
+var _emscripten_glVertexAttribDivisorANGLE = _emscripten_glVertexAttribDivisor;
+
 var _emscripten_glVertexAttribPointer = (index, size, type, normalized, stride, ptr) => {
   GLctx.vertexAttribPointer(index, size, type, !!normalized, stride, ptr);
 };
@@ -7210,25 +6804,21 @@ var _emscripten_glViewport = (x0, x1, x2, x3) => GLctx.viewport(x0, x1, x2, x3);
 
 var _emscripten_has_asyncify = () => 0;
 
-const EMSCRIPTEN_RESULT_DEFERRED = 1;
-
-const EMSCRIPTEN_RESULT_FAILED_NOT_DEFERRED = -2;
-
 var doRequestFullscreen = (target, strategy) => {
-  if (!JSEvents.fullscreenEnabled()) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+  if (!JSEvents.fullscreenEnabled()) return -1;
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!target) return -4;
   if (!target.requestFullscreen && !target.webkitRequestFullscreen) {
-    return EMSCRIPTEN_RESULT_INVALID_TARGET;
+    return -3;
   }
   // Queue this function call if we're not currently in an event handler and
   // the user saw it appropriate to do so.
   if (!JSEvents.canPerformEventHandlerRequests()) {
     if (strategy.deferUntilInEventHandler) {
       JSEvents.deferCall(JSEvents_requestFullscreen, 1, [ target, strategy ]);
-      return EMSCRIPTEN_RESULT_DEFERRED;
+      return 1;
     }
-    return EMSCRIPTEN_RESULT_FAILED_NOT_DEFERRED;
+    return -2;
   }
   return JSEvents_requestFullscreen(target, strategy);
 };
@@ -7247,18 +6837,18 @@ var _emscripten_request_fullscreen_strategy = (target, deferUntilInEventHandler,
 
 var _emscripten_request_pointerlock = (target, deferUntilInEventHandler) => {
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!target) return -4;
   if (!target.requestPointerLock) {
-    return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return -1;
   }
   // Queue this function call if we're not currently in an event handler and
   // the user saw it appropriate to do so.
   if (!JSEvents.canPerformEventHandlerRequests()) {
     if (deferUntilInEventHandler) {
       JSEvents.deferCall(requestPointerLock, 2, [ target ]);
-      return EMSCRIPTEN_RESULT_DEFERRED;
+      return 1;
     }
-    return EMSCRIPTEN_RESULT_FAILED_NOT_DEFERRED;
+    return -2;
   }
   return requestPointerLock(target);
 };
@@ -7276,18 +6866,12 @@ var _emscripten_resize_heap = requestedSize => {
 
 /** @suppress {checkTypes} */ var _emscripten_sample_gamepad_data = () => {
   try {
-    if (navigator.getGamepads) {
-      return (JSEvents.lastGamepadState = navigator.getGamepads()) ? EMSCRIPTEN_RESULT_SUCCESS : EMSCRIPTEN_RESULT_NOT_SUPPORTED;
-    }
+    if (navigator.getGamepads) return (JSEvents.lastGamepadState = navigator.getGamepads()) ? 0 : -1;
   } catch (e) {
     navigator.getGamepads = null;
   }
-  return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+  return -1;
 };
-
-const EMSCRIPTEN_EVENT_BEFOREUNLOAD = 28;
-
-const EM_CALLBACK_THREAD_CONTEXT_MAIN_RUNTIME_THREAD = 1;
 
 var registerBeforeUnloadEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString) => {
   var beforeUnloadEventHandlerFunc = e => {
@@ -7315,27 +6899,22 @@ var registerBeforeUnloadEventCallback = (target, userData, useCapture, callbackf
 };
 
 var _emscripten_set_beforeunload_callback_on_thread = (userData, callbackfunc, targetThread) => {
-  if (typeof onbeforeunload === "undefined") return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
-  // beforeunload callback can only be registered on the main browser thread, because the page will
-  // go away immediately after returning from the handler, and there is no time to start proxying
-  // it anywhere.
-  if (targetThread !== EM_CALLBACK_THREAD_CONTEXT_MAIN_RUNTIME_THREAD) return EMSCRIPTEN_RESULT_INVALID_PARAM;
-  return registerBeforeUnloadEventCallback(EMSCRIPTEN_EVENT_TARGET_WINDOW, userData, true, callbackfunc, EMSCRIPTEN_EVENT_BEFOREUNLOAD, "beforeunload");
+  if (typeof onbeforeunload == "undefined") return -1;
+  // beforeunload callback can only be registered on the main browser thread, because the page will go away immediately after returning from the handler,
+  // and there is no time to start proxying it anywhere.
+  if (targetThread !== 1) return -5;
+  return registerBeforeUnloadEventCallback(2, userData, true, callbackfunc, 28, "beforeunload");
 };
 
-const EMSCRIPTEN_EVENT_BLUR = 12;
-
-const EM_HTML5_LONG_STRING_LEN_BYTES = 128;
-
 var registerFocusEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 256;
+  var eventSize = 256;
   JSEvents.focusEvent ||= _malloc(eventSize);
   var focusEventHandlerFunc = e => {
     var nodeName = JSEvents.getNodeNameForTarget(e.target);
     var id = e.target.id ?? "";
     var focusEvent = JSEvents.focusEvent;
-    stringToUTF8(nodeName, focusEvent + 0, EM_HTML5_LONG_STRING_LEN_BYTES);
-    stringToUTF8(id, focusEvent + 128, EM_HTML5_LONG_STRING_LEN_BYTES);
+    stringToUTF8(nodeName, focusEvent + 0, 128);
+    stringToUTF8(id, focusEvent + 128, 128);
     if (getWasmTableEntry(callbackfunc)(eventTypeId, focusEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
@@ -7350,21 +6929,17 @@ var registerFocusEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_blur_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_BLUR, "blur", targetThread);
+var _emscripten_set_blur_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, 12, "blur", targetThread);
 
 var _emscripten_set_element_css_size = (target, width, height) => {
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!target) return -4;
   target.style.width = width + "px";
   target.style.height = height + "px";
-  return EMSCRIPTEN_RESULT_SUCCESS;
+  return 0;
 };
 
-const EMSCRIPTEN_EVENT_FOCUS = 13;
-
-var _emscripten_set_focus_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_FOCUS, "focus", targetThread);
-
-const EMSCRIPTEN_EVENT_FULLSCREENCHANGE = 19;
+var _emscripten_set_focus_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, 13, "focus", targetThread);
 
 var fillFullscreenChangeEventData = eventStruct => {
   var fullscreenElement = getFullscreenElement();
@@ -7377,8 +6952,8 @@ var fillFullscreenChangeEventData = eventStruct => {
   var reportedElement = isFullscreen ? fullscreenElement : JSEvents.previousFullscreenElement;
   var nodeName = JSEvents.getNodeNameForTarget(reportedElement);
   var id = reportedElement?.id ?? "";
-  stringToUTF8(nodeName, eventStruct + 2, EM_HTML5_LONG_STRING_LEN_BYTES);
-  stringToUTF8(id, eventStruct + 130, EM_HTML5_LONG_STRING_LEN_BYTES);
+  stringToUTF8(nodeName, eventStruct + 2, 128);
+  stringToUTF8(id, eventStruct + 130, 128);
   HEAP32[(((eventStruct) + (260)) >> 2)] = reportedElement?.clientWidth ?? 0;
   HEAP32[(((eventStruct) + (264)) >> 2)] = reportedElement?.clientHeight ?? 0;
   HEAP32[(((eventStruct) + (268)) >> 2)] = screen.width;
@@ -7389,7 +6964,7 @@ var fillFullscreenChangeEventData = eventStruct => {
 };
 
 var registerFullscreenChangeEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 276;
+  var eventSize = 276;
   JSEvents.fullscreenChangeEvent ||= _malloc(eventSize);
   var fullscreenChangeEventHandlerFunc = e => {
     var fullscreenChangeEvent = JSEvents.fullscreenChangeEvent;
@@ -7409,18 +6984,16 @@ var registerFullscreenChangeEventCallback = (target, userData, useCapture, callb
 };
 
 var _emscripten_set_fullscreenchange_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
-  if (!JSEvents.fullscreenEnabled()) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+  if (!JSEvents.fullscreenEnabled()) return -1;
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!target) return -4;
   // TODO: When this block is removed, also change test/test_html5_remove_event_listener.c test expectation on emscripten_set_fullscreenchange_callback().
-  registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_FULLSCREENCHANGE, "webkitfullscreenchange", targetThread);
-  return registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_FULLSCREENCHANGE, "fullscreenchange", targetThread);
+  registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "webkitfullscreenchange", targetThread);
+  return registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "fullscreenchange", targetThread);
 };
 
-const EMSCRIPTEN_EVENT_GAMEPADCONNECTED = 26;
-
 var registerGamepadEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 1240;
+  var eventSize = 1240;
   JSEvents.gamepadEvent ||= _malloc(eventSize);
   var gamepadEventHandlerFunc = e => {
     var gamepadEvent = JSEvents.gamepadEvent;
@@ -7441,23 +7014,17 @@ var registerGamepadEventCallback = (target, userData, useCapture, callbackfunc, 
 };
 
 var _emscripten_set_gamepadconnected_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
-  if (_emscripten_sample_gamepad_data()) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
-  return registerGamepadEventCallback(EMSCRIPTEN_EVENT_TARGET_WINDOW, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_GAMEPADCONNECTED, "gamepadconnected", targetThread);
+  if (_emscripten_sample_gamepad_data()) return -1;
+  return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 26, "gamepadconnected", targetThread);
 };
-
-const EMSCRIPTEN_EVENT_GAMEPADDISCONNECTED = 27;
 
 var _emscripten_set_gamepaddisconnected_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
-  if (_emscripten_sample_gamepad_data()) return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
-  return registerGamepadEventCallback(EMSCRIPTEN_EVENT_TARGET_WINDOW, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_GAMEPADDISCONNECTED, "gamepaddisconnected", targetThread);
+  if (_emscripten_sample_gamepad_data()) return -1;
+  return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 27, "gamepaddisconnected", targetThread);
 };
 
-const EMSCRIPTEN_EVENT_KEYDOWN = 2;
-
-const EM_HTML5_SHORT_STRING_LEN_BYTES = 32;
-
 var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 160;
+  var eventSize = 160;
   JSEvents.keyEvent ||= _malloc(eventSize);
   var keyEventHandlerFunc = e => {
     var keyEventData = JSEvents.keyEvent;
@@ -7472,10 +7039,10 @@ var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, even
     HEAP32[idx + 5] = e.charCode;
     HEAP32[idx + 6] = e.keyCode;
     HEAP32[idx + 7] = e.which;
-    stringToUTF8(e.key ?? "", keyEventData + 32, EM_HTML5_SHORT_STRING_LEN_BYTES);
-    stringToUTF8(e.code ?? "", keyEventData + 64, EM_HTML5_SHORT_STRING_LEN_BYTES);
-    stringToUTF8(e.char ?? "", keyEventData + 96, EM_HTML5_SHORT_STRING_LEN_BYTES);
-    stringToUTF8(e.locale ?? "", keyEventData + 128, EM_HTML5_SHORT_STRING_LEN_BYTES);
+    stringToUTF8(e.key ?? "", keyEventData + 32, 32);
+    stringToUTF8(e.code ?? "", keyEventData + 64, 32);
+    stringToUTF8(e.char ?? "", keyEventData + 96, 32);
+    stringToUTF8(e.locale ?? "", keyEventData + 128, 32);
     if (getWasmTableEntry(callbackfunc)(eventTypeId, keyEventData, userData)) e.preventDefault();
   };
   var eventHandler = {
@@ -7490,22 +7057,16 @@ var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, even
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_keydown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_KEYDOWN, "keydown", targetThread);
+var _emscripten_set_keydown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 2, "keydown", targetThread);
 
-const EMSCRIPTEN_EVENT_KEYPRESS = 1;
+var _emscripten_set_keypress_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 1, "keypress", targetThread);
 
-var _emscripten_set_keypress_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_KEYPRESS, "keypress", targetThread);
-
-const EMSCRIPTEN_EVENT_KEYUP = 3;
-
-var _emscripten_set_keyup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_KEYUP, "keyup", targetThread);
+var _emscripten_set_keyup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, "keyup", targetThread);
 
 var _emscripten_set_main_loop = (func, fps, simulateInfiniteLoop) => {
   var iterFunc = getWasmTableEntry(func);
   setMainLoop(iterFunc, fps, simulateInfiniteLoop);
 };
-
-const EMSCRIPTEN_EVENT_MOUSEDOWN = 5;
 
 var fillMouseEventData = (eventStruct, e, target) => {
   HEAPF64[((eventStruct) >> 3)] = e.timeStamp;
@@ -7522,15 +7083,14 @@ var fillMouseEventData = (eventStruct, e, target) => {
   HEAP16[idx * 2 + 15] = e.buttons;
   HEAP32[idx + 8] = e.movementX;
   HEAP32[idx + 9] = e.movementY;
-  // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the
-  // same behaviour when writing to HEAP32 anyway)
+  // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the same behaviour when writing to HEAP32 anyway)
   var rect = getBoundingClientRect(target);
   HEAP32[idx + 10] = e.clientX - (rect.left | 0);
   HEAP32[idx + 11] = e.clientY - (rect.top | 0);
 };
 
 var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 64;
+  var eventSize = 64;
   JSEvents.mouseEvent ||= _malloc(eventSize);
   target = findEventTarget(target);
   var mouseEventHandlerFunc = e => {
@@ -7540,8 +7100,8 @@ var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, ev
   };
   var eventHandler = {
     target,
-    // Mouse move events do not allow fullscreen/pointer lock requests to be handled in them!
     allowsDeferredCalls: eventTypeString != "mousemove" && eventTypeString != "mouseenter" && eventTypeString != "mouseleave",
+    // Mouse move events do not allow fullscreen/pointer lock requests to be handled in them!
     eventTypeString,
     eventTypeId,
     userData,
@@ -7552,25 +7112,15 @@ var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_mousedown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_MOUSEDOWN, "mousedown", targetThread);
+var _emscripten_set_mousedown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 5, "mousedown", targetThread);
 
-const EMSCRIPTEN_EVENT_MOUSEENTER = 33;
+var _emscripten_set_mouseenter_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 33, "mouseenter", targetThread);
 
-var _emscripten_set_mouseenter_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_MOUSEENTER, "mouseenter", targetThread);
+var _emscripten_set_mouseleave_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 34, "mouseleave", targetThread);
 
-const EMSCRIPTEN_EVENT_MOUSELEAVE = 34;
+var _emscripten_set_mousemove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 8, "mousemove", targetThread);
 
-var _emscripten_set_mouseleave_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_MOUSELEAVE, "mouseleave", targetThread);
-
-const EMSCRIPTEN_EVENT_MOUSEMOVE = 8;
-
-var _emscripten_set_mousemove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_MOUSEMOVE, "mousemove", targetThread);
-
-const EMSCRIPTEN_EVENT_MOUSEUP = 6;
-
-var _emscripten_set_mouseup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_MOUSEUP, "mouseup", targetThread);
-
-const EMSCRIPTEN_EVENT_POINTERLOCKCHANGE = 20;
+var _emscripten_set_mouseup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 6, "mouseup", targetThread);
 
 var fillPointerlockChangeEventData = eventStruct => {
   var pointerLockElement = document.pointerLockElement;
@@ -7579,12 +7129,12 @@ var fillPointerlockChangeEventData = eventStruct => {
   /** @suppress{checkTypes} */ HEAP8[eventStruct] = isPointerlocked;
   var nodeName = JSEvents.getNodeNameForTarget(pointerLockElement);
   var id = pointerLockElement?.id ?? "";
-  stringToUTF8(nodeName, eventStruct + 1, EM_HTML5_LONG_STRING_LEN_BYTES);
-  stringToUTF8(id, eventStruct + 129, EM_HTML5_LONG_STRING_LEN_BYTES);
+  stringToUTF8(nodeName, eventStruct + 1, 128);
+  stringToUTF8(id, eventStruct + 129, 128);
 };
 
 var registerPointerlockChangeEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 257;
+  var eventSize = 257;
   JSEvents.pointerlockChangeEvent ||= _malloc(eventSize);
   var pointerlockChangeEventHandlerFunc = e => {
     var pointerlockChangeEvent = JSEvents.pointerlockChangeEvent;
@@ -7605,17 +7155,15 @@ var registerPointerlockChangeEventCallback = (target, userData, useCapture, call
 
 var _emscripten_set_pointerlockchange_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
   if (!document.body?.requestPointerLock) {
-    return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return -1;
   }
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
-  return registerPointerlockChangeEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_POINTERLOCKCHANGE, "pointerlockchange", targetThread);
+  if (!target) return -4;
+  return registerPointerlockChangeEventCallback(target, userData, useCapture, callbackfunc, 20, "pointerlockchange", targetThread);
 };
 
-const EMSCRIPTEN_EVENT_RESIZE = 10;
-
 var registerUiEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 36;
+  var eventSize = 36;
   JSEvents.uiEvent ||= _malloc(eventSize);
   target = findEventTarget(target);
   var uiEventHandlerFunc = e => {
@@ -7626,8 +7174,8 @@ var registerUiEventCallback = (target, userData, useCapture, callbackfunc, event
       // causing a new scroll, etc..
       return;
     }
-    // Take document.body to a variable, Closure compiler does not outline access to it on its own.
     var b = document.body;
+    // Take document.body to a variable, Closure compiler does not outline access to it on its own.
     if (!b) {
       // During a page unload 'body' can be null, with "Cannot read property 'clientWidth' of null" being thrown
       return;
@@ -7658,12 +7206,10 @@ var registerUiEventCallback = (target, userData, useCapture, callbackfunc, event
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_resize_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerUiEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_RESIZE, "resize", targetThread);
-
-const EMSCRIPTEN_EVENT_TOUCHCANCEL = 25;
+var _emscripten_set_resize_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerUiEventCallback(target, userData, useCapture, callbackfunc, 10, "resize", targetThread);
 
 var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 1552;
+  var eventSize = 1552;
   JSEvents.touchEvent ||= _malloc(eventSize);
   target = findEventTarget(target);
   var touchEventHandlerFunc = e => {
@@ -7730,21 +7276,13 @@ var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_touchcancel_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_TOUCHCANCEL, "touchcancel", targetThread);
+var _emscripten_set_touchcancel_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 25, "touchcancel", targetThread);
 
-const EMSCRIPTEN_EVENT_TOUCHEND = 23;
+var _emscripten_set_touchend_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 23, "touchend", targetThread);
 
-var _emscripten_set_touchend_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_TOUCHEND, "touchend", targetThread);
+var _emscripten_set_touchmove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 24, "touchmove", targetThread);
 
-const EMSCRIPTEN_EVENT_TOUCHMOVE = 24;
-
-var _emscripten_set_touchmove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_TOUCHMOVE, "touchmove", targetThread);
-
-const EMSCRIPTEN_EVENT_TOUCHSTART = 22;
-
-var _emscripten_set_touchstart_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_TOUCHSTART, "touchstart", targetThread);
-
-const EMSCRIPTEN_EVENT_VISIBILITYCHANGE = 21;
+var _emscripten_set_touchstart_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 22, "touchstart", targetThread);
 
 var fillVisibilityChangeEventData = eventStruct => {
   var visibilityStates = [ "hidden", "visible", "prerender", "unloaded" ];
@@ -7755,7 +7293,7 @@ var fillVisibilityChangeEventData = eventStruct => {
 };
 
 var registerVisibilityChangeEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 8;
+  var eventSize = 8;
   JSEvents.visibilityChangeEvent ||= _malloc(eventSize);
   var visibilityChangeEventHandlerFunc = e => {
     var visibilityChangeEvent = JSEvents.visibilityChangeEvent;
@@ -7775,16 +7313,14 @@ var registerVisibilityChangeEventCallback = (target, userData, useCapture, callb
 };
 
 var _emscripten_set_visibilitychange_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
-  if (!specialHTMLTargets[EMSCRIPTEN_EVENT_TARGET_DOCUMENT]) {
-    return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
+  if (!specialHTMLTargets[1]) {
+    return -4;
   }
-  return registerVisibilityChangeEventCallback(specialHTMLTargets[EMSCRIPTEN_EVENT_TARGET_DOCUMENT], userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_VISIBILITYCHANGE, "visibilitychange", targetThread);
+  return registerVisibilityChangeEventCallback(specialHTMLTargets[1], userData, useCapture, callbackfunc, 21, "visibilitychange", targetThread);
 };
 
-const EMSCRIPTEN_EVENT_WHEEL = 9;
-
 var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
-  const eventSize = 96;
+  var eventSize = 96;
   JSEvents.wheelEvent ||= _malloc(eventSize);
   // The DOM Level 3 events spec event 'wheel'
   var wheelHandlerFunc = e => {
@@ -7811,11 +7347,11 @@ var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, ev
 
 var _emscripten_set_wheel_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
   target = findEventTarget(target);
-  if (!target) return EMSCRIPTEN_RESULT_UNKNOWN_TARGET;
-  if (typeof target.onwheel !== "undefined") {
-    return registerWheelEventCallback(target, userData, useCapture, callbackfunc, EMSCRIPTEN_EVENT_WHEEL, "wheel", targetThread);
+  if (!target) return -4;
+  if (typeof target.onwheel != "undefined") {
+    return registerWheelEventCallback(target, userData, useCapture, callbackfunc, 9, "wheel", targetThread);
   } else {
-    return EMSCRIPTEN_RESULT_NOT_SUPPORTED;
+    return -1;
   }
 };
 
@@ -7887,12 +7423,10 @@ function _fd_close(fd) {
     FS.close(stream);
     return 0;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return e.errno;
   }
 }
-
-const EWOULDBLOCK = 6;
 
 /** @param {number=} offset */ var doReadv = (stream, iov, iovcnt, offset) => {
   var ret = 0;
@@ -7906,7 +7440,7 @@ const EWOULDBLOCK = 6;
       // On a non-blocking stream a subsequent read may would-block after we
       // already gathered data. POSIX readv is a single gather-read: return
       // what we have rather than failing the whole call.
-      if (ret > 0 && e instanceof FS.ErrnoError && (e.errno == EAGAIN || e.errno == EWOULDBLOCK)) {
+      if (ret > 0 && e instanceof FS.ErrnoError && (e.errno == 6 || e.errno == 6)) {
         break;
       }
       throw e;
@@ -7915,7 +7449,7 @@ const EWOULDBLOCK = 6;
     ret += curr;
     if (curr < len) break;
     // nothing more to read
-    if (typeof offset !== "undefined") {
+    if (typeof offset != "undefined") {
       offset += curr;
     }
   }
@@ -7929,7 +7463,7 @@ function _fd_read(fd, iov, iovcnt, pnum) {
     HEAPU32[((pnum) >> 2)] = num;
     return 0;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return e.errno;
   }
 }
@@ -7937,15 +7471,15 @@ function _fd_read(fd, iov, iovcnt, pnum) {
 function _fd_seek(fd, offset, whence, newOffset) {
   offset = bigintToI53Checked(offset);
   try {
-    if (isNaN(offset)) return EFBIG;
+    if (isNaN(offset)) return 22;
     var stream = SYSCALLS.getStreamFromFD(fd);
     FS.llseek(stream, offset, whence);
     HEAP64[((newOffset) >> 3)] = BigInt(stream.position);
-    if (stream.getdents && !offset && whence === SEEK_SET) stream.getdents = null;
+    if (stream.getdents && !offset && whence === 0) stream.getdents = null;
     // reset readdir state
     return 0;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return e.errno;
   }
 }
@@ -7981,7 +7515,7 @@ function _fd_write(fd, iov, iovcnt, pnum) {
     HEAPU32[((pnum) >> 2)] = num;
     return 0;
   } catch (e) {
-    if (typeof FS === "undefined" || !(e.name === "ErrnoError")) throw e;
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
     return e.errno;
   }
 }
@@ -8059,34 +7593,6 @@ var FS_createLazyFile = (...args) => FS.createLazyFile(...args);
 
 var FS_createDevice = (...args) => FS.createDevice(...args);
 
-var syscallGetVarargP = syscallGetVarargI;
-
-var _exit = exitJS;
-
-var _eglWaitGL = _eglWaitClient;
-
-var findCanvasEventTarget = findEventTarget;
-
-var _emscripten_glBindVertexArrayOES = _emscripten_glBindVertexArray;
-
-var _emscripten_glDeleteVertexArraysOES = _emscripten_glDeleteVertexArrays;
-
-var _emscripten_glDrawArraysInstancedANGLE = _emscripten_glDrawArraysInstanced;
-
-var _emscripten_glDrawBuffersWEBGL = _emscripten_glDrawBuffers;
-
-var _emscripten_glDrawElementsInstancedANGLE = _emscripten_glDrawElementsInstanced;
-
-var _emscripten_glGenVertexArraysOES = _emscripten_glGenVertexArrays;
-
-var _emscripten_glGetQueryObjectui64vEXT = _emscripten_glGetQueryObjecti64vEXT;
-
-var _emscripten_glGetQueryObjectuivEXT = _emscripten_glGetQueryObjectivEXT;
-
-var _emscripten_glIsVertexArrayOES = _emscripten_glIsVertexArray;
-
-var _emscripten_glVertexAttribDivisorANGLE = _emscripten_glVertexAttribDivisor;
-
 FS.createPreloadedFile = FS_createPreloadedFile;
 
 FS.preloadFile = FS_preloadFile;
@@ -8107,17 +7613,17 @@ MainLoop.init();
 
 for (let i = 0; i < 32; ++i) tempFixedLengthArray.push(new Array(i));
 
-var miniTempWebGLFloatBuffersStorage = new Float32Array(GL_POOL_TEMP_BUFFERS_SIZE);
+var miniTempWebGLFloatBuffersStorage = new Float32Array(288);
 
 // Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
-for (let i = 0; i <= GL_POOL_TEMP_BUFFERS_SIZE; ++i) {
+for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
   miniTempWebGLFloatBuffers[i] = miniTempWebGLFloatBuffersStorage.subarray(0, i);
 }
 
-var miniTempWebGLIntBuffersStorage = new Int32Array(GL_POOL_TEMP_BUFFERS_SIZE);
+var miniTempWebGLIntBuffersStorage = new Int32Array(288);
 
 // Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
-for (let i = 0; i <= GL_POOL_TEMP_BUFFERS_SIZE; ++i) {
+for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
   miniTempWebGLIntBuffers[i] = miniTempWebGLIntBuffersStorage.subarray(0, i);
 }
 
@@ -8135,7 +7641,7 @@ for (let i = 0; i <= GL_POOL_TEMP_BUFFERS_SIZE; ++i) {
   if (Module["thisProgram"]) thisProgram = Module["thisProgram"];
   var preInit = Module["preInit"];
   if (preInit) {
-    if (typeof preInit === "function") Module["preInit"] = preInit = [ preInit ];
+    if (typeof preInit == "function") Module["preInit"] = preInit = [ preInit ];
     // Written as a loop so that preInit functions that themselves add more
     // preInit functions.  Is this actually needed?
     while (preInit.length > 0) {
@@ -8166,7 +7672,7 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 // End JS library exports
 // end include: postlibrary.js
 var ASM_CONSTS = {
-  68772: $0 => {
+  68868: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -8174,7 +7680,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  68987: () => {
+  69083: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -8182,7 +7688,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  69134: () => {
+  69230: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -8190,7 +7696,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  69368: $0 => {
+  69464: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -8214,11 +7720,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  69920: () => {
+  70016: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  69988: ($0, $1, $2, $3) => {
+  70084: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -8260,7 +7766,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  71681: ($0, $1, $2, $3) => {
+  71777: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -8292,7 +7798,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  72856: ($0, $1) => {
+  72952: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -8311,7 +7817,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  73461: ($0, $1) => {
+  73557: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -8325,7 +7831,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  73950: $0 => {
+  74046: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -8359,7 +7865,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  74956: ($0, $1, $2) => {
+  75052: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -8430,7 +7936,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  76422: ($0, $1, $2, $3, $4) => {
+  76518: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -8467,18 +7973,18 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  77410: $0 => {
+  77506: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  77493: () => {
+  77589: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  77562: () => window.innerWidth,
-  77592: () => window.innerHeight
+  77658: () => window.innerWidth,
+  77688: () => window.innerHeight
 };
 
 // Imports from the Wasm binary.
