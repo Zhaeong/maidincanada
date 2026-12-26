@@ -12,6 +12,5 @@ const struct g_level_op level_table[GAME_LEVEL_COUNT] = {
     /* LEVEL 0 Title */
     { level_0_init,
       level_0_event,
-      level_0_update,
       level_0_draw }
 };

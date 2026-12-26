@@ -75,14 +75,8 @@ static void run_game(void) {
 #endif
             SDL_Quit();
             return;
-        } 
-        if (event.type == SDL_MOUSEBUTTONDOWN) {
-            if (event.button.button == SDL_BUTTON_LEFT) {
-                int x = event.button.x;
-                int y = event.button.y;
-                SDL_Log("clicked: %d, %d", x, y);
-            }
         }
+        level_table[g_current_level].on_event(&event);
     }
 
     /*

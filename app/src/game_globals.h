@@ -28,11 +28,10 @@ extern Uint64 last_frame_start;
 extern Uint64 time_since_draw;
 extern Uint8 g_fade_alpha;
 
-
-
 /* Each level has shared functions that the main game loop will use */
 
 extern int g_current_level;
+
 enum {
     GAME_LEVEL_TITLE = 0,
     GAME_LEVEL_1 = 1,
@@ -41,13 +40,11 @@ enum {
 
 typedef void (*LevelInitFn)(SDL_Renderer *rend);
 typedef void (*LevelEventFn)(const SDL_Event *event);
-typedef void (*LevelUpdateFn)(int mouse_x, int mouse_y);
 typedef void (*LevelDrawFn)(SDL_Renderer *rend, int mouse_x, int mouse_y);
 
 struct g_level_op {
     LevelInitFn init;
     LevelEventFn on_event;
-    LevelUpdateFn update;
     LevelDrawFn draw;
 };
 

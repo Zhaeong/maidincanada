@@ -19,14 +19,12 @@ void level_0_event(const SDL_Event *event) {
     if (event->type == SDL_MOUSEBUTTONDOWN &&
         event->button.button == SDL_BUTTON_LEFT) {
         SDL_Log("Title clicked at %d, %d", event->button.x, event->button.y);
+
+        trudeau_x = event->button.x;
+        trudeau_y = event->button.y;
     }
 }
-void level_0_update(int mouse_x, int mouse_y){
-    SDL_Log("update");
-    (void)mouse_x;
-    (void)mouse_y;
 
-}
 
 void level_0_draw(SDL_Renderer *rend, int mouse_x, int mouse_y) {
     (void)mouse_x;
