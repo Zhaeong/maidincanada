@@ -20,17 +20,17 @@ SDL_Surface *surface;
 SDL_Texture *font_texture;
 
 void load_font(SDL_Renderer *rend) {
-
+    SDL_Surface *converted;
     char path[384];
 
     Uint32 *pixels;
     int pitch_px;
 
 
-    Uint8 r = 0, g = 0, b = 0, a = 0;
+
 
     
-    int i;
+    int i, j;
 
 
     /* Nearest-neighbour sampling: this is pixel art, it must stay crisp
@@ -64,13 +64,21 @@ void load_font(SDL_Renderer *rend) {
 
 
     /* BMPs can be 8-bit palettised or 24-bit; convert to a known layout first */
-    surface = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA32, 0);
+    converted = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA32, 0);
+    SDL_FreeSurface(surface);
+    surface = converted;
+
+
+    if (SDL_MUSTLOCK(surface)) {
+        SDL_LockSurface(surface);
+    }
 
     pixels = (Uint32 *)surface->pixels;
     pitch_px   = surface->pitch / 4;          /* pixels per row, rows are padded */
 
 
     for( i = 0; i < NUM_CHARS; i++) {
+        Uint8 r = 0, g = 0, b = 0, a = 0;
         Uint32 pixel;
         int char_x = i * FONT_STRIDE;
         int char_y = 0;
@@ -111,7 +119,36 @@ void load_font(SDL_Renderer *rend) {
         SDL_Log("char %d ('%c'): left_pad = %u, top_pad = %u, w = %u", i, my_font.supported_chars[i], (unsigned) left_pad, (unsigned) top_pad, (unsigned) my_font.char_w[i]);
     }
 
+
+    /* Iterate row by row using pitch to avoid memory alignment issues */
+    for (i = 0; i < surface->h; i++) {
+        /* Pitch is in bytes, so advance a Uint8 pointer by y * pitch, then cast to Uint32* */
+        Uint32 *row = (Uint32 *)((Uint8 *)surface->pixels + i * surface->pitch);
+        
+        for (j = 0; j < surface->w; j++) {
+            Uint8 r, g, b, a;
+            SDL_GetRGBA(row[j], surface->format, &r, &g, &b, &a);
+            
+            /* if white, kill the alpha*/
+            if (r == 255 && g == 255 && b == 255) {
+                row[j] = SDL_MapRGBA(surface->format, r, g, b, 0);
+            }
+        }
+    }
+    if (SDL_MUSTLOCK(surface)) {
+        SDL_UnlockSurface(surface);
+    }
+
+    /* SDL_ConvertSurfaceFormat from the palettised BMP (no alpha mask) leaves
+     * surface->blendMode as SDL_BLENDMODE_NONE, and SDL_CreateTextureFromSurface
+     * copies that onto the texture -- ignoring our alpha=0 pixels. Enable alpha
+     * blending explicitly so the transparent background is not drawn opaque. */
+    SDL_SetSurfaceBlendMode(surface, SDL_BLENDMODE_BLEND);
+
     font_texture = SDL_CreateTextureFromSurface(rend, surface);
+    if (font_texture != NULL) {
+        SDL_SetTextureBlendMode(font_texture, SDL_BLENDMODE_BLEND);
+    }
 
 }
 

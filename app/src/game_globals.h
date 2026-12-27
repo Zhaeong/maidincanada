@@ -38,6 +38,7 @@ enum {
     GAME_LEVEL_COUNT
 };
 
+/* defining the function pointer type*/
 typedef void (*LevelInitFn)(SDL_Renderer *rend);
 typedef void (*LevelEventFn)(const SDL_Event *event);
 typedef void (*LevelDrawFn)(SDL_Renderer *rend, int mouse_x, int mouse_y);

@@ -36,4 +36,9 @@ void level_0_draw(SDL_Renderer *rend, int mouse_x, int mouse_y) {
 
     render_image(rend, IMAGE_TRUDEAU, trudeau_x, trudeau_y);
     render_text(rend, 50, 50, "MaID IN CANADA");
+
+    render_text(rend, 200, 300, "START");
+
+    /* Cursor render last */
+    render_image(rend, IMAGE_CURSOR, mouse_x, mouse_y);
 }

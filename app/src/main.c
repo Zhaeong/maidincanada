@@ -42,8 +42,7 @@ static Uint64 draw(int mouse_x, int mouse_y) {
 
     level_table[g_current_level].draw(renderer, mouse_x, mouse_y);
 
-    /* Cursor render last */
-    render_image(renderer, IMAGE_CURSOR, mouse_x, mouse_y);
+
 
     /* fade_in before render so all textures fade in*/
     fade_in(renderer);
