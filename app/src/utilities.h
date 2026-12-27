@@ -62,4 +62,10 @@ void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y);
 
 void fade_in(SDL_Renderer *rend);
 
+void draw_square(SDL_Renderer *rend, int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a);
+
+int point_in_rect(int px, int py, int rx, int ry, int rw, int rh);
+
+void transition_level(int level_index);
+
 #endif /* UTILITIES_H */

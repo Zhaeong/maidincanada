@@ -138,3 +138,27 @@ void fade_in(SDL_Renderer *rend) {
         g_fade_alpha = 0;
     }
 }
+
+
+void draw_square(SDL_Renderer *rend, int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a) {
+    SDL_Rect square;
+
+    square.x = x;
+    square.y = y;
+    square.w = w;
+    square.h = h;
+
+    SDL_SetRenderDrawColor(rend, r, g, b, a);
+
+    SDL_RenderFillRect(rend, &square);
+
+}
+
+int point_in_rect(int px, int py, int rx, int ry, int rw, int rh) {
+    return px >= rx && px <= rx + rw &&
+           py >= ry && py <= ry + rh;
+}
+
+void transition_level(int level_index) {
+    g_current_level = level_index;
+}
