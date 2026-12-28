@@ -14,20 +14,23 @@
 
 /* Texture loading logic, make sure num texture matches the image list */
 
-#define NUM_TEXTURES 2
+#define NUM_TEXTURES 3
 #define IMAGE_CURSOR  0
 #define IMAGE_TRUDEAU 1
+#define IMAGE_TITLE 2
 
 #ifdef __EMSCRIPTEN__
 #define IMAGE_LIST {                           \
     "assets/img/cursor.bmp",                   \
     "assets/img/trudeau_9x16_p04.bmp",         \
+    "assets/img/title.bmp",         \
     NULL                                       \
 }
 #else
 #define IMAGE_LIST {                           \
     "../assets/img/cursor.bmp",                \
     "../assets/img/trudeau_9x16_p04.bmp",      \
+    "assets/img/title.bmp",         \
     NULL                                       \
 }
 #endif
@@ -39,22 +42,9 @@ struct image_info{
     SDL_Rect image_rect[NUM_TEXTURES];   
 };
 
-/* Load a BMP from img_path as a texture for the given renderer.
- *
- * img_path is interpreted per build:
- *   - Emscripten: a path in the virtual filesystem (build.bat's
- *     --preload-file mounts the assets\ tree at /assets).
- *   - Native: resolved against the executable's own directory
- *     (SDL_GetBasePath), so it is relative to out_win\ and works however
- *     the exe is launched.
- *
- * The texture is created with nearest-neighbour sampling (pixel art must
- * stay crisp if it is ever scaled).
- *
- * Returns the texture, or NULL on failure after logging the SDL error
- * via SDL_Log (visible in the browser console / program stderr).
- */
-SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path);
+void remove_pixel_by_color(SDL_Surface *surface, Uint8 in_r, Uint8 in_g, Uint8 in_b);
+
+SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path, const SDL_Color *color_key);
 
 void setup_images(SDL_Renderer *rend);
 

@@ -55,7 +55,7 @@ void level_0_draw(SDL_Renderer *rend, int mouse_x, int mouse_y) {
     SDL_SetRenderDrawColor(rend, 255, 165, 0, 255);
     SDL_RenderClear(rend);
 
-    render_image(rend, IMAGE_TRUDEAU, trudeau_x, trudeau_y);
+    render_image(rend, IMAGE_TITLE, 0, 0);
     render_text(rend, 50, 50, "MaID IN CANADA");
 
     draw_square(rend, start_button.x, start_button.y, start_button.w, start_button.h, 255, 255, 0, 255);

@@ -117,6 +117,7 @@ void load_font(SDL_Renderer *rend) {
 
 
     /* Iterate row by row using pitch to avoid memory alignment issues */
+    /* Can also use SDL_SetColorKey to remove the pixels by color, ah well*/
     for (i = 0; i < surface->h; i++) {
         /* Pitch is in bytes, so advance a Uint8 pointer by y * pitch, then cast to Uint32* */
         Uint32 *row = (Uint32 *)((Uint8 *)surface->pixels + i * surface->pitch);

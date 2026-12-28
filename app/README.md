@@ -13,10 +13,10 @@ See live at: https://zhaeong.github.io/maidincanada/
   centers it (272×480) on a 512×512 SDL window (mapped to the page's
   `<canvas>`), fading in from black. Falls back to a blue square if the
   bitmap is missing.
-- `src/utilities.[ch]` — reusable helpers. `load_image(renderer, path)`
-  loads a BMP as a texture, handling per-build path resolution (MEMFS
-  paths on Emscripten, exe-relative `SDL_GetBasePath` natively) and
-  nearest-neighbour sampling.
+- `src/utilities.[ch]` — reusable helpers. `load_image(renderer, path, color_key)`
+  loads a BMP as a texture (keying `color_key` to transparent when non-NULL),
+  handling per-build path resolution (MEMFS paths on Emscripten, exe-relative
+  `SDL_GetBasePath` natively) and nearest-neighbour sampling.
 - `assets/img/` — bitmaps drawn by the app. Packed into the build via
   `--preload-file assets` and mounted at `/assets` in the Emscripten
   virtual filesystem; loaded natively relative to `out_win\app.exe`.

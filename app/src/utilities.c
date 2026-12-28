@@ -10,9 +10,16 @@
 #include "utilities.h"
 #include "game_globals.h"
 
+
+
+void remove_pixel_by_color(SDL_Surface *surface, Uint8 in_r, Uint8 in_g, Uint8 in_b) {
+    SDL_SetColorKey(surface, SDL_TRUE, SDL_MapRGB(surface->format, in_r, in_g, in_b));
+    SDL_SetSurfaceBlendMode(surface, SDL_BLENDMODE_BLEND);
+}
+
 struct image_info images;
 
-SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
+SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path, const SDL_Color *color_key) {
     SDL_Surface *surface;
     SDL_Texture *tex;
     char path[384];
@@ -47,12 +54,18 @@ SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
         return NULL;
     }
 
+    if (color_key != NULL) {
+        remove_pixel_by_color(surface, color_key->r, color_key->g, color_key->b);
+    }
+
     tex = SDL_CreateTextureFromSurface(rend, surface);
     SDL_FreeSurface(surface);
     if (tex == NULL) {
         SDL_Log("SDL_CreateTextureFromSurface failed: %s", SDL_GetError());
         return NULL;
     }
+
+    SDL_SetTextureBlendMode(tex, SDL_BLENDMODE_BLEND);
 
     return tex;
 }
@@ -66,6 +79,7 @@ SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path) {
 void setup_images(SDL_Renderer *rend) {
     
     const char *image_str_list[] = IMAGE_LIST;
+    const SDL_Color cursor_bg = { 192, 192, 192, 255 };
     size_t i;
 
     for (i = 0; image_str_list[i] != NULL; i++) {
@@ -73,8 +87,10 @@ void setup_images(SDL_Renderer *rend) {
         SDL_Texture *tex;
         int w, h;
 
-        tex = load_image(rend, image_str_list[i]);
+        tex = load_image(rend, image_str_list[i],
+                         (i == IMAGE_CURSOR) ? &cursor_bg : NULL);
         if (tex == NULL) {
+            SDL_Log("Failed to load image: %d", i);
             return;
         }
 
@@ -107,11 +123,10 @@ void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y) {
     } else {
         SDL_SetRenderDrawColor(rend, 0, 0, 255, 255);
         SDL_RenderFillRect(rend, &dst_rect);
-        SDL_Log("Failed to render imaged: %d", image_idx);
+        SDL_Log("Failed to render image: %d", image_idx);
     } 
 
 }
-
 
 
 /* Parameter is deliberately not called 'renderer': that would hide the
@@ -147,7 +162,6 @@ void fade_screen(SDL_Renderer *rend, Uint8 is_fade_in) {
     }
     
 }
-
 
 void draw_square(SDL_Renderer *rend, int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a) {
     SDL_Rect square;
