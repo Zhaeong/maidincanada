@@ -60,7 +60,7 @@ void setup_images(SDL_Renderer *rend);
 
 void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y);
 
-void fade_in(SDL_Renderer *rend);
+void fade_screen(SDL_Renderer *rend, Uint8 is_fade_in);
 
 void draw_square(SDL_Renderer *rend, int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a);
 

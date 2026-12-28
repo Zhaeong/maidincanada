@@ -116,7 +116,7 @@ void render_image(SDL_Renderer *rend, uint16_t image_idx, int x, int y) {
 
 /* Parameter is deliberately not called 'renderer': that would hide the
  * file-scope renderer and trip /W4's C4459. */
-void fade_in(SDL_Renderer *rend) {
+void fade_screen(SDL_Renderer *rend, Uint8 is_fade_in) {
 
     SDL_Rect canvas_full = {
         0,
@@ -132,11 +132,20 @@ void fade_in(SDL_Renderer *rend) {
     
     SDL_RenderFillRect(rend, &canvas_full);
 
-    if ( g_fade_alpha > 0) {
-        g_fade_alpha -= 5;
+    if ( is_fade_in == 1 ) {
+        if ( g_fade_alpha > 0) {
+            g_fade_alpha -= 5;
+        } else {
+            g_fade_alpha = 0;
+        }
     } else {
-        g_fade_alpha = 0;
+        if ( g_fade_alpha < 255) {
+            g_fade_alpha += 5;
+        } else {
+            g_fade_alpha = 255;
+        }
     }
+    
 }
 
 
@@ -160,5 +169,6 @@ int point_in_rect(int px, int py, int rx, int ry, int rw, int rh) {
 }
 
 void transition_level(int level_index) {
-    g_current_level = level_index;
+    g_is_fade_in = 0;
+    g_next_level = level_index;
 }

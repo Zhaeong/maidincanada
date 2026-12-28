@@ -26,10 +26,6 @@ void load_font(SDL_Renderer *rend) {
     Uint32 *pixels;
     int pitch_px;
 
-
-
-
-    
     int i, j;
 
 

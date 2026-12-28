@@ -17,7 +17,6 @@
 /* frametime, 60FPS ~= 16ms per frame*/
 #define FRAME_TIME 16
 
-
 /* Declarations only: no storage is created here 
    Note, avoid definitions in headers, since then every file that includes header will get its own definition
    only define in the .c file associated with this header
@@ -26,11 +25,16 @@
 extern Uint64 frame_start;
 extern Uint64 last_frame_start;
 extern Uint64 time_since_draw;
+
+extern Uint8 g_is_fade_in;
 extern Uint8 g_fade_alpha;
 
 /* Each level has shared functions that the main game loop will use */
 
 extern int g_current_level;
+
+/* if next level is not same as current level, then after fade_alpha == 255 initiate level transition*/
+extern int g_next_level;
 
 enum {
     GAME_LEVEL_TITLE = 0,

@@ -43,9 +43,8 @@ static Uint64 draw(int mouse_x, int mouse_y) {
     level_table[g_current_level].draw(renderer, mouse_x, mouse_y);
 
 
-
-    /* fade_in before render so all textures fade in*/
-    fade_in(renderer);
+    /* always render a fade texture*/
+    fade_screen(renderer, g_is_fade_in);
     SDL_RenderPresent(renderer);
 
     draw_end = SDL_GetTicks64();
@@ -85,6 +84,15 @@ static void run_game(void) {
     if (time_since_draw > FRAME_TIME) {
         draw(mouse_x, mouse_y);
         time_since_draw = 0;
+    }
+
+    /* handle level transitions*/
+    if ( g_current_level != g_next_level) {
+        if ( g_fade_alpha == 255) {
+            g_current_level = g_next_level;
+            level_table[g_current_level].init(renderer);
+            g_is_fade_in = 1;
+        }
     }
 }
 
