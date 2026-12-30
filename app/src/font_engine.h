@@ -18,7 +18,7 @@
 #define BORDER_A 255
 
 #define FONT_STRIDE 25
-#define NUM_CHARS 28
+#define NUM_CHARS 65
 
 struct font_info{
     char     supported_chars[NUM_CHARS];

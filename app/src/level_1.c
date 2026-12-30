@@ -41,7 +41,8 @@ void level_1_draw(SDL_Renderer *rend, int mouse_x, int mouse_y) {
     SDL_SetRenderDrawColor(rend, 255, 165, 0, 255);
     SDL_RenderClear(rend);
 
-    render_text(rend, 50, 50, "LEVELTWO");
+    render_text(rend, 50, 50, "The quick brown fox juMps");
+    render_text(rend, 50, 100, "over the Lazy Dog.");
 
     draw_square(rend, start_button.x, start_button.y, start_button.w, start_button.h, 255, 255, 0, 255);
     render_text(rend, 200, 300, "START");

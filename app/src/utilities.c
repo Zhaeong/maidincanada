@@ -50,7 +50,7 @@ SDL_Texture *load_image(SDL_Renderer *rend, const char *img_path, const SDL_Colo
 
     surface = SDL_LoadBMP(path);
     if (surface == NULL) {
-        SDL_Log("SDL_LoadBMP(\"%s\") failed: %s", img_path, SDL_GetError());
+        SDL_Log("SDL_LoadBMP(\"%s\") failed: %s", path, SDL_GetError());
         return NULL;
     }
 
@@ -90,7 +90,7 @@ void setup_images(SDL_Renderer *rend) {
         tex = load_image(rend, image_str_list[i],
                          (i == IMAGE_CURSOR) ? &cursor_bg : NULL);
         if (tex == NULL) {
-            SDL_Log("Failed to load image: %d", i);
+            SDL_Log("Failed to load image: %d", (int)i);
             return;
         }
 

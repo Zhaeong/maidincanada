@@ -23,14 +23,14 @@
 #define IMAGE_LIST {                           \
     "assets/img/cursor.bmp",                   \
     "assets/img/trudeau_9x16_p04.bmp",         \
-    "assets/img/title.bmp",         \
+    "assets/img/title.bmp",                    \
     NULL                                       \
 }
 #else
 #define IMAGE_LIST {                           \
     "../assets/img/cursor.bmp",                \
     "../assets/img/trudeau_9x16_p04.bmp",      \
-    "assets/img/title.bmp",         \
+    "../assets/img/title.bmp",                 \
     NULL                                       \
 }
 #endif

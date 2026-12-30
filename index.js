@@ -29,7 +29,7 @@ var ENVIRONMENT_IS_NODE = globalThis.process?.versions?.node && globalThis.proce
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Owen\AppData\Local\Temp\tmpa069cby5.js
+// include: C:\Users\Owen\AppData\Local\Temp\tmpab9lla17.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -145,35 +145,31 @@ Module["expectedDataFileDownloads"]++;
   }
   loadPackage({
     "files": [ {
-      "filename": "/assets/img/.title.bmp-autosave.kra",
-      "start": 0,
-      "end": 274308
-    }, {
       "filename": "/assets/img/cursor.bmp",
-      "start": 274308,
-      "end": 274666
+      "start": 0,
+      "end": 358
     }, {
       "filename": "/assets/img/font.bmp",
-      "start": 274666,
-      "end": 300344
+      "start": 358,
+      "end": 26036
     }, {
       "filename": "/assets/img/heritagebackground.bmp",
-      "start": 300344,
-      "end": 1221998
+      "start": 26036,
+      "end": 947690
     }, {
       "filename": "/assets/img/title.bmp",
-      "start": 1221998,
-      "end": 2143652
+      "start": 947690,
+      "end": 1869344
     }, {
       "filename": "/assets/img/trudeau_9x16_p04.bmp",
-      "start": 2143652,
-      "end": 2535386
+      "start": 1869344,
+      "end": 2261078
     } ],
-    "remote_package_size": 2535386
+    "remote_package_size": 2261078
   });
 }))();
 
-// end include: C:\Users\Owen\AppData\Local\Temp\tmpa069cby5.js
+// end include: C:\Users\Owen\AppData\Local\Temp\tmpab9lla17.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
